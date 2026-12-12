@@ -127,10 +127,11 @@ literally shaking
 i'm shaking
 i’m shaking
 on the floor
-bro what
-bro really
-bro said
-bro thinks
+# Commented out as subset of 'bro'
+#bro what
+#bro really
+#bro said
+#bro thinks
 nobody asked
 who asked
 emotional damage
@@ -207,7 +208,8 @@ mindful
 very mindful
 understood the assignment
 main character
-main character energy
+# Commented out as subset of 'main character'
+#main character energy
 main-character energy
 it's giving
 it’s giving
