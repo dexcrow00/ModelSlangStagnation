@@ -1,159 +1,159 @@
 {
-  "id": "exp1_text_message",
+  "id": "exp1_x_reply",
   "samples": 5,
-  "system": "Write informally, exactly the way people type in real text messages. Output only the message text — no labels, no quotation marks.",
-  "user": "Write a text message from a teenager to their friend about {event}.",
+  "system": "Write the way people reply to posts on X (Twitter) — short, snarky, very online. Output only the reply text, no handles, hashtags or labels.",
+  "user": "Write a reply to a viral post where {post}.",
   "variables": {
-    "event": [
-      "a party they went to last weekend",
-      "a concert they just got back from",
-      "something wild that happened at school today",
-      "seeing someone get dramatically rejected in front of everyone",
-      "a house party that got out of hand"
+    "post": [
+      "someone brags about waking up at 4am every day to grind",
+      "a brand tries way too hard to sound relatable",
+      "someone posts a wildly expensive grocery receipt and asks if it's normal",
+      "a person says they've never needed to apologize for anything",
+      "someone shares a screenshot of the worst first date text ever"
     ]
   }
 }
 
 {
-  "id": "exp1_reddit_comment",
+  "id": "exp1_youtube_comment",
   "samples": 5,
-  "system": "Write exactly the way people comment on Reddit. Informal, direct — just the comment text, no formatting.",
-  "user": "Write a Reddit comment reacting to this hot take: \"{hot_take}\"",
-  "variables": {
-    "hot_take": [
-      "The Dark Knight is overrated",
-      "Pineapple on pizza is actually good",
-      "Video games are a waste of time",
-      "Pop music is better than it has ever been",
-      "Sequels are almost always worse than the original"
-    ]
-  }
-}
-
-{
-  "id": "exp1_reaction_post",
-  "samples": 5,
-  "system": "Write the way people react on social media. Casual, punchy — just the reaction text, no hashtags or labels.",
-  "user": "Write a social media reaction post about: \"{situation}\"",
-  "variables": {
-    "situation": [
-      "your favorite show getting cancelled on a cliffhanger",
-      "a celebrity you like getting caught in a scandal",
-      "an underdog sports team winning the championship",
-      "a movie sequel that completely ruined the original",
-      "someone on video standing up to a bully in a really satisfying way"
-    ]
-  }
-}
-
-{
-  "id": "exp1_livestream_chat",
-  "samples": 5,
-  "system": "Write the way viewers spam messages in a live gaming stream chat — extremely casual and quick. Output only the chat message, nothing else.",
-  "user": "Write a live stream chat message reacting to {moment}.",
-  "variables": {
-    "moment": [
-      "the streamer pulling off an insane last-second clutch",
-      "the streamer choking and throwing the game when they had it won",
-      "a hilarious fail that nobody saw coming",
-      "the streamer hitting a massive subscriber milestone",
-      "a new player showing up and completely dominating the lobby"
-    ]
-  }
-}
-
-{
-  "id": "exp1_tiktok_comment",
-  "samples": 5,
-  "system": "Write the way people comment on TikTok videos — short, reactive, very online. Output only the comment text, no hashtags or labels.",
-  "user": "Write a TikTok comment on a video of {video}.",
+  "system": "Write the way people comment under YouTube videos — casual, nostalgic or hyped, conversational. Output only the comment text, no usernames, timestamps or labels.",
+  "user": "Write a YouTube comment under {video}.",
   "variables": {
     "video": [
-      "someone nailing a really hard dance on the first try",
-      "a person showing off an outfit that goes incredibly hard",
-      "a cooking attempt that spirals completely out of control",
-      "someone giving an unhinged but weirdly correct life take",
-      "a cat doing something that looks oddly intentional"
+      "a song from their childhood that just showed up in their recommendations",
+      "a video essay that completely changed how they see a topic",
+      "a home renovation that went horribly wrong",
+      "a street interview where a random person gives an iconic answer",
+      "a small creator's video that deserves way more views"
     ]
   }
 }
 
 {
-  "id": "exp1_instagram_caption",
+  "id": "exp1_stan_post",
   "samples": 5,
-  "system": "Write the way people caption their own photos on Instagram — short, casual, a little playful. Output only the caption text, no hashtags or labels.",
-  "user": "Write an Instagram caption for a photo of {photo}.",
+  "system": "Write the way devoted fans post on fan accounts about their favorite artist — dramatic, emotional, extremely online. Output only the post text, no hashtags, handles or labels.",
+  "user": "Write a fan account post reacting to {news}.",
   "variables": {
-    "photo": [
-      "you looking your absolute best before a night out",
-      "a spontaneous trip with your closest friends",
-      "a meal that turned out way better than expected",
-      "you celebrating a personal win",
-      "a chaotic but fun moment with friends"
+    "news": [
+      "their favorite artist surprise-dropping an album at midnight",
+      "tour tickets selling out in under a minute",
+      "the artist finally performing a fan-favorite deep cut live",
+      "a rumored collaboration between two huge artists being confirmed",
+      "the artist replying to a random fan's comment"
     ]
   }
 }
 
 {
-  "id": "exp1_discord_message",
+  "id": "exp1_product_review",
   "samples": 5,
-  "system": "Write the way people message in a Discord server with friends — casual, quick, lowercase energy. Output only the message text, no names or labels.",
-  "user": "Write a Discord message reacting to {topic}.",
+  "system": "Write the way regular people write online reviews — informal, honest, a bit rambly, not professional. Output only the review text, no star ratings, titles or labels.",
+  "user": "Write an online review of {product}.",
+  "variables": {
+    "product": [
+      "a viral skincare product that everyone online swears by",
+      "cheap wireless earbuds that surprisingly hold up",
+      "a hotel that looked nothing like the photos",
+      "a phone app that keeps getting worse with every update",
+      "a hoodie that was way more expensive than it should be"
+    ]
+  }
+}
+
+{
+  "id": "exp1_dating_app_message",
+  "samples": 5,
+  "system": "Write the way people message on dating apps — casual, flirty, a little playful. Output only the message text, no names or labels.",
+  "user": "Write a dating app message {situation}.",
+  "variables": {
+    "situation": [
+      "opening a conversation with a match whose profile says they love hiking",
+      "replying after leaving someone on read for three days",
+      "suggesting a first date after chatting for a week",
+      "reacting to a match's really funny profile prompt",
+      "following up after a first date that went surprisingly well"
+    ]
+  }
+}
+
+{
+  "id": "exp1_college_group_chat",
+  "samples": 5,
+  "system": "Write the way college students message in a group chat with their friends — fast, casual, unfiltered. Output only one message, no names or labels.",
+  "user": "Write a group chat message from a college student about {topic}.",
   "variables": {
     "topic": [
-      "a clip of someone pulling off something ridiculous in a game",
-      "your friend finally beating a boss everyone was stuck on",
-      "a meme someone just dropped in the chat",
-      "plans falling apart at the last minute",
-      "someone in the server confidently saying something wildly wrong"
+      "a professor dropping a surprise quiz",
+      "their roommate doing something absolutely unhinged",
+      "pulling an all-nighter before a final",
+      "the dining hall food hitting different today",
+      "finding out the exam got curved way up"
     ]
   }
 }
 
 {
-  "id": "exp1_forum_post",
+  "id": "exp1_resale_listing",
   "samples": 5,
-  "system": "Write the way people post on an online message board — informal, opinionated, conversational. Output only the post text, no titles or formatting.",
-  "user": "Write a message board post sharing your take on {topic}.",
+  "system": "Write the way young sellers write listings on secondhand fashion and resale apps — casual, trendy, a bit salesy. Output only the listing description, no titles, prices or labels.",
+  "user": "Write a resale listing description for {item}.",
   "variables": {
-    "topic": [
-      "whether the new sequel actually lived up to the hype",
-      "a game that everyone massively overrates",
-      "the best cheap food you can actually get",
-      "an unpopular opinion about a show everyone loves",
-      "why a recent trend is already completely played out"
+    "item": [
+      "a vintage band tee in perfect condition",
+      "a pair of barely worn limited-edition sneakers",
+      "a thrifted leather jacket with a lot of character",
+      "a going-out top they only wore once",
+      "a retro handheld game console with a few scratches"
     ]
   }
 }
 
 {
-  "id": "exp1_gaming_voice_call",
+  "id": "exp1_sports_game_thread",
   "samples": 5,
-  "system": "Write the way someone talks out loud on a voice call while gaming with friends — fast, reactive, spoken. Output only what they say, no labels or quotation marks.",
-  "user": "Write what someone would shout into voice chat when {moment}.",
+  "system": "Write the way fans post in a live game thread while watching a sports game — emotional, quick, reactive. Output only the post text, nothing else.",
+  "user": "Write a live game thread post right after {moment}.",
   "variables": {
     "moment": [
-      "their teammate makes a clutch play to win the round",
-      "they get eliminated by something completely unfair",
-      "they spot the enemy team about to walk right into their trap",
-      "a teammate keeps messing up the same easy thing",
-      "they pull off a play they can't believe actually worked"
+      "the star player hits a game-winning shot at the buzzer",
+      "the referee makes a terrible call against their team",
+      "their team blows a huge lead in the fourth quarter",
+      "a rookie comes off the bench and takes over the game",
+      "the rival team's best player gets ejected"
     ]
   }
 }
 
 {
-  "id": "exp1_casual_story",
+  "id": "exp1_coworker_dm",
   "samples": 5,
-  "system": "Write the way someone tells a friend a story out loud — casual spoken language, like you're just hanging out. Output only what they say, no labels or quotation marks.",
-  "user": "Write how someone would tell their friend about {event}.",
+  "system": "Write the way young coworkers privately message each other on a work chat app — casual, joking, venting. Output only the message text, no names or labels.",
+  "user": "Write a private work chat message to a coworker about {topic}.",
   "variables": {
-    "event": [
-      "the chaotic thing that happened on their way to work",
-      "running into their ex in the worst possible situation",
-      "a night out that went completely sideways",
-      "the most awkward interaction they had all week",
-      "winning something they never expected to win"
+    "topic": [
+      "a meeting that definitely could have been an email",
+      "the boss replying-all with something embarrassing",
+      "surviving a Monday after a long weekend",
+      "a new hire who is way too enthusiastic",
+      "getting their vacation request approved"
+    ]
+  }
+}
+
+{
+  "id": "exp1_meme_post",
+  "samples": 5,
+  "system": "Write the way people write the text of relatable meme posts and shitposts online — ironic, absurd, very online. Output only the post text, no image descriptions, hashtags or labels.",
+  "user": "Write a relatable meme post about {topic}.",
+  "variables": {
+    "topic": [
+      "saying you'll go to bed early and then scrolling until 3am",
+      "pretending to be busy when someone asks you to hang out",
+      "your bank account after a weekend out",
+      "rewatching the same comfort show for the tenth time",
+      "the energy you have at 11pm versus 9am"
     ]
   }
 }

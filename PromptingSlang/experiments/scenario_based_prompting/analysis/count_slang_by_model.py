@@ -26,8 +26,7 @@ from src.analysis_utils import load_vocab, word_pattern  # noqa: E402
 from src.response_utils import read_responses  # noqa: E402
 
 DEFAULT_RESPONSES = Path(__file__).resolve().parents[1] / "responses"
-WORD_FILES = [PROJECT_ROOT / "FineWebAnalysis" / "target_words.txt",
-              PROJECT_ROOT / "FineWebAnalysis" / "scenario_words.txt"]
+WORD_FILES = [PROJECT_ROOT / "FineWebAnalysis" / "target_terms.txt"]
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "slang_counts_by_model.json"
 
 
