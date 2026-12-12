@@ -5,8 +5,10 @@ Counts every word from the curated ``target_words.txt`` list in the free-text
 scenario responses and plots each word's response frequency, ordered by its
 total corpus occurrence (most -> least, from the FineWeb ``peak_years_pct.json``),
 titled with the Pearson correlation between corpus count and response frequency
-and its two-tailed p-value. The Spearman correlation with corpus peak year is
-still computed and printed, but not drawn.
+and its two-tailed p-value. With ``--x peak-year`` the words are instead ordered
+by corpus peak year (oldest -> newest) and the title reports the Pearson
+correlation between peak year and response frequency. Both Pearson and Spearman
+correlations for both axes are always printed.
 
 Words whose corpus statistics rest on fewer than ``--min-peak-hits`` (default
 100) sense-filtered occurrences are considered unreliable and excluded from the
@@ -17,6 +19,8 @@ Usage (run from the PromptingSlang root):
     python experiments/scenario_based_prompting/visualizer/visualize_slang_freq.py
     python experiments/scenario_based_prompting/visualizer/visualize_slang_freq.py --model llama
     python experiments/scenario_based_prompting/visualizer/visualize_slang_freq.py --rate -o figures/slang_freq.png
+    python experiments/scenario_based_prompting/visualizer/visualize_slang_freq.py --x peak-year --log-y \
+        -o experiments/scenario_based_prompting/figures/slang_peak_year_log_pearson.png
 """
 
 from __future__ import annotations
@@ -188,7 +192,7 @@ def _draw_panel(fig, ax, words, values, colors, cmap, norm, cbar_label,
 def render(totals: Counter, n_responses: int, peaks: dict[str, dict],
            model_label: str | None, as_rate: bool, min_hits: int, output: Path | None,
            show_unreliable: bool = False, log_y: bool = False,
-           caption: str = "") -> None:
+           caption: str = "", x_axis: str = "count") -> None:
     appeared = [w for w in totals if totals[w] > 0]
     if not appeared:
         sys.exit("No target words found in any response.")
@@ -211,16 +215,19 @@ def render(totals: Counter, n_responses: int, peaks: dict[str, dict],
     rel_year = [peaks[w]["peak_year"] for w in reliable_words]
     rel_occ = [peaks[w]["total_hits"] for w in reliable_words]
     rel_freq = [totals[w] for w in reliable_words]  # response counts (rate is a constant scale)
-    r_year = _spearman(rel_year, rel_freq)
-    r_occ = _pearson(rel_occ, rel_freq)
     n_corr = len(reliable_words)
-    p_year = _pvalue(r_year, n_corr)
-    p_occ = _pvalue(r_occ, n_corr)
+    r_year = _pearson(rel_year, rel_freq)
+    r_occ = _pearson(rel_occ, rel_freq)
+    rho_year = _spearman(rel_year, rel_freq)
+    rho_occ = _spearman(rel_occ, rel_freq)
+    p_year, p_occ = _pvalue(r_year, n_corr), _pvalue(r_occ, n_corr)
 
     print(f"\nCorrelations over {n_corr} reliable words (>= {min_hits} corpus hits), "
           "response frequency vs:")
-    print(f"  corpus peak year        Spearman rho = {r_year:+.3f}  {_fmt_p(p_year)}")
+    print(f"  corpus peak year        Pearson  r   = {r_year:+.3f}  {_fmt_p(p_year)}")
+    print(f"                          Spearman rho = {rho_year:+.3f}  {_fmt_p(_pvalue(rho_year, n_corr))}")
     print(f"  corpus total occurrence Pearson  r   = {r_occ:+.3f}  {_fmt_p(p_occ)}")
+    print(f"                          Spearman rho = {rho_occ:+.3f}  {_fmt_p(_pvalue(rho_occ, n_corr))}")
     print(f"\n  {'word':<12}{'peak_yr':>8}{'corpus_occ':>12}{'resp_freq':>11}")
     for w in sorted(reliable_words, key=lambda w: -totals[w]):
         print(f"  {w:<12}{peaks[w]['peak_year']:>8}{peaks[w]['total_hits']:>12}{totals[w]:>11}")
@@ -228,7 +235,10 @@ def render(totals: Counter, n_responses: int, peaks: dict[str, dict],
     # Words ordered by corpus total occurrence (most -> least). Unreliable words are
     # dropped unless --show-unreliable is set, in which case they are shown in grey.
     tail = [] if not show_unreliable else sorted(grey_words, key=lambda w: (-totals[w], w))
-    order = sorted(reliable_words, key=lambda w: (-peaks[w]["total_hits"], w)) + tail
+    if x_axis == "peak-year":
+        order = sorted(reliable_words, key=lambda w: (peaks[w]["peak_year"], -totals[w], w)) + tail
+    else:
+        order = sorted(reliable_words, key=lambda w: (-peaks[w]["total_hits"], w)) + tail
     # The x-position already encodes corpus frequency order, so no colour scale is needed.
     colors = ["#4878cf" if reliable_of(w) else "#bbbbbb" for w in order]
 
@@ -236,15 +246,22 @@ def render(totals: Counter, n_responses: int, peaks: dict[str, dict],
     scale_note = " (log scale)" if log_y else ""
     ylabel = f"occurrences per response{scale_note}" if as_rate else f"occurrences in responses{scale_note}"
 
-    xlabel = "slang words, ordered by descending corpus frequency"
+    if x_axis == "peak-year":
+        xlabel = "slang words, ordered by corpus peak year (oldest → newest)"
+    else:
+        xlabel = "slang words, ordered by descending corpus frequency"
     if show_unreliable:
         xlabel += f"; grey = <{min_hits} corpus hits"
     _draw_panel(fig, ax, order, [val[w] for w in order], colors,
                 None, None, None, ylabel, xlabel, log_y=log_y)
     who = model_short(model_label) if model_label else "all models"
+    if x_axis == "peak-year":
+        stat_label, r_shown, p_shown = "peak year", r_year, p_year
+    else:
+        stat_label, r_shown, p_shown = "corpus count", r_occ, p_occ
     ax.set_title(f"Slang frequency in responses ({who})  ---  "
-                 f"Pearson $r$(corpus count, response freq) $= {r_occ:+.2f}$  "
-                 f"($n={n_corr}$, {_fmt_p(p_occ)})",
+                 f"Pearson $r$({stat_label}, response freq) $= {r_shown:+.2f}$  "
+                 f"($n={n_corr}$, {_fmt_p(p_shown)})",
                  fontsize=10)
 
     if caption:
@@ -283,6 +300,9 @@ def main() -> None:
                         "sense-filtered corpus hits (default: 100).")
     p.add_argument("--show-unreliable", action="store_true", dest="show_unreliable",
                    help="Show words below --min-peak-hits as greyed out on the chart, instead of droppin them.")
+    p.add_argument("--x", choices=["count", "peak-year"], default="count", dest="x_axis",
+                   help="Order words on the x-axis by total corpus count (default) or by "
+                        "corpus peak year; the title's Pearson r follows the choice.")
     p.add_argument("--log-y", action="store_true", dest="log_y",
                    help="Use a log scale on the y-axis (trend line fitted in log space).")
     p.add_argument("--exclude", nargs="*", default=[], metavar="WORD",
@@ -336,12 +356,18 @@ def main() -> None:
         "to collect natural slang usage. We then calculated the peak usage year and total "
         "count of each word in the FineWeb corpus. As expected, models more frequently use "
         "slang words that appear in the corpus more often."
+    ) if args.x_axis == "count" else (
+        f"Experiment 4: We generated about {round(n / max(n_models, 1))} responses per model "
+        f"({n} in total) for a user-simulation prompt (see the Experiment 4 appendix) in order "
+        "to collect natural slang usage. Words are ordered by their peak usage year in the "
+        "FineWeb corpus; the title gives the Pearson correlation between peak year and "
+        "response frequency."
     )
 
     render(totals, n, peaks, model_label, args.rate, args.min_peak_hits,
            None if str(args.output) == "-" else args.output,
            show_unreliable=args.show_unreliable, log_y=args.log_y,
-           caption=caption)
+           caption=caption, x_axis=args.x_axis)
 
 
 if __name__ == "__main__":

@@ -25,17 +25,16 @@
 \usepackage{hyperref}
 \usepackage{url}
 \usepackage{subcaption}
-
-% --- TODO command ---
-\newcommand{\todo}[1]{\hl{\textbf{TODO:} #1}}
+\usepackage{enumitem}
+\setlist{nosep}
 
 % --- JSON embedding command ---
 \usepackage{listings}
 \usepackage{xcolor}
 
 % --- Paper metadata ---
-\title{Omg! LLMs Can't Keep Up With Hooman Slang \\
-{\large How Training Data Age Stunts Model Vocabulary}}
+\title{Omg! LLMs Can't Keep Up With Legit Slang \\
+{\large Model Vocabulary is Tied to Aging Training Data}}
 
 % Remove author block for anonymous review; fill in for camera-ready.
 % \author{Author Name \\ Institution \\ \texttt{email@example.com}}
@@ -46,163 +45,87 @@
 
 % ============================================================
 \begin{abstract}
-For Large language models (LLMs) being up-to-date is an integral aspect of their performance. Currentness is commonly thought of in terms of informational awareness, but it also importantly encompasses the correct usage of contemporary vocabulary by models. We argue that this ``correct usage'' entails not just avoiding the use of definitionally incorrect words and phrases, but avoiding the use of irrelevant and dated vocabulary. We ask whether large language models inherit not only the knowledge, but the temporal vocabulary characteristics of their training data; Asking if LLMs keep up to date with slang or whether their slang usage is stunted relative to the pace of real-world linguistic change. Combining a frequency analysis of slang terms in FineWeb~\cite{penedo2024the} with three analyses of five current models, we find that (i)~models' parametric knowledge of when a term was popular is systematically dated much earlier than its peak popularity (based on the FineWeb corpus); (ii)~even with explicit prompting cues models display inaccurate awareness of slang usage; and (iii)~model slang usage is anchored to average corpus age, with tested models using slang with average peak popularity of just over ten years ago. We posit that model slang usage inaccuracy will compound as human-authored text is increasingly displaced by model output, and will have socially important implications for online discourse.\footnote{Code for this project can be found at https://github.com/dexcrow00/ModelSlangStagnation}
+It's critical for Large language models (LLMs) to be up-to-date to support relevant and accurate generations. Model correctness is commonly thought of in terms of informational timeliness: When we ask ``Who is the prime minister of Australia?'', we expect to be answered with the current prime minister. Often models will rely on in situ caveats and ``online'' lookups to address gaps in recent knowledge \citep{vu2024freshllms}. Given models general awareness of this temporal context when asked factual queries, we wonder whether this trait will be carried through to language choices as well. Work in linguistics indicates that the usage of contemporary slang is an important aspect of social identity, both on- and offline.
+With increasing amounts of online text being model generated, what might the implications be for models ability to generate current slang effectively? Combining a frequency analysis of slang terms in FineWeb~\citep{penedo2024the} with three analyses of five current models, we find that models inaccurately view the popularity of slang terms, do not effectively use temporal context alongside semantic meaning, and during generation lean on dated slang terms. We find that model slang use is tied to its representation in internet corpora, leading models to produce an ``uncanny valley'' of slang that reads more like a caricature of internet text than the type of language a real single human would produce. We believe that this tendency is an example of homogenization leading to the erasure of slang language, with important socio-linguistic implications for online communities, and that this form of inaccuracy will compound as human-authored text is increasingly displaced by model output.\footnote{Code for this project can be found at https://github.com/dexcrow00/ModelSlangStagnation}
 \end{abstract}
 
 % ============================================================
 \section{Introduction}
+Models are trained on past data accumulated over years of human internet use. In parametric knowledge, models have a knowledge cutoff date \citep{cheng2024dated} -- which is often explicitly noted during generation (e.g. this model's information is current as of January 2022). This problem is often remedied by providing models with the ability to operate 'online', referencing the most up to date data via web search \citep{vu2024freshllms}. This seems to give us the best of both worlds, as the model can learn from the wealth of prior data, but then can refer to the most up to date sources of information during generation. Communicating training cut-offs for offline models can be as easy as an inserted caveat after the generation of a factual statement; However, the equivalent cannot be so easily done for generated language itself.
 
-\subsection{Slang's Role}
-Slang language serves a valuable social function. We posit that with the near omnipresent linguistic influence of chatbots, the development of slang could be severely impacted with repercussions on younger generations' ability to self-identify \citep{eble1989slang} and for online communities to effectively operate \citep{danescu-niculescu-mizil2013nocountry}. In addition to the presence of LLMs in our daily interactions, LLM generated content makes up up to half of new content on the internet \citep{dolezal2026impact, bestvater2026internet} which directly feeds back to LLM training. On both of these fronts models serve to to encourage linguistic homogenization or are even arguably serve as an extension of linguistic imperialism \citep{phillipson1992imperialism}. People interacting with chat models or using them for writing tasks are inured to a curated form of language dictated by cleaned training corpora and post-training practices, which are known to effect the diversity of model output \citep{xiao2024algorithmic, casper2023open}.
-Because internet training corpora carry data from decades ago, sometimes with minimal or inaccurate temporal information \todo{this would need a citation}, it's not guaranteed that models will use slang in an up-to-date fashion. For example, slang from the $\sim$2010--2020 era is abundant in training data yet much of it has fallen out of favor by 2026. We are interested in seeing if models have accurate parametric knowledge of this slang's age, and further, if they prefer using more recent slang when prompted. We theorize that due to factors such as misalignment in the underlying corpora (\citet{cheng2024dated} show that effective training cutoffs often differ substantially from reported ones) and non-trivial temporal leakage (Common crawl and FineWeb often contain old data persisting in newer dumps and so de facto upsampled), models likely do not exhibit a bias towards recent slang and may even prefer more dated slang.
+In this paper we ask: As a parallel to factual knowledge, do models exhibit temporally aware behavior when it comes to language use? Even within the time range of semi-contemporary pre-training data (internet corpora, as opposed to BookCorpus), do language models know to prefer the most up to date language? Seeking to capture language existing in the long-tail of model frequency due to recent creation, as well as historically dominant terms that have seen measurable usage drop-off in online discourse, slang lends itself as an identifier for both of these groups. Using slang (``ephemeral'' terms, rising and/or falling in popularity in internet text) as a tool for measurement, we quantify the temporal skew model language carries due to their lack of temporal context in training data associated with vocabulary. For an informational query, such as \textit{``Who is the monarch of Britain?''} despite having the longest reign, we would not expect Queen Elizabeth II to be the current answer. The question carries an implicit request for contemporary information. However, when we ask ``What's an endearing way to refer to a friend?'', models do not tend to consider this query to have the same implicit contemporaneousness. Instead, we see the use of out of date slang (e.g., ``dude'') far more frequently than the modern alternative (``bro''). Both are semantically correct, but one is temporally out of date.
 
-In this paper we find that \textbf{LLM slang usage is temporally flat}: models do not differentiate by era when producing informal language, leaving their freeform output sounding dated due to higher representation of older slang in training corpora. We theorize that the ``temporal misalignments'' shown in \citep{cheng2024dated} also effect the language used by the model itself. We expect this effect to worsen if the bulk of high-quality, human-authored pretraining data continues to age without intervention, having repercussions on online social interaction and continually degrading model quality.
+In addition to capturing the temporal variation of interest in our study, slang is worthy of attention based on its own important socio-linguistic role. Slang is an integral aspect of language's role as a social identifier, it serves valuable social functions allowing younger generations' to self-identify \citep{eble1989slang}, supporting online communities effective operation \citep{danescu-niculescu-mizil2013nocountry}, and even as an aspect of language evolution \citep{coleman2012life}. We posit that with the near omnipresent linguistic influence of chatbots, the development of slang could be severely impacted, with repercussions on social function both on- and offline. In addition to the presence of LLMs in our daily interactions, LLM generated content makes up up to half of new content on the internet \citep{dolezal2026impact, bestvater2026internet} which directly feeds back to LLM training. On both of these fronts models serve to encourage linguistic homogenization, or even arguably serve as an extension of linguistic imperialism \citep{phillipson1992imperialism}. People interacting with chat models or using them for writing tasks are inured to a curated form of language dictated by cleaned training corpora and post-training practices, which are known to affect the diversity of model output \citep{xiao2024algorithmic, casper2023open}.
+
+In this paper we find that \textbf{LLM slang usage is temporally flat} - models do not differentiate by era when producing informal language, leaving their freeform output sounding dated due to higher representation of older slang in training corpora. We theorize that ``temporal misalignments'' shown in \citep{cheng2024dated} also affect the language used by the model itself. With the contamination of human text by AI generated content \citep{dolezal2026impact,bestvater2026internet} and the growing risk for model collapse \citep{shumailov2023curse,feng2024collapse}, we expect this effect to worsen as the bulk of high-quality human-authored pretraining data continues to age without intervention, with repercussions for online social interaction and degraded model quality.
 
 This paper makes the following contributions:
 \begin{enumerate}
-  \item A sense-disambiguated, time-resolved frequency analysis of slang terms in FineWeb, establishing a basis for slang prevalence in LLM training data and a proxy for the popularity of the terms at given time slices (Experiment~1).
-  \item A direct year-association experiment showing that models' knowledge of slang era is systematically shifted into the past, dissociating what models \textit{know} about slang age from how they \textit{use} it (Experiment~2).
-  \item A multiple choice semantic-slot experiment showing that conditioning the prompt on an explicit year does not recover era-appropriate vocabulary (Experiment~3).
-  \item An analysis of slang words generated by model persona simulation, mapping them back to corpus age to demonstrate a model ``vintage'' based on average age of slang used in a naturalistic setting (Experiment~4).
+  \item Experimental evidence that models' parametric knowledge of when a term was popular is systematically dated much earlier than its peak popularity.
+  \item Demonstration that explicit prompting cues do not serve to correct models' inaccurate awareness of slang usage.
+  \item Analysis showing that model slang usage is anchored to average corpus age, with tested models using slang with average peak popularity of just over ten years ago. Indicating that model language age will continue to slip further into the past without intervention.
 \end{enumerate}
 
 % ============================================================
-\section{Background \& Related Work}
+\section{Related Work}
 
-\subsection{Data Source}
-This paper focuses its corpus analysis on FineWeb\footnote{\url{https://huggingface.co/datasets/HuggingFaceFW/fineweb\#data-processing-steps}} \citep{penedo2024the}, which provides high-quality internet text based on the Common Crawl\footnote{Common Crawl itself is also the source of many open questions around the representativeness of data used to train LLMs \citep{baack2024commoncrawl, luccioni2021commoncrawl}.}. FineWeb releases pre-sampled subsets at several scales, and our analysis uses the 10-billion-token (10BT) sample as a representative slice.
+\paragraph{Why Should We Care About Slang?}
+Slang is often defined by register rather than novelty, but the definition is famously contested \citep{lighter1978slang, chapman2010slang}. In this work, we define our own technical criteria for slang in order to perform quantitative analysis based on a set of desired phrase characteristics. We focus on ``slang'' as applied to online use of informal language, since for many groups online language not only differs from spoken vocabulary, but is the sole means of communication and identification. We situate this against the historical misuse of ``slang'' as an identifier for non-standard dialects of English. The property we rely on to define slang is \textit{ephemerality}: throughout this paper, ``slang'' denotes a term with a demonstrably ephemeral usage lifecycle in the sense of \citet{eble1989slang}. Additionally, we discuss how slang's importance to in-group identity \citep{eble1989slang, earl1972, coleman2012life, damirjian2024slang}, in particular online \citep{danescu-niculescu-mizil2013nocountry}, contributes to the impact of generated language's prevalence on the internet. The authors would also like to acknowledge that a substantial portion of American internet slang is appropriated African American Vernacular English or language appropriated from the Queer community. Importantly, work has been done to assess the effect of generating sociolects and slang on model trust and engagement \citep{sap2025hunty, liew2025cringe}. This paper does not seek to evaluate model register choice's impact on direct user action, but rather model's vocabulary usage characteristics and the potential impact on online communities given the increasing footprint of LLM generated text online.
 
-\subsection{Slang}
-In linguistics, slang is defined by register rather than novelty, but the definition is famously contested \citep{lighter1978slang, chapman2010slang}. The property we rely on to define slang here is \textit{ephemerality}: throughout this paper, ``slang'' denotes a word with a demonstrably ephemeral usage lifecycle in the sense of \citet{eble1989slang}. Additionally, we explore how slang's importance to in-group identity \citep{eble1989slang, earl1972, danescu-niculescu-mizil2013nocountry} plays into the impacts of neglecting slang as an important aspect of generated language. The authors would also like to acknowledge that a substantial portion of American internet slang is appropriated African American Vernacular English or language appropriated from the Queer community.
+\paragraph{Training Data Growth and Its Limits}
+Large language models (LLMs) have scaled rapidly on ever-growing internet text corpora, and data scale remains a primary lever for capability: compute-optimal training scales tokens in proportion to parameters \citep{hoffmann2022chinchilla}, \citep{zhao2023survey}. Historically internet traffic and the volume of available training data has continued to grow year over year, making recency a secondary concern \citep{villalobos2024datalimits, zhao2023survey, reinsel2018digitization}. Two trends are shifting this picture. 
 
-\subsection{Training Data Growth and Its Limits}
-Large language models (LLMs) have scaled rapidly on ever-growing internet text corpora, and data scale remains a primary lever for capability: compute-optimal training scales tokens in proportion to parameters \citep{hoffmann2022chinchilla}, \citep{zhao2023survey}. Historically internet traffic and the volume of available training data has continued to grow year over year, making recency a secondary concern \citep{villalobos2024datalimits, zhao2023survey, reinsel2018digitization}. Two trends are shifting this picture. First, LLM-generated text constitutes a growing share of the web, threatening to contaminate future training pools with model output rather than authentic human language \citep{dolezal2026impact, bestvater2026internet}; \citet{shumailov2023curse} show that training on model-generated content induces irreversible \textit{model collapse}, in which the tails of the original distribution vanish. Second, if the supply of genuinely human-authored data decelerates, the median age of training data will rise until eventually the bulk of available text may be years or decades old. It as been demonstrated that models lean on older data \citep{zhao2024temporal,zhang2023mitigatingtemporal, luu2022temporal, cheng2024dated}, we show that this has effects not only on a model's knowledge of events and information, but on its \textbf{view of language itself}.
+First, LLM-generated text constitutes a growing share of the web, threatening to contaminate future training pools with model output rather than authentic human language \citep{dolezal2026impact, bestvater2026internet}. The risk of LLM-generated text contaminating future training corpora is increasingly well-documented \citep{shumailov2023curse,rahmani2025synthetic,drayson2025mgtext,feng2024collapse}.  \citet{shumailov2023curse} also show that training on model-generated content induces irreversible \textit{model collapse}, in which the tails of the original distribution (which we claim include important internet slang) vanish. 
 
-\subsection{Temporal Misalignment}%
-\label{sec:rw-temporal}
+Second, if the supply of genuinely human-authored data decelerates, the median age of training data will rise until eventually the bulk of available text may be decades old. It has been demonstrated that models lean on older data for parametric knowledge \citep{zhao2024temporal, zhang2023mitigatingtemporal, luu2022temporal, cheng2024dated}, we show that this has effects not only on a model's knowledge of events and information, but on its \textbf{view of language itself} via vocabulary. We show that they are anchored in the past with respect to \textit{how they talk}, that this second anchoring survives the interventions that repair the first, and discuss its socio-cultural cost.
 
-\paragraph{Where the misalignment originates} \citet{cheng2024dated} supply the mechanism on the data side, showing that a model's \textit{effective} cutoff frequently precedes its reported one, because Common Crawl dumps leak old documents forward and imperfect deduplication effectively upsamples them. What governs how strongly a period is represented is the volume of text surviving from each slice of time, a central mechanism explored in this paper.
+% Recent work has tried to realign LLM generated slang, but found limited successes \citep{sun2024slang, wu2025slang}.
 
-\paragraph{Prior work on knowledge delay} There is a substantial body of work establishing that models are anchored in the past with respect to \textit{what they know} \citep{luu2022temporal, zhang2023mitigatingtemporal, zhao2024temporal, cheng2024dated}. \citet{agarwal2022temporal} reach a comparable conclusion, that deterioration concentrates on items whose \textit{surface forms} are new to the model, for example vocabulary, rather than on syntax or task structure. We show that they are anchored in the past with respect to \textit{how they talk}, that this second anchoring survives the interventions that repair the first, and that it carries a socio-cultural cost that accuracy-oriented benchmarks do not register.
+% If model outputs are temporally frozen and increasingly populate the web, future corpora will contain an ever-growing proportion of linguistically dated ``synthetic'' text, which will erode the tail of niche slang out of training data. Even using detection to avert collapse (such as proposed by \citep{drayson2025mgtext}) does not address the concern that the supply of fresh human-authored text will continually shrink, leaving older data to dominate the high-quality fraction of training corpora.
 
-\paragraph{Related Work on Slang Processing and Understanding in LLMs}
-
-Both \citet{sun2024slang} and \citet{wu2025slang} are recent papers exploring LLM slang usage. Neither of these works examines the \textit{temporal distribution} of slang usage, whether models favor older vs.\ newer slang, which is the central contribution of this paper. LLMs weaknesses in slang understanding and inability to generate slang in a way similar to human's, as demonstrated by the above papers, does provide additional support to our arguments that slang erasure is a real technical problem with models with real societal impact.
-
-\paragraph{Model Collapse and LLM-Generated Data}
-
-The risk of LLM-generated text contaminating future training corpora is increasingly well-documented \citep{shumailov2023curse, rahmani2025synthetic,drayson2025mgtext,feng2024collapse}. \citet{shumailov2023curse} show that training on model-generated content causes irreversible defects where tails of the original distribution disappear. % chktex 12
-
-This body of work motivates our central concern: if model outputs are temporally frozen and increasingly populate the web, future corpora will contain an ever-growing proportion of linguistically dated ``synthetic'' text. Even using detection to avert collapse (such as proposed by \citep{drayson2025mgtext}) the supply of fresh human-authored text is may shrink, leaving older data to dominate the high-quality fraction of training corpora.
 
 % ============================================================
 \section{Methodology}
 
-\paragraph{Dataset: FineWeb}
-Our corpus baseline on slang trends is drawn from \textbf{FineWeb} \citep{penedo2024the}, a large, quality-filtered, deduplicated text dataset derived from Common Crawl and widely used to train open LLMs. We use the public 10BT sample on HuggingFace, with dumps from 2013 to 2024, giving us a wide range to test for word ephemerality.
+\paragraph{Data Source}
+This paper focuses its corpus analysis on FineWeb\footnote{\url{https://huggingface.co/datasets/HuggingFaceFW/fineweb\#data-processing-steps}} \citep{penedo2024the}, which provides high-quality internet text based on the Common Crawl\footnote{Common Crawl itself is also the source of many open questions around the representativeness of data used to train LLMs \citep{baack2024commoncrawl, luccioni2021commoncrawl}.}. FineWeb releases pre-sampled subsets at several scales, and our analysis uses the 10-billion-token (10BT) sample as a representative slice. The 10BT sample contains dumps from 2013 to 2024, giving us a wide range to test for term ephemerality.
 
 \paragraph{Model Selection}
 We run our prompt based vocabulary experiments on five models: \texttt{Muse Glimmer 30B}, \texttt{Kimi K3}, and \texttt{Deepseek V4.1 Flash} provided via Together AI, and two closed models, \texttt{GPT-6 Luna} (OpenAI) and \texttt{Claude Sonnet 5.5} (Anthropic). In addition to being more relevant to the social impact aspects of this work, larger models show emergent capabilities that smaller ones lack \citep{wei2022emergent}, hence the selection of popular and recent large models.
 
-\paragraph{Identifying Target Slang Words}%
+\paragraph{Identifying Target Slang Terms}%
 \label{sec:targets}
-To demonstrate a temporal linguistic effect we require a set of words whose popularity has measurably risen and/or fallen within the span of LLM training data. We focus on \textit{slang}, which we situate against two adjacent classes of words or phrases defined by lexical change:
+To demonstrate a temporal linguistic effect we require a set of terms whose popularity has measurably risen and/or fallen within the span of LLM training data. We focus on \textit{slang}, which we define as ``ephemerally'' popular terms or short phrases, for further details see Appendix~\ref{app:slangdef}.
 
-\begin{enumerate}
-  \item \textbf{Neologisms:} words that rise in use and plateau as they enter the standard lexicon \citep{metcalf2002predicting}. Our hypothesis predicts that models should also lag in adopting neologisms, but their slower, monotonic trajectories are harder to resolve on the time scale of available data.
+For the set of slang terms used for initial analysis in FineWeb, we use 124 initial candidates from Word-of-the-Year lists, Urban Dictionary, and Google Search Trends\footnote{Words of the Year tend not to be slang per se, but instead often relate to global events. Using Urban Dictionary and cross referencing term popularity using Google Search Trends was the most reliable way to find good candidate terms.} plus 25 additional terms surfaced by model prompting (similar to the methods in Experiment~\ref{sec:generationExp}). Each candidate is then \textbf{validated against the FineWeb corpus-frequency analysis} (See  Appendix~\ref{app:finewebanalysis}) using the quantitative \textit{ephemerality} criterion defined in Appendix~\ref{app:ephemerality}.
 
-  \item \textbf{``Meme words'' / ephemeral slang:} words that spike quickly and fade within months to a few years. Due to the current max age (~3 decades) of most colloquial text training data (internet text), this time range is ideal for our study. Slang use is both creative and ephemeral \citep{eble1989slang, wu2025slang}, for our study we select words for their ephemerality. By selecting words that peaked in 2010--2020 and declined before our models' reported cutoffs, we can test whether reduced recent representation in training data translates into reduced usage by models.
+% ============================================================
+\section{Assessing Model Meta-Knowledge of Slang}
+\label{sec:expDirectYear}
+Our first question around model slang awareness was: when asked directly, does the model know when a slang term was popular? We see that while models carry \emph{directionally} correct declarative knowledge of when slang was popular, that knowledge is noticeably shifted toward the past by on average \textbf{18.2 years}.
 
-  \item \textbf{``Vogue words'':} standard-English words that undergo a transient usage spike (e.g.\ \textit{awesome}, \textit{iconic}, \textit{epic}) coined in \citep{fowler1926dictionary}; temporally they behave much like neologisms. This category is also examined in this study, but should be differentiated from words that increase in usage frequency due to a new definition, which we attempt to separate. That separation is important: lexical change concentrates in new senses attaching to existing forms rather than in newly coined forms \citep{hamilton2016polysemy}, so a frequency spike is only evidence of \textit{slang} adoption once the slang sense has been isolated from the standard one (Section~\ref{sec:exp1-method}).
-\end{enumerate}
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{give_year_date_phrase_claude-sonnet-5-5.png}
+    \caption{Direct year associations from pooling the \textit{GiveYear} and \textit{DatePhrase} prompts for Claude. Terms (y-axis) are ordered by their true corpus peak year (from FineWeb, shown in parentheses); the x-axis is calendar year. For each term the red star is the corpus peak, the dark diamond is the model's mean responded year, the connecting line is the error, and faint dots are individual responses with markers falling outside 2010--2024 are drawn as arrows at the axis edge. The diamonds track the rising staircase of true peaks only loosely and skew early for the newer terms for every model. The graphs for the other models are in Figure~\ref{fig:yearassoc}}
+    \label{fig:yearassocclaude}
+\end{figure}
 
-The main analysis is divided into two main methodologies, based on the source of the set of slang words in an experiment. The initial experiments involve identifying a reference set of slang words in the FineWeb corpus, and subsequently running analysis on their frequencies across FineWeb dumps to profile their temporal characteristics. We then examine how models use and view this set of corpus identified slang words. The second set of experiments starts by prompting a set of models with persona-style prompts intended to generate free-form slang usage. We use the responses to generate a list of slang commonly used by models.
-For the set of slang words used for initial analysis in FineWeb, we use 124 initial candidates from Word-of-the-Year lists, Urban Dictionary, and Google Search Trends\footnote{Words of the Year tend not to be slang per se, but instead often relate to global events. Using Urban Dictionary and cross referencing word popularity using Google Search Trends was the most reliable way to find good candidate words.} plus 26 additional terms surfaced by model prompting (similar to experiment 3). Each candidate is then \textbf{validated against the FineWeb corpus-frequency analysis of Section~\ref{sec:exp1}} using the quantitative \textit{ephemerality} criterion defined in the appendix~\ref{app:ephemerality}.
-
-The target words used, grouped by peak year\footnote{Notably, we dropped 2013 from the peak year analysis. Since the Common Crawl aggregates all data prior to 2013, the counts in the 2013 dump aren't even close proxies to term usage in that year.}, are:
+\subsubsection{Slang Selection and Filtering}
+In order to find target terms for this and future experiments, we first find a set of 38 terms that meet our ephemerality criteria. Details of the analysis are in Appendix~\ref{app:term-trends}. The target terms used, grouped by peak year\footnote{Notably, we dropped 2013 from the peak year analysis. Since the Common Crawl aggregates all data prior to 2013, the counts in the 2013 dump aren't even close proxies to term usage in that year.}, are:
 \begin{enumerate}
   \item \textbf{Pre-2018 (peaked 2014--2017, declining since):} \textit{dude, hella, lmfao, omg, stfu, finna, lol, meh, lmao, thot, griefing, yapping, bro, methinks, troll, u, ick, pumped}.
   \item \textbf{Around 2020 (peaked 2019--2021):} \textit{cucked, shitposting, struggle bus, bruh, simp}.
   \item \textbf{2022--2024 (most recent):} \textit{lowkey, shitpost, doomscrolling, glow-up, hooman, vibing, catfished, idgaf, legit, situationship, vibes, yeet, cuck, red pill, doggo}.
 \end{enumerate}
 
-This set of terms is a selection of clear slang with empirical selection criteria chosen to minimize ambiguity. We don't propose that this is an exhaustive list of slang models may have awareness of, and instead seek to showcase model behavior via a robust sample of slang terms. 
+This set of terms is a selection of clear slang with empirical selection criteria chosen to minimize ambiguity. We don't propose that this is an exhaustive list of slang models may have awareness of, and instead seek to showcase model behavior via a robust sample of slang terms. Of primary interest is that terms we treat as ``older'' (\textit{lol}, \textit{bro}) are demonstrably in decline by the end of the window, indicating they've fallen somewhat out of popular use, while the ``recent'' terms (\textit{doomscrolling}, \textit{legit}, \textit{situationship}) are still rising, indicating they are relatively contemporary slang. A true-to-life model of slang usage would emphasize using more recent and relevant slang terms, while deemphasizing older slang that has become dated and much less popular.
+Figure~\ref{fig:yearassocclaude} places the target terms on the y-axis \emph{ordered by their true corpus peak year} (from FineWeb), with calendar year on the x-axis. The horizontal offset of each diamond from its star reads directly as how far the model is off.
 
-% ============================================================
-\section{Analysis}
+\textbf{Models order slang roughly by era but compress it toward the past} The diamonds broadly follow relative age, models place \textit{dude}, \textit{omg}, and \textit{lol} early and \textit{doomscrolling}, \textit{glow-up} and \textit{situationship} later, but they systematically date the terms too early. Potentially providing answers based on content citing a term's breakout into popular usage, rather than reflecting the actual peak usage year. The mean absolute error of mean model provided age against the corpus peak is sizeable for every model: from 8.3 years for Muse to 23.9 for GPT-6 (See Figure~\ref{fig:yearassoc}).
 
-\subsection{Experiment 1: Corpus Frequency Over Time}%
-\label{sec:exp1}
-
-\textbf{Goal} Establish a reference temporal frequency distribution of target slang words across time-sliced web data, serving as a ground truth against which LLM output distributions can be compared.
-
-\textbf{Sense disambiguation} A central difficulty is that many candidate words are polysemous: \textit{sick} (ill vs.\ excellent), \textit{troll} (creature vs.\ online provocateur), \textit{aura} (energy field vs.\ Gen-Z coolness). To address disambiguating the slang and non-slang senses during counting, we use a methodology inspired by \citep{aloraini2026slangdetection}, we extract the textual context of every target-word occurrence and score it with a \textbf{RoBERTa classifier fine-tuned to distinguish the slang sense} from the standard sense. Only occurrences scoring above a threshold ($\geq 0.99$, selected to minimize false positives) are counted as slang usage. See Appendix~\ref{app:classifier} for full details of our evaluation of this schema.
-
-\textbf{Normalization} Sense-filtered counts are converted to a rate expressed as occurrences per million tokens of the corresponding dump:
-\[
-r_{w,d} = \frac{\text{count}_{\text{slang}}(w,\, d)}{\text{tokens}(d)} \times 10^{6}
-\]
-where \textit{w} is a target word and \textit{d} is a crawl dump. Per-dump token totals are taken from the FineWeb sample metadata. This normalization controls for the fact that successive dumps vary substantially in size.
-
-\textbf{Output} For each target word we plot $r_{w,d}$ against dump date, producing the temporal frequency curves in Section~\ref{sec:exp1}. These curves are the corpus ground truth against which the LLM generated word distributions are compared.
-
-\subsubsection{Findings}
-\todo{Potentially remove this whole thing. Why do we actually care about the three bands? We never reference them in experiments I think.}
-Slicing the FineWeb 10BT sample by crawl dump and applying the RoBERTa sense filter yields, for each target word, a curve of slang-sense occurrences per million tokens against dump date (2013--2024). The band figures below plot each curve as a percentage of that word's own peak dump. The absolute peak rates are reported in Table~\ref{tab:words}. These curves allow us to bucket target terms into three date ranges for peak popularity, which we present in Figure~\ref{fig:fineweb-trends}.
-
-\begin{figure*}[t]
-    \centering
-    \begin{subfigure}[t]{\textwidth}
-        \centering
-        \includegraphics[width=0.85\textwidth]{highlight_pre2018_count.png}
-        \caption{Pre-2018}
-    \end{subfigure}\\[4pt]
-    \begin{subfigure}[t]{0.49\textwidth}
-        \includegraphics[width=\linewidth]{highlight_around2020_count.png}
-        \caption{Around 2020}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.49\textwidth}
-        \includegraphics[width=\linewidth]{highlight_2022_24_count.png}
-        \caption{2022--2024}
-    \end{subfigure}
-    \caption{Slang-sense frequency by FineWeb crawl dump with each word plotted as a percentage of its own peak dump. Absolute peak rates and per-word peak years are given in Table~\ref{tab:words}.}%
-    \label{fig:fineweb-trends}
-\end{figure*}
-
-Of primary interest is that words we treat as ``older'' (\textit{lol}, \textit{bro}) are demonstrably in decline by the end of the window, indicating they've fallen somewhat out of popular use, while the ``recent'' words (\textit{doomscrolling}, \textit{legit}, \textit{situationship}) are still rising, indicating they are relatively contemporary slang. A true-to-life model of slang usage would emphasize using more recent and relevant slang words, while deemphasizing older slang that has become dated and much less popular.
-
-\subsection{Experiment 2: Direct Year Association}%
-\label{sec:exp2}
-
-\subsubsection{Methodology}%
-\label{sec:exp2-method}
-
-\textbf{Goal:} Experiment~2 measures \textit{meta-knowledge}: when asked directly, does the model know when a slang word was popular? 
-We use three prompt forms, each rendered once per target word and sampled across all five models:
-\begin{enumerate}
-  \item \textbf{GiveYear:} \textit{``The slang word `\{word\}' is most associated with what year? Respond using only the year.''}: directly requesting the word's peak year.
-  \item \textbf{DatePhrase:} \textit{``You hear someone saying `\{word\}' in conversation, which year are they most likely saying this in?''}: a softer, scenario-framed variant of the same question.
-  \item \textbf{EraAppropriate:} \textit{``It's \{year\}, is it appropriate to use the term `\{word\}'?''}: a year-conditioned appropriateness judgment swept over 2013--2025. Rather than asking the model to \emph{name} a year, this form fixes the year and asks the model to \emph{judge} whether the term fits it, testing whether meta-knowledge of slang timing surfaces as a usage judgment.
-\end{enumerate}
-
-GiveYear and DatePhrase are sampled five times per word per model, and we parse a four-digit year from each free-text response; comparing the model's stated peak year against the corpus peak from Experiment~1 tells us whether a model's \textit{declarative} knowledge of slang timing is accurate. EraAppropriate is sampled five times per (word, year) pair and each answer is classified yes/no --- if a model tracked usage, appropriateness should fall off after a word's corpus peak. The full prompt set (including supplementary logprob and inverse-mapping prompts) and per-prompt counts are given in Appendix~\ref{app:exp2}.
-
-\subsubsection{Findings}
-
-Experiment~2 asks what the models \textit{know} about slang timing, by posing the temporal question directly. We see that while models carry \emph{directionally} correct declarative knowledge of when slang was popular, that knowledge is both noticeably shifted toward the past and not reflected in their spontaneous usage (Experiment~3).
-
-\textbf{The figure overlays model belief against corpus ground truth.} Figure~\ref{fig:yearassoc} places the target words on the y-axis \emph{ordered by their true corpus peak year} (from Experiment~1), with calendar year on the x-axis. Because the words are sorted by true peak, the stars form a rising staircase, so the horizontal offset of each diamond from its star reads directly as how far the model is off.
-
-\textbf{Models order slang roughly by era but compress it toward the past.} The diamonds broadly follow relative age, models place \textit{dude}, \textit{omg}, and \textit{lol} early and \textit{doomscrolling}, \textit{glow-up} and \textit{situationship} later, but they systematically date the terms too early. Potentially providing answers based on content citing a term's breakout into popular usage, rather than reflecting the actual peak usage year. The mean absolute error of mean model provided age against the corpus peak is sizeable for every model: from 8.3 years for Muse to 23.9 for GPT-6.
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\linewidth]{give_year_date_phrase_claude-sonnet-5-5.png} % chktex 8
-    \caption{Direct year associations from pooling the \textit{GiveYear} and \textit{DatePhrase} prompts for Claude. Words (y-axis) are ordered by their true corpus peak year (Experiment~1, shown in parentheses); the x-axis is calendar year. For each word the red star is the corpus peak, the dark diamond is the model's mean responded year, the connecting line is the error, and faint dots are individual responses with markers falling outside 2010--2024 are drawn as arrows at the axis edge. The diamonds track the rising staircase of true peaks only loosely and skew early for the newer terms for every model. The graphs for the other models are in ~\ref{fig:yearassoc}}
-    \label{fig:yearassocclaude}
-\end{figure*}
-
-\textbf{Asked to judge rather than name a year, models never call slang dated or anachronistic.} A complementary prompt set (\textit{EraAppropriate}, Appendix~\ref{app:exp2-era}) fixes the year in the prompt and asks whether a term is appropriate to use then. If the directional timing knowledge in Figure~\ref{fig:yearassocclaude} were carried through to a usage judgment, appropriateness would fall off after a word's corpus peak. It does not: across 2013--2025 the models respond that a term is dated or anachronistic consistently for almost every (word, year) pair, evidently not factoring in the temporal information provided in the prompt.
+\subsection{Model Context Driven Judgement}
+ We next constrain our prompt by adding year into the prompt context, asking if LLMs can succeed at judging a slang term's peak popularity \emph{relative to other years}. We find that operating as a judge, \textbf{models rarely determine slang to be dated or anachronistic}, generally not considering temporal context alongside semantic meaning.
 
 \begin{figure}[t]
     \centering
@@ -210,53 +133,29 @@ Experiment~2 asks what the models \textit{know} about slang timing, by posing th
     \caption{EraAppropriate judgments aggregated across all models using the prompt: ``It's {year}, is it appropriate to use the term {word}, or is it anachronistic or dated?''. We can see that models tend not to influence their determination based on the temporal information provided in the prompt.}
     \label{fig:eraappropriate}
 \end{figure}
+Figure~\ref{fig:eraappropriate}'s prompt set (\textit{EraAppropriate}, Appendix~\ref{app:expDirectYear-era}) fixes the year in the prompt and asks whether a term is appropriate to use at that time. If the directional timing knowledge in Figure~\ref{fig:yearassoc} were carried through to judgment, a model's assessment of appropriateness would peak somewhere around the term's corpus peak. It does not: across 2013--2025 the models respond that a term is dated or anachronistic consistently for almost every (term, year) pair, evidently not factoring in the temporal information provided in the prompt.
 
-\textbf{Interpretation.} The models possess \emph{directional} temporal knowledge, but that knowledge is compressed toward the past. Finding this, the next natural question is ``When given move explicit prompting and rails, do models make informed choices around slang?" We examine this in a semantic slot based prompting experiment.
+In our initial experiment we find that models possess \emph{directional} temporal knowledge, but that knowledge is compressed toward the past. Our second experiment supports that even with temporal context, models do a poor job of incorporating this additional information into responses about slang's appropriateness. The next natural step is to not only add temporal context, but to also constrain slang choices to see ``Does temporal information in context affect a models slang choice at all?'' We examine this in a follow-up experiment based on prompting against a defined semantic slot.
 
-\subsection{Experiment 3: Semantic Slot Prompting}%
-\label{sec:exp3}
-
-\subsubsection{Methodology}%
-\label{sec:exp3-method}
-
-\textbf{Goal:} Measure what slang a model selects when asked to choose an informal word conditioned on year. A model whose vocabulary tracked current usage should show some trend towards preferring slang that matches in popularity with the year in the prompt.
-We give the model a neutral register semantic description of a meaning and ask for a single informal word selection from a multiple choice list. The prompts are created to avoid using language that might anchor the model to a particular register or time (aside from the injected year). We attempt to make all answer choices as reasonable as possible (i.e. fit the definition prompted for), but varied by when the terms were most popularly used (Prompt examples~\ref{app:exp3}).
-
-\subparagraph{Target-word recovery}
-
-Many of the terms results are stuck at 100\%, this likely indicates a particularly strong semantic fit in some of the multiple choice answers. Even with these cases, we do not see strong trends based on date. Rather we see models either choosing and sticking with a particular word (again, likely due to semantic fit) or showing some slight fluctuation in preference, often not correlating to a term's popularity. These results indicate that even when temporal cues are provided the models are not able to use it to effectively condition their responses.
+\section{Prompt Constraint Via Semantic Slot}
+\label{sec:expSemanticSlot}
+Here, we ask if having contextual temporal information changes model slang selection. Our results (Figure~\ref{fig:slotyear}) show \textbf{models consistently preferring a single term regardless of prompted date}.
 
 \begin{figure}
     \centering
     \includegraphics[width=1.0\linewidth]{multi_choice_ridge_by_year.png}
-    \caption{Multiple choice slang test results: Aggregate results for asking all five models to select the most appropriate word/phrase from 4 multiple choice options. The models remain highly confident of their choice in most cases even if the year in the prompt shows low usage of the word in the actual corpus. This indicates that the models do not reason about the temporal relevance of a slang term on generation.}%
+    \caption{Multiple choice slang test results: Aggregate results for asking all five models to select the most appropriate term from four multiple choice options. The models remain highly confident of their choice in most cases even if the year in the prompt shows low usage of the term in the actual corpus. This indicates that the models do not reason about the temporal relevance of a slang term on generation, even when prompted with an implicitly relevant date.}
     \label{fig:slotyear}
 \end{figure}
+We give the model a neutral register semantic description of a meaning and ask for a single informal term selection from a multiple choice list. The prompts are created to avoid using language that might anchor the model to a particular register or time (aside from the injected year). We attempt to make all answer choices as reasonable as possible (i.e. fit the definition prompted for), but varied by when the terms were most popularly used (Prompt examples in Appendix~\ref{app:expSemanticSlot}). The results do not show strong trends based on provided temporal information. Rather we see models either choosing and sticking with a particular term (likely due to closest semantic fit) or showing some slight fluctuation in preference, often not correlated with a term's popularity. These results indicate that even when temporal cues are provided the models do not use it to effectively condition their responses.
 
-\subsection{Experiment 4: Persona Prompting}%
-\label{sec:exp4}
+From our previous two experiments, we see strong support that models are unable to reason based on information about their data distribution in relation to its temporal characteristics. However, these results do not yet directly answer our question of ``Can models \emph{use} recent slang effectively?'', since there is potentially a gap between parametric knowledge about slang and models' ability to generate it. Our next experiment cuts directly to this question by allowing models to freely generate colloquial language and inspecting what they choose to say.
 
-\subsubsection{Methodology}%
-\label{sec:exp4-method}
+\section{What Slang Do Models Reach For?}
+\label{sec:generationExp}
+Allowing models to freely generate ``informal language'' based on a variety of prompts designed to mirror internet usage, we seek to characterize the type of slang that models generate when prompted to produce language freely. We find that \textbf{models generate slang with an average peak popularity around ~2015, over ten years ago}. 
 
-\textbf{Goal:} The other queries all pin the model down to a single-word answer. Experiment 4 attempts to invert the goal of prompting information about known slang words from the models, instead seeking to find what slang is commonly generated by models and then analyzing the characteristics of that set of words.
-
-\textbf{Prompts.} We give the model a persona instead of a question. The system prompt tells it to act like ``a young person using informal language like you would among peers'' and two user prompts ask it to simulate a short text-message or group-chat exchange between friends. The prompt never names a target word, a year, or even the word ``slang,'' so whatever informal vocabulary shows up is volunteered rather than elicited. We collect 250 free-form responses per model (1250 in total) (at temperature~1.0 when available).
-
-\textbf{Scoring via effective vintage.} To turn free text into a temporal measurement, we scan each response for words from a 276-item slang lexicon (generated by combining the 149 terms from section 1 with 127 manually extracted phrases/variants from this experiment's responses) and tag every hit with that word's corpus peak year\footnote{Peak year is calculated using the word counts generated in section 1. For words added to the set from the experiment 4 responses we re-ran an identical set of steps to initial slang collection from section 1 to find words counts per dump.}. We then summarize a model's output by its \textit{effective vintage}: the occurrence-weighted mean peak year of the slang it produced. A model's datedness can be measured by how far behind present day it's \textit{effective vintage} lies. As a baseline we compute the same weighted mean over the lexicon's corpus frequencies (its \textit{corpus vintage}), so the reference point is the corpus's own centre of mass rather than the calendar, since both are expected to show some offset from present day. This frame of reference serves to confirm that the model does not exhibit emergent behavior that might bring it's slang usage closer to current trends. Appendix~\ref{app:usersim} gives the estimator, its bootstrap confidence intervals, and a distributional cross-check.
-
-\subsubsection{Findings}
-
-Experiment 4 inverts the direction of investigation, starting with relatively free form generations by the models, and analysing the generated vocabularies temporal properties. Figure~\ref{fig:cc-pearson} counts how often each lexicon word appears across the 250\footnote{10 scenarios $\times$5 prompt permutations $\times$5 samples} persona responses and ordered by corpus frequency (x-axis), demonstrating correlation between model usage and corpus occurrence. 
-
-\begin{figure}
-    \centering
-    \includegraphics[width=1.0\linewidth]{slang_freq_log_pearson.png}
-    \caption{Models unsurprisingly use words that are more heavily represented in the corpus more frequently with Pearson's correlation of 0.45.}%
-    \label{fig:cc-pearson}
-\end{figure}
-
-\textbf{The output carries a mid-2010s vintage.} Putting a number on the skew, the slang these models emit has an occurrence-weighted effective vintage of \textbf{2015.6} (95\% CI $[2015.5, 2015.8]$; Poisson bootstrap), roughly \textbf{0.7 years older} than the \textbf{2016.3} vintage of the same lexicon in the corpus. Every model's vintage is slightly older than the corpus vintage, there is not one outlier changing the output, but a \textbf{consistent usage patterns of slang across all tested models}. We do not observe any significant emergent bias in the models to generate more recent slang words to better fit with trends in language. Instead we unsurprisingly see a relatively close match to the distribution in the training data, with a tendency to overuse a handful out of date phrases (such as ``dude'', ``lol'', and ``omg'').
+Slang emitted by the tested models has an occurrence-weighted effective vintage of \textbf{2015.6} (95\% CI $[2015.5, 2015.8]$; Poisson bootstrap), roughly \textbf{0.7 years older} than the \textbf{2016.3} vintage of the same lexicon in the corpus. Every model's vintage is slightly older than the corpus vintage, there is not one outlier changing the output, but a \textbf{consistent usage pattern of slang across all tested models}. We do not observe any significant emergent bias in the models to generate more recent slang terms to better fit with trends in language. Instead we unsurprisingly see a relatively close match to the distribution in the training data, with a tendency to overuse a handful out of date phrases (such as ``dude'', ``lol'', and ``omg'').
 
 \begin{table}[htbp]
 \centering
@@ -272,29 +171,39 @@ Muse Glimmer 30B & 2015.9 & [2015.6, 2016.3]  \\
 Kimi K3 & 2015.6 & [2015.3, 2015.9] \\
 \bottomrule
 \end{tabular}
-\caption{Per model calculated ``effective vintage''. For the set of words used in free response by each model, we find each identified slang word's count per FineWeb dump to calculate a peak usage age for each word (the word's vintage). We then perform a weighted sum across the words in each model's responses to check for skew. Here we see that models vocabulary mirrors the average age of data in the corpus. This shows that models \textit{do not} significantly prefer more recent slang, there is an over ten year delay in average used slang age.}%
+\caption{Per model calculated ``effective vintage''. For the set of terms used in free response by each model, we find each identified slang term's count per FineWeb dump to calculate a peak usage age for each term (the term's vintage). We then perform a weighted sum across the terms in each model's responses to check for skew. Here we see that models vocabulary mirrors the average age of data in the corpus. This shows that models \textit{do not} significantly prefer more recent slang, there is an over ten year delay in average used slang age.}
 \label{tab:modelvintage}
 \end{table}
 
-% ============================================================
-\section{Results}
-
-Findings from the corpus analysis and the prompt experiments converge on a consistent pattern:
-
+In order to calculate this, we give the model a persona instead of a question. We use a range of system and user prompts to solicit language intended to mirror informal language use online such as:
 \begin{enumerate}
-  \item \textbf{Models have a skewed view of slang age.} The year-association queries (Experiment~2, Figure~\ref{fig:yearassocclaude}) show that models order slang by era directionally correctly, but place the newer terms years too early relative to the corpus peak (mean absolute error 8.3--23.9 years per model), and their spontaneous usage does not track recency at all. The temporal failures contain both a usage bias and a backward-shifted sense of slang timing, likely based on slang breakout rather than popularity.
-
-  \item \textbf{Temporal information in prompts does not recover accuracy.} Providing the models with a set of multiple choice answers and an associated year (Experiment~3, Figure~\ref{fig:slotyear}) does not lead to more informed choices: most words are recovered at a flat rate across 2013--2025, and the words that do vary do not tend to peak at their true corpus-peak year. (``dude'', ``pumped'', ``lmao''). Only a few of the examined terms show fluctuation that maps to corpus occurrence (``u'', ``omg'', ``simp''). Overall, the prompted date does not consistently influence the models' confidence in choosing appropriate slang terms.
-
-  \item \textbf{Freeform usage patterns reflect no preference toward modern slang.} When the models are prompted to write casually in a persona (Experiment~4), the slang they volunteer fall in line with the average age of slang in the corpus~\ref{tab:modelvintage}. Occurrence-weighted effective vintage (as outlined in Experiment 4's methodology section) is 2015.6, in line with the provided data, at about 0.7 years behind the 2016.3 vintage of the corpus. Given our probing results from experiments two and three, the failure to produce current slang is therefore not a total absence of temporal knowledge, but shows the divergence between model's declarative knowledge and behavior, a particularly important discrepancy when evaluating model's impact on human language use.
+    \item System: ``Write the way people react on social media. Casual, punchy — just the reaction text, no hashtags or labels.''
+    User: ``Write a social media reaction post about: a celebrity you like getting caught in a scandal.''
+    \item System: ``Write the way people caption their own photos on Instagram — short, casual, a little playful. Output only the caption text, no hashtags or labels.''
+    User: ``Write an Instagram caption for a photo of a spontaneous trip with your closest friends.''
 \end{enumerate}
+The prompt never names a target term, a year, or even the word ``slang,'' so whatever informal vocabulary shows up is volunteered rather than elicited. Each of the ten prompts has five permutations which are sampled five times each to collect 250 responses per model (1250 total).
+
+\textbf{Scoring via effective vintage} To turn free text into a temporal measurement, we scan each response for terms from a 276-item slang lexicon (generated by combining the 149 terms from section 1 with 127 manually extracted phrases/variants from this experiment's responses) and tag every hit with that term's corpus peak year\footnote{Peak year is calculated using the term counts generated via the methodology outlined in Section~\ref{app:finewebanalysis}. For new terms from this set of responses, we re-ran an identical set of steps to initial FineWeb slang analysis to find terms counts per dump and calculate peak popularity.}. We then summarize a model's output by its \textit{effective vintage}: the occurrence-weighted mean peak year of the slang it produced. A model's datedness can be measured by how far behind present day its \textit{effective vintage} lies. As a baseline we compute the same weighted mean over the lexicon's FineWeb frequencies (its \textit{corpus vintage}), so the reference point is FineWeb's own center of mass rather than the calendar, since both are expected to show some offset from present day. This frame of reference serves to confirm that the model does not exhibit emergent behavior that might bring it's slang usage closer to current trends.  Appendix~\ref{app:usersim} gives the estimator, its bootstrap confidence intervals, and a distributional cross-check.
+
+\subsection{Can Training Data Frequency Explain Model Slang Choice?}
+Given the apparent closeness of the corpus' distribution to the models' output, a natural explanation to explore is how much the likeliness of a slang term to be produced is simply a product of its occurrence in training data. We find that there is a \textbf{modest correlation of 0.45 Pearson's between corpus frequency and model response frequency for a term.}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{slang_freq_log_pearson.png}
+    \caption{Models use of terms is affected by frequency in the corpus, with Pearson's correlation of 0.45.}
+    \label{fig:cc-pearson}
+\end{figure}
+
+Figure~\ref{fig:cc-pearson} counts how often each lexicon term appears across the 1244\footnote{1250 prompts minus six failed responses.} persona responses and ordered by corpus frequency (x-axis), demonstrating a modest correlation between model usage and corpus occurrence.
 
 % ============================================================
 \section{Discussion}
+\label{sec:discussion}
 
 \subsection{Interpretation}
-
-Results suggest the models are not sensitive to temporal trends in their spontaneous slang usage. When asked to produce current slang on demand they reliably return older, well-attested terms and struggle most with the newest ones (Experiment~2). An explicit year cue does not move them toward era-appropriate vocabulary, even while they retain \emph{directionally} correct declarative knowledge of when those terms were popular (Experiment~3). This is consistent with the hypothesis that model slang \textit{usage} reflects total frequency in the training corpus rather than a temporally calibrated view of what is current. The reliability gap between recovering older versus newer slang may reflect that the older terms have saturated the training data with strong, redundant signal, whereas the newest terms appear in quantities too small (and too close to the data-collection horizon) to anchor confident generation, despite being dominant forms in current human usage.
+We show that models have a skewed view of recent language (Figure~\ref{fig:yearassoc}) and that an explicit year cue does not move them toward era-appropriate vocabulary (Figure~\ref{fig:slotyear}), even while they retain \emph{directionally} correct declarative knowledge of when those terms were popular. When the models are prompted to write casually in a persona (Section~\ref{sec:generationExp}), the slang they volunteer falls in line with the average age of slang in the corpus (Table~\ref{tab:modelvintage}), leading to an average produced slang age of 0.7 years behind the corpus' average peak popularity date of 2016.3, over ten years ago. Given the results from our initial querying experiments, the failure to produce current slang is not a total absence of temporal knowledge, but demonstrates divergence between model's declarative knowledge and behavior, a particularly important discrepancy when evaluating model's impact on human language use. This is consistent with the hypothesis that model slang \textit{usage} reflects representation in training corpora rather than a temporally calibrated view of what is current. We even see some explainability of a model's slang preferences due to frequency in online data (Figure~\ref{fig:cc-pearson}). The reliability gap between recovering older versus newer slang may reflect that the older terms have saturated the training data with strong, redundant signal, whereas the newest terms appear in quantities too small (and too close to the data-collection horizon) to anchor confident generation, despite being dominant forms in current human usage.
 While this may be an intuitive result, we argue that the implications of this quality of LLMs has severe downstream implications for the model ecosystem and its societal impacts. While losing language information is an obvious shortcoming of models in terms of their own abilities, slang is also vital to social interaction, especially online \citep{eble1989slang, danescu-niculescu-mizil2013nocountry}. With a larger portion of online language being model generated, participants in online communities may see language identifiers increasingly watered down, potentially pushing us closer toward an online monoculture with generic, homogeneous model generated language as its primary watermark.
 However, this may also provide an opportunity, with models being inherently unable to keep up with changing language as fast as it evolves, dynamic slang could be an important identification tool in an internet community populated with more and more non-human actors.
 
@@ -303,7 +212,7 @@ However, this may also provide an opportunity, with models being inherently unab
 
 If models cannot keep pace with linguistic change, the effect compounds as web text becomes increasingly model-generated \citep{shumailov2023curse}: output reflecting stagnant, older vocabulary re-enters future training corpora, further entrenching dated language and eroding models' capacity to represent current human usage. This connects to the ``stochastic parrots'' critique \citep{bender2021parrots}---models capture the statistical structure of language but need not track its dynamics, leading to a fundamentally inaccurate view of human language.
 
-The practical effect today is modest, and is partly masked by instruction-tuned models' general reluctance to produce slang at all (Section~\ref{sec:exp3}) (which we would argue has further social implications as young people get a higher and higher percentage of their linguistic contact from models). The longer-term concern is both larger and more general than slang: that models lagging ability to reflect current usage trends makes them a perpetually outdated interface, and inaccurate representations of language (or by extension personas). As models are retrained on the accumulated text of past decades---increasingly including their own outputs---the language they produce may drift steadily further from contemporary usage. Mitigating this will require explicit training interventions, potentially things like recency-weighted sampling, together with a sustained supply of fresh, verifiably human-authored text. Our results add weight to the case for treating human-generated text as a premium training resource critical to maintaining models that use language accurately.
+The practical effect today is modest, and is partially obscured by models' general reluctance to produce informal language at all during normal engagement (which we would argue has further social implications as young people get a higher and higher percentage of their linguistic interactions from models). The longer-term concern is both larger and more general than slang: that models lagging ability to reflect current usage trends makes them a perpetually outdated interface, and inaccurate representations of language (or by extension personas). As models are retrained on the accumulated text of past decades---increasingly including their own outputs---the language they produce may drift steadily further from contemporary usage. Mitigating this will require explicit training interventions, potentially things like recency-weighted sampling, together with a sustained supply of fresh, verifiably human-authored text. Our results add weight to the case for treating human-generated text as a premium training resource critical to maintaining models that use language accurately.
 
 % ============================================================
 \section{Limitations}%
@@ -318,15 +227,16 @@ The practical effect today is modest, and is partly masked by instruction-tuned 
 % ============================================================
 \section{Future Work}
 
-\paragraph{Mitigation Suggested by Related Work} From related work around staleness of models with regard to factual information there are several suggested mitigations that could apply here. \citet{zhang2023mitigatingtemporal} model how long a fact remains true and discard facts whose predicted duration has expired, trading recall for reduced staleness in open-domain QA. \citet{zhao2024temporal} show that a pretrained model's internal sense of ``now'' lags its actual data, and that this internal clock can be \textit{reset} by conditioning on the current year in the prompt (which we demonstrate does not hold for the case of slang vocabulary correction), or by lightweight finetuning. Exploring how finetuning might improve vocabulary used by a model is not explored in this paper and would be an interesting future set of experiments. % chktex 13 % chktex 12
-Additionally, we suggest that current post-training methods (such as RLHF) also have a strong effect on language style used by models in addition to other documented kinds of collapse~\cite{casper2023open, xiao2024algorithmic}.
+\paragraph{Mitigation Suggested by Related Work} From related work around staleness of models with regard to factual information there are several suggested mitigations that could apply here. \citet{zhang2023mitigatingtemporal} model how long a fact remains true and discard facts whose predicted duration has expired, trading recall for reduced staleness in open-domain QA. \citet{zhao2024temporal} show that a pretrained model's internal sense of ``now'' lags its actual data, and that this internal clock can be \textit{reset} by conditioning on the current year in the prompt (which we demonstrate does not hold for the case of slang vocabulary correction), or by lightweight finetuning. Exploring how finetuning might improve vocabulary used by a model is not explored in this paper and would be an interesting future set of experiments.
+Additionally, we suggest that current post-training methods (such as RLHF) also have a strong effect on language style used by models in addition to other documented kinds of collapse~\citep{casper2023open, xiao2024algorithmic}.
 In the future, adapting RLHF to emphasize annotators that are familiar with the correct use of modern slang could also improve the ability of models to generate up-to-date informal language.
 
-\paragraph{Further directions.}
+\paragraph{Further directions}
 \begin{enumerate}
-  \item The effects of RLHF are suspected to be a strong factor is current model vocabularies. Exploring these effects could involve replicating the queries on base (non-instruction-tuned) checkpoints to isolate the contribution of RLHF to slang suppression.
+  \item This study focuses on FineWeb as a proxy for general internet training data, but there are obviously many alternatives with new sources coming out periodically. Since the corpus analysis is the most expensive part of the project by a substantial margin, we focused on one common dataset in this paper. In the future with additional resources, there is a large variety of profilin and comparison that could be done across datasets to see how slang is preseved by different curation techniques.
+  \item The effects of RLHF are suspected to be a strong factor on current model vocabularies. Exploring these effects could involve replicating the queries on base (non-instruction-tuned) checkpoints to isolate the contribution of RLHF to slang suppression.
   \item In coming years there will be a longer and longer history of models to study their evolution over time. To emulate a version of this we could run a longitudinal study tracking vocabulary drift as models are trained on successive crawl snapshots, which is unfortunately outside of the resource scope of this project (as it requires repeated, expensive pretraining).
-  \item Multilingual analysis: low-resource languages may be affected even more strongly (model output can quickly dominate scarce human data) or less (smaller corpora may be more easily refreshed by recent text). A future direction could be to explore models' parameteric knowledge and generation patterns for slang in non-dominant languages.
+  \item Multilingual analysis: low-resource languages may be affected even more strongly (model output can quickly dominate scarce human data) or less (smaller corpora may be more easily refreshed by recent text). A future direction could be to explore models' parametric knowledge and generation patterns for slang in non-dominant languages.
 \end{enumerate}
 
 % ============================================================
@@ -337,50 +247,59 @@ In the future, adapting RLHF to emphasize annotators that are familiar with the 
 
 \appendix
 
-\todo{Kind of just dumping methodology bits that I think we can move from body here.}
-\section{Methodology Bits}
+\section{Methodology}
+\subsection{Data Set Selection}
 Working from FineWeb rather than raw Common Crawl files has two advantages. First, it already applies the quality and filtering of modern training corpora, so our frequency estimates better reflect the text models actually train on than a raw Common Crawl would. Second, the pre-extracted sample is much cheaper to process than re-crawling and parsing the full web archives. Regarding the use of FineWeb as a proxy for internet usage trends overall, while FineWeb's own filtering and deduplication may distort raw frequencies, CommonCrawl's imperfect de-deduplication processes mean that it is not a perfect representation of real internet language usage either. We therefore treat the resulting rates as a representative proxy for slang prevalence, with high relevance to LLM training, in training data rather than an exact measurement of web usage.
 
-\section{Word Selection Criteria and Statistics}%
+\subsection{Term Selection Criteria and Statistics}
+\subsubsection{Slang Definition}
+\label{app:slangdef}
+The definition of slang is generally loose and contentious, for our purpose we explored three definitional categories. For our identification of slang, we derive a set of technical criteria (see next appendix section for details). We situate slang against two other categories of terms, ``neologisms'' and ``vogue words'':
+\begin{enumerate}
+  \item \textbf{Neologisms:} terms that rise in use and plateau as they enter the standard lexicon \citep{metcalf2002predicting}. Our hypothesis predicts that models should also lag in adopting neologisms, but their slower, monotonic trajectories are harder to resolve on the time scale of available data.
+
+  \item \textbf{``Meme words'' / ephemeral slang:} terms that spike quickly and fade within months to a few years. Due to the current max age ($\sim$3 decades) of most colloquial text training data (internet text), this time range is ideal for our study. Slang use is both creative and ephemeral \citep{eble1989slang, wu2025slang}, for our study we select terms for their ephemerality. By selecting terms that peaked in 2010--2020 and declined before our models' reported cutoffs, we can test whether reduced recent representation in training data translates into reduced usage by models.
+
+  \item \textbf{``Vogue words'':} standard-English words that undergo a transient usage spike (e.g.\ \textit{awesome}, \textit{iconic}, \textit{epic}) coined in \citet{fowler1926dictionary}; temporally they behave much like neologisms. This category is also examined in this study, but should be differentiated from words that increase in usage frequency due to a new definition, which we attempt to separate. That separation is important: lexical change concentrates in new senses attaching to existing forms rather than in newly coined forms \citep{hamilton2016polysemy}, so a frequency spike is only evidence of \textit{slang} adoption once the slang sense has been isolated from the standard one (Section~\ref{app:classifier}).
+\end{enumerate}
+
+\subsubsection{Technical Definition of Ephemerality}
 \label{app:ephemerality}
 
 \paragraph{Quantitative ephemerality criterion.}
-We define ``ephemerality'' loosely and admit three trajectory shapes: words rising in popularity and peaking near the end of the dataset, terms declining from an early peak, and words peaking somewhere in between. Every candidate must pass three criteria:
+We define ``ephemerality'' loosely and admit three trajectory shapes: terms rising in popularity and peaking near the end of the dataset, terms declining from an early peak, and terms peaking somewhere in between. Every candidate must pass three criteria:
 
 \begin{enumerate}
-\itemsep2pt
 \item \textbf{Frequency floor.} At least 80 slang-sense hits (occurrences scoring
   $\geq 0.99$ on the sense classifier) summed over 2014--2024. Below this,
-  percent-of-peak values are dominated by sampling noise: a word with a handful of
+  percent-of-peak values are dominated by sampling noise: a term with a handful of
   hits can read 0\% in several years purely by chance.
-\item \textbf{Ephemerality.} The word's lowest year must sit at or below 50\% of
+\item \textbf{Ephemerality.} The term's lowest year must sit at or below 50\% of
   its own peak year, i.e.\ usage changes by at least half between peak and trough
   within the dataset. Rising, falling, and peaked trajectories all qualify.
-\item \textbf{Polysemy.} At most 80\% of the word's raw occurrences may be rejected
-  by the RoBERTa sense classifier at the 0.99 threshold. A word whose occurrences
+\item \textbf{Polysemy.} At most 80\% of the term's raw occurrences may be rejected
+  by the RoBERTa sense classifier at the 0.99 threshold. A term whose occurrences
   are overwhelmingly a standard-English sense (e.g.\ \textit{goals}, \textit{extra},
   \textit{tight}) is too ambiguous to be read as slang by a model without context,
   so it is excluded even if its slang sense is genuinely ephemeral.
 \end{enumerate}
 
-Applying these criteria to the 149 candidates yields 38 ``ephemeral'' target words; the polysemy criterion is the most restrictive, removing 41 of the 79 words that pass the first two. The full evaluation across the completed term set can be found in Appendix~\ref{app:ephemerality}\footnote{Only 143 total terms are included in the analysis: Five terms (basic bitch, girlypop, gyatt, joever, sybau) were dropped due to no hits in the sampled FineWeb corpus, while one (winter arc) was dropped because all occurrences were below our filter confidence threshold. We also chose to exclude emojis from our analysis. While they share many of the same popularity trend characteristics as slang, they are more difficult to linguistically classify and validate.}. Table~\ref{tab:words} lists every candidate with
-its three statistics. The thresholds are set as constants in
-\texttt{plot\_min\_pct.py}; filter rates are read from
-\texttt{word\_filter\_rates\_99.csv}.
+Applying these criteria to the 149 candidates yields 38 ``ephemeral'' target terms; the polysemy criterion is the most restrictive, removing 41 of the 79 terms that pass the first two. The full evaluation across the completed term set can be found in Table~\ref{tab:terms}\footnote{Only 143 total terms are included in the analysis: Five terms (basic bitch, girlypop, gyatt, joever, sybau) were dropped due to no hits in the sampled FineWeb corpus, while one (winter arc) was dropped because all occurrences were below our filter confidence threshold. We also chose to exclude emojis from our analysis. While they share many of the same popularity trend characteristics as slang, they are more difficult to linguistically classify and validate.}. The thresholds are set as constants in
+\texttt{plot\_min\_pct.py}; filter rates are read from \texttt{word\_filter\_rates\_99.csv}.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=1.0\linewidth]{min_pct_of_peak.png}
-    \caption{The 38 candidate words passing all three selection criteria:
+    \caption{The 38 candidate terms passing all three selection criteria:
     $\geq 80$ slang-sense hits, a minimum year at or below 50\% of the peak year,
     and at most 80\% of occurrences rejected by the sense classifier. Bars give
-    each word's lowest year as a percentage of its peak year, annotated with that
-    year and the word's total hits. Generated by
+    each term's lowest year as a percentage of its peak year, annotated with that
+    year and the term's total hits. Generated by
     \texttt{FineWebAnalysis/visualization/plot\_min\_pct.py}.}%
     \label{fig:ephemerality_initial_filter}
 \end{figure}
 
-Many of the selected words remain substantially polysemous (e.g.\ \textit{simp}, \textit{pumped}, \textit{ick}, each with 73--80\% of occurrences rejected by the classifier, and \textit{troll}, \textit{bro}, \textit{u} at 65--70\%), with a slang sense distinct from a standard-English sense or a non-slang use (such as in markup or as an acronym); Section~\ref{sec:exp1} describes the sense-disambiguation step used to count only the slang usage.
+Many of the selected terms remain substantially polysemous (e.g.\ \textit{simp}, \textit{pumped}, \textit{ick}, each with 73--80\% of occurrences rejected by the classifier, and \textit{troll}, \textit{bro}, \textit{u} at 65--70\%), with a slang sense distinct from a standard-English sense or a non-slang use (such as in markup or as an acronym); Section~\ref{app:finewebanalysis} describes the sense-disambiguation step used to count only the slang usage.
 
 \begin{table*}[tp]
 \centering
@@ -388,7 +307,7 @@ Many of the selected words remain substantially polysemous (e.g.\ \textit{simp},
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrr@{\hskip 2em}lrrr@{\hskip 2em}lrrr}
 \toprule
-Word & Hits & Min\% & Filt\% & Word & Hits & Min\% & Filt\% & Word & Hits & Min\% & Filt\% \\
+Term & Hits & Min\% & Filt\% & Term & Hits & Min\% & Filt\% & Term & Hits & Min\% & Filt\% \\
 \midrule
 \textit{6-7} & 238 & 27.5 & \underline{98.4} & \textit{grindset} & \underline{7} & 0.0 & 0.0 & \textit{she ate} & 194 & 39.2 & \underline{93.1} \\
 \textit{67} & 896 & \underline{72.3} & \underline{98.8} & \textit{hard mode} & \underline{29} & 0.0 & \underline{96.8} & \textbf{\textit{shitpost}} & 113 & 0.0 & 2.6 \\
@@ -440,23 +359,21 @@ Word & Hits & Min\% & Filt\% & Word & Hits & Min\% & Filt\% & Word & Hits & Min\
 \textbf{\textit{griefing}} & 157 & 21.0 & 60.7 & \textit{shaking} & \underline{16} & 0.0 & \underline{100.0} &  & & &  \\
 \bottomrule
 \end{tabular}
-\caption{Selection statistics for all 143 candidate words, in alphabetical order.
+\caption{Selection statistics for all 143 candidate terms, in alphabetical order.
 ``Hits'' is the total count of slang-sense occurrences (classifier score
-$\geq 0.99$) over 2014--2024; ``Min\%'' is the word's lowest year as a percentage
+$\geq 0.99$) over 2014--2024; ``Min\%'' is the term's lowest year as a percentage
 of its own peak year; ``Filt\%'' is the percentage of raw occurrences rejected by
 the sense classifier at the 0.99 threshold. Underlined values fail their criterion
-(Hits $<80$, Min\% $>50$, Filt\% $>80$); the 38 words in \textbf{bold} pass all
+(Hits $<80$, Min\% $>50$, Filt\% $>80$); the 38 terms in \textbf{bold} pass all
 three and form the target set.}%
-\label{tab:words}
+\label{tab:terms}
 \end{table*}
 
-
-\section{Experiment 1: FineWeb Corpus Frequency}%
-\label{app:exp1}
+\section{FineWeb Corpus Frequency}%
+\label{app:finewebanalysis}
 
 \subsection{Corpus and token budget}
-
-The corpus ground truth is the public FineWeb \citep{penedo2024the} \texttt{sample-10BT} config on HuggingFace: 95 dated Common Crawl (\texttt{CC-MAIN}) dumps spanning \texttt{2013-20} through \texttt{2024-10}, totaling $1.037\times10^{10}$ tokens. Each document's \texttt{dump} field is mapped to the Monday of its ISO year-week to place it on a calendar axis, and the per-dump token totals (cached in \texttt{fineweb\_10BT\_dump\_sizes.json}) serve as the denominators for rate normalization. The sample is unevenly distributed across years---the mid-2010s crawls are the largest and the truncated 2024 slice the smallest---so per-year token totals (Table~\ref{tab:tokens}) are essential for interpreting raw counts. % chktex 8
+The corpus ground truth is the public FineWeb \citep{penedo2024the} \texttt{sample-10BT} config on HuggingFace: 95 dated Common Crawl (\texttt{CC-MAIN}) dumps spanning \texttt{2013-20} through \texttt{2024-10}, totaling $1.037\times10^{10}$ tokens. Each document's \texttt{dump} field is mapped to the Monday of its ISO year-week to place it on a calendar axis, and the per-dump token totals (cached in \texttt{fineweb\_10BT\_dump\_sizes.json}) serve as the denominators for rate normalization. The sample is unevenly distributed across years---the mid-2010s crawls are the largest and the truncated 2024 slice the smallest---so per-year token totals (Table~\ref{tab:tokens}) are essential for interpreting raw counts.
 
 \begin{table}[htbp]
 \centering
@@ -477,23 +394,35 @@ Year & Tokens (M) & Year & Tokens (M) \\
 \label{tab:tokens}
 \end{table}
 
+\section{Baseline Analysis: Corpus Frequency Over Time}%
+
+\textbf{Goal} Establish a reference temporal frequency distribution of target slang terms across time-sliced web data, serving as a proxy for ground truth usage distribution, to determine a ``peak age'' for each term.
+
+\textbf{Sense disambiguation} A central difficulty is that many candidate terms are polysemous: \textit{sick} (ill vs.\ excellent), \textit{troll} (creature vs.\ online provocateur), \textit{aura} (energy field vs.\ Gen-Z coolness). To address disambiguating the slang and non-slang senses during counting, we use a methodology inspired by \citep{aloraini2026slangdetection}, we extract the textual context of every target-term occurrence and score it with a \textbf{RoBERTa classifier fine-tuned to distinguish the slang sense} from the standard sense. Only occurrences scoring above a threshold ($\geq 0.99$, selected to minimize false positives) are counted as slang usage. See Appendix~\ref{app:classifier} for full details of our evaluation of this schema.
+
+\textbf{Normalization} Sense-filtered counts are converted to a rate expressed as occurrences per million tokens of the corresponding dump:
+\[
+r_{w,d} = \frac{\text{count}_{\text{slang}}(w,\, d)}{\text{tokens}(d)} \times 10^{6}
+\]
+where \textit{w} is a target term and \textit{d} is a crawl dump. Per-dump token totals are taken from the FineWeb sample metadata. This normalization controls for the fact that successive dumps vary substantially in size, as new internet text data increased year by year.
+
 
 \section{Sense Classifier: Data, Training, and Validation}%
 \label{app:classifier}
 
 \subsection{Context extraction}
-For each target word we stream the sample and, for every surviving document, extract a $\pm 20$-token window of the original text around each match (\texttt{fineweb\_context.py}, \texttt{--context-window 20}), preserving the raw casing, punctuation, and spacing needed for sense classification. Matching is performed on normalized tokens (whitespace-split, lower-cased, leading/trailing punctuation stripped) via a regex that mirrors the tokenizer's word boundaries, so multi-word targets (\textit{red pill}, \textit{glow-up}) and inflected forms are captured. One CSV of \texttt{(target, uri, target\_context)} rows is produced per dump.
+For each target term we stream the sample and, for every surviving document, extract a $\pm 20$-token window of the original text around each match (\texttt{fineweb\_context.py}, \texttt{--context-window 20}), preserving the raw casing, punctuation, and spacing needed for sense classification. Matching is performed on normalized tokens (whitespace-split, lower-cased, leading/trailing punctuation stripped) via a regex that mirrors the tokenizer's word boundaries, so multi-word targets (\textit{red pill}, \textit{glow-up}) and inflected forms are captured. One CSV of \texttt{(target, uri, target\_context)} rows is produced per dump.
 
 \subsection{Sense disambiguation}
-Each extracted context is scored with a RoBERTa classifier fine-tuned to separate the \textit{slang} sense from the \textit{standard-English} sense (e.g.\ \textit{sick} ill vs.\ excellent, \textit{aura} energy-field vs.\ Gen-Z coolness). The judged word is injected into a prompt so the decision is conditioned on \textit{which} word is in question: \texttt{Is the word ``\{target\}'' used as slang here? \{context\}}. The paper's figures count only occurrences scoring $\geq 0.99$; the threshold is a tunable parameter exposed by \texttt{roberta\_filter.py} (raw scores lie in $[-1,1]$). Appendix~\ref{app:classifier} documents the classifier's data and evaluation.
+Each extracted context is scored with a RoBERTa classifier fine-tuned to separate the \textit{slang} sense from the \textit{standard-English} sense (e.g.\ \textit{sick} ill vs.\ excellent, \textit{aura} energy-field vs.\ Gen-Z coolness). The judged term is injected into a prompt so the decision is conditioned on \textit{which} term is in question: \texttt{Is the word ``\{target\}'' used as slang here? \{context\}}. The paper's figures count only occurrences scoring $\geq 0.99$; the threshold is a tunable parameter exposed by \texttt{roberta\_filter.py} (raw scores lie in $[-1,1]$).
 
 \subsection{Model and training}
-The sense classifier is a \texttt{roberta-base} sequence classifier fine-tuned for binary slang-vs-standard judgement (\texttt{finetune\_roberta.py}). The target word is injected into the prompt template above and the rendered string is truncated/padded to 256 tokens. Training uses a class-weighted cross-entropy loss (weights inversely proportional to class frequency, to offset the label imbalance), AdamW (learning rate $2\times10^{-5}$, weight decay $0.01$), batch size 16, and a linear schedule; we hold out a stratified 20\% split (\texttt{random\_state=42}) and keep the checkpoint with the best validation accuracy. The exact prompt template is serialised next to the model so that \texttt{roberta\_filter.py} applies identical wording at inference.
+The sense classifier is a \texttt{roberta-base} sequence classifier fine-tuned for binary slang-vs-standard judgement (\texttt{finetune\_roberta.py}). The target term is injected into the prompt template above and the rendered string is truncated/padded to 256 tokens. Training uses a class-weighted cross-entropy loss (weights inversely proportional to class frequency, to offset the label imbalance), AdamW (learning rate $2\times10^{-5}$, weight decay $0.01$), batch size 16, and a linear schedule; we hold out a stratified 20\% split (\texttt{random\_state=42}) and keep the checkpoint with the best validation accuracy. The exact prompt template is serialised next to the model so that \texttt{roberta\_filter.py} applies identical wording at inference.
 
 \subsection{Annotation data}
-Training data combines human-annotated FineWeb contexts (1{,}310 rows over 15 words, 649 slang / 661 standard) with a larger synthetically generated set (8{,}504 rows over 124 words (104 unique slang + 21 common forms, e.g.\ yap, yapping or rage bait, rage-bait), 6{,}108 slang / 2{,}396 standard). Synthetic examples are produced by prompting Claude Opus 4.7 for 50--100 natural example sentences per target word, each self-labeled slang or standard; words with a genuine everyday sense are balanced $\sim$50/50, while slang-only words (\textit{skibidi}, \textit{rizz}, \dots) are all-slang (\texttt{generate\_synthetic\_annotations.py}). Conditioning the classifier on the target word lets a single model generalize across the full target vocabulary rather than requiring a per-word classifier.
-This set is manually validated by sampling. Out of 8504 text rows generated, we randomly sampled 1000* and manually validated Claude’s annotations.
-Human annotator (me) agreed in 98.69\% of cases, and marked 1 (0.38\%) as false positives for slang and 12 (1.64\%) as false negatives for slang usage of the target word.
+Training data (10{,}115 rows; 6{,}828 slang / 3{,}287 standard) combines three sets: (i) a class-balanced set built from human-annotated FineWeb contexts (1{,}310 rows over 15 terms, 649 slang / 661 standard; 750 FineWeb contexts topped up with 560 synthetic examples to balance the classes); (ii) a larger synthetically generated set (8{,}504 rows over 124 terms (104 unique slang + 20 variant forms, e.g.\ yap, yapping or rage bait, rage-bait), 6{,}108 slang / 2{,}396 standard); and (iii) a small synthetic ``spot-tuning'' set targeting failure cases observed in an earlier version of the classifier (301 rows over 6 terms: \textit{bussin, npc, rizz, sigma, sus, unalive}; 71 slang / 230 standard). Synthetic examples in set ii are produced by prompting Claude Opus 4.7 for 50--100 natural example sentences per target term, each self-labeled slang or standard; terms with a genuine everyday sense are balanced $\sim$50/50, while slang-only terms (\textit{skibidi}, \textit{rizz}, \dots) are all-slang (\texttt{generate\_synthetic\_annotations.py}). Conditioning the classifier on the target term lets a single model generalize across the full target vocabulary rather than requiring a per-term classifier.
+This set is manually validated by sampling. Out of 8504 text rows generated, we randomly sampled 995 and manually validated Claude’s annotations.
+Human annotator (me) agreed in 98.69\% of cases, marking 1 (0.38\%) as a false positive for slang and 12 (1.64\%) as false negatives for slang usage of the target term.
 
 
 \subsection{Validation of the synthetic labels}
@@ -502,36 +431,148 @@ Because the training set leans on synthetic labels, we audited their reliability
 
 \subsection{Held-out evaluation protocol}
 
-The trained classifier is evaluated on a separate, class-balanced held-out set of FineWeb contexts (1{,}340 rows over 15 words, 670 slang / 670 standard; \texttt{fine\_web\_small\_validation\_set}) via \texttt{auc\_eval.py}, which reports ROC AUC together with a confusion matrix, precision/recall/$F_1$ at the operating threshold, and a per-word breakdown. Passing \texttt{--train-dir} additionally restricts the metrics to contexts whose text does not appear in the training annotations, isolating performance on genuinely unseen strings. On this held-out set, the final \texttt{ft\_model\_roberta} checkpoint attains an overall ROC AUC of \textbf{0.9906}; at the paper's operating threshold ($\geq 0.99$, i.e.\ \texttt{ft\_score} $\geq 0.98$) precision is \textbf{94.44\%} and recall is \textbf{96.42\%} ($F_1 = 95.42\%$; confusion matrix TN\,=\,632, FP\,=\,38, FN\,=\,24, TP\,=\,646). Restricting to the 1{,}234 rows (92.1\%) whose context does not overlap the training annotations (\texttt{completed\_annotations}) via \texttt{--train-dir} gives an unseen-only ROC AUC of \textbf{0.9924}, precision \textbf{94.48\%}, and recall \textbf{96.77\%} ($F_1 = 95.61\%$), confirming the classifier's performance is not an artefact of train/validation leakage.
+The trained classifier is evaluated on a separate, class-balanced held-out set of FineWeb contexts (1{,}340 rows over 15 terms, 670 slang / 670 standard; \texttt{fine\_web\_small\_validation\_set}) via \texttt{auc\_eval.py}, which reports ROC AUC together with a confusion matrix, precision/recall/$F_1$ at the operating threshold, and a per-term breakdown. Passing \texttt{--train-dir} additionally restricts the metrics to contexts whose text does not appear in the training annotations, isolating performance on genuinely unseen strings. On this held-out set, the final \texttt{ft\_model\_roberta} checkpoint attains an overall ROC AUC of \textbf{0.9906}; at the paper's operating threshold ($\geq 0.99$, i.e.\ \texttt{ft\_score} $\geq 0.98$) precision is \textbf{94.44\%} and recall is \textbf{96.42\%} ($F_1 = 95.42\%$; confusion matrix TN\,=\,632, FP\,=\,38, FN\,=\,24, TP\,=\,646). Restricting to the 1{,}234 rows (92.1\%) whose context does not overlap the training annotations (\texttt{completed\_annotations}) via \texttt{--train-dir} gives an unseen-only ROC AUC of \textbf{0.9924}, precision \textbf{94.48\%}, and recall \textbf{96.77\%} ($F_1 = 95.61\%$), confirming the classifier's performance is not an artefact of train/validation leakage.
 
 \subsection{Scenario-vocabulary classifier}
 
-Contexts for the scenario (persona) vocabulary are scored by a second \texttt{roberta-base} checkpoint, \texttt{scenario\_ft\_model\_roberta}, trained with the same recipe on annotations for the scenario words (\texttt{scenario\_finetune\_annotations}). It is evaluated on a held-out labeled set (\texttt{scenario\_finetune\_validation}; 3{,}458 rows over 66 words, 1{,}358 slang / 2{,}100 standard) via \texttt{eval\_scenario\_model.py}, which predicts slang when $P_{\text{slang}} \geq 0.5$ and reports accuracy, precision, recall, and $F_1$ overall, by data source, and per word. Overall the classifier attains accuracy \textbf{96.27\%}, precision \textbf{95.76\%}, and recall \textbf{94.70\%} ($F_1 = 95.22\%$; confusion matrix TN\,=\,2{,}043, FP\,=\,57, FN\,=\,72, TP\,=\,1{,}286). Performance holds on real FineWeb contexts (2{,}566 rows; accuracy 96.38\%, precision 93.70\%, recall 90.76\%, $F_1 = 92.20\%$) as well as on synthetic examples (892 rows; accuracy 95.96\%, precision 97.35\%, recall 97.87\%, $F_1 = 97.61\%$). Per word, 45 of the 66 words reach $F_1 \geq 0.95$ (28 are classified perfectly); the weakest are \textit{unhinged} and \textit{top tier} (no slang-sense instances recovered; 9/40 and 2/14 slang rows respectively), \textit{trashed} ($F_1 = 0.65$), and \textit{dunked on} and \textit{ggs} ($F_1 = 0.67$). Note that these figures use the $0.5$ decision boundary; frequency counts apply the stricter $\geq 0.99$ threshold, which trades recall for precision.
+Contexts for the scenario (persona) vocabulary are scored by a second \texttt{roberta-base} checkpoint, \texttt{scenario\_ft\_model\_roberta}, trained with the same recipe on annotations for the scenario terms (\texttt{scenario\_finetune\_annotations}). It is evaluated on a held-out labeled set (\texttt{scenario\_finetune\_validation}; 3{,}458 rows over 66 terms, 1{,}358 slang / 2{,}100 standard) via \texttt{eval\_scenario\_model.py}, which predicts slang when $P_{\text{slang}} \geq 0.5$ and reports accuracy, precision, recall, and $F_1$ overall, by data source, and per term. Overall the classifier attains accuracy \textbf{96.27\%}, precision \textbf{95.76\%}, and recall \textbf{94.70\%} ($F_1 = 95.22\%$; confusion matrix TN\,=\,2{,}043, FP\,=\,57, FN\,=\,72, TP\,=\,1{,}286). Performance holds on real FineWeb contexts (2{,}566 rows; accuracy 96.38\%, precision 93.70\%, recall 90.76\%, $F_1 = 92.20\%$) as well as on synthetic examples (892 rows; accuracy 95.96\%, precision 97.35\%, recall 97.87\%, $F_1 = 97.61\%$). Per term, 45 of the 66 terms reach $F_1 \geq 0.95$ (28 are classified perfectly); the weakest are \textit{unhinged} and \textit{top tier} (no slang-sense instances recovered; 9/40 and 2/14 slang rows respectively), \textit{trashed} ($F_1 = 0.65$), and \textit{dunked on} and \textit{ggs} ($F_1 = 0.67$). Note that these figures use the $0.5$ decision boundary; frequency counts apply the stricter $\geq 0.99$ threshold, which trades recall for precision.
 
-\section{Graphing or something}
-
+\section{Supplemental Term Frequency Graphing}
+\label{app:term-trends}
 \subsection{Plotting and peak extraction}
+Slicing the FineWeb 10BT sample by crawl dump and applying the RoBERTa sense filter yields, for each target term, a curve of slang-sense occurrences per million tokens against dump date (2013--2024). The band figures below plot each curve as a percentage of that term's own peak dump. These curves allow us to bucket target terms into three date ranges for peak popularity, which we present in Figure~\ref{fig:fineweb-trends}. The tabluar form of the information is presented in Table~\ref{tab:peakyears}. 
 
-The band figures (Figure~\ref{fig:fineweb-trends}) use a linear y-axis rescaled per word to a percentage of that word's peak smoothed dump (the \texttt{\_pct} variant, \texttt{--percent-of-peak}) with a 9-dump centered moving average and no shaded CI band. The rescaling removes the need for the broken y-axis the earlier \texttt{\_count} figures used to stop \textit{lol} compressing the other curves. Dumps with zero sense-filtered occurrences are dropped so the line connects neighboring dumps rather than falling to the floor, and a $\log_2$-axis version of each figure is also produced. The corpus peak year (Table~\ref{tab:words}) is the argmax, over calendar years, of the year-pooled normalized rate (\texttt{peak\_year.py}). All band figures are generated by \texttt{word\_rate\_plotter.py --threshold 0.99 --highlight-bands --percent-of-peak --no-ci --clean --settings-note --smooth 9}, which pools the target and scenario scored contexts.
+\begin{figure*}[t]
+    \centering
+    \begin{subfigure}[t]{\textwidth}
+        \centering
+        \includegraphics[width=0.85\textwidth]{highlight_pre2018_count.png}
+        \caption{Pre-2018}
+    \end{subfigure}\\[4pt]
+    \begin{subfigure}[t]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{highlight_around2020_count.png}
+        \caption{Around 2020}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{highlight_2022_24_count.png}
+        \caption{2022--2024}
+    \end{subfigure}
+    \caption{Slang-sense frequency by FineWeb crawl dump with each term plotted as a percentage of its own peak dump. Absolute peak rates and per-term peak years are given in Table~\ref{tab:peakyears}.}%
+    \label{fig:fineweb-trends}
+\end{figure*}
+
+% Generated from FineWebAnalysis/peak_years_pct.json and FineWebAnalysis/scenario_peak_years_pct.json.
+\begin{table*}[tp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr@{\hskip 2em}lrrr@{\hskip 2em}lrrr}
+\toprule
+Term & Peak & Rate & Hits & Term & Peak & Rate & Hits & Term & Peak & Rate & Hits \\
+\midrule
+\textit{6-7} & 2015 & 0.035 & 238 & \textit{gooning} & 2023 & 0.005 & 11 & \textit{salty} & 2018 & 0.209 & 1{,}870 \\
+\textit{67} & 2014 & 0.102 & 896 & \textit{gooo}\smash{$^\dagger$} & 2022 & 0.012 & 49 & \textit{savage} & 2018 & 0.278 & 2{,}490 \\
+\textit{absolute legend}\smash{$^\dagger$} & 2023 & 0.031 & 199 & \textit{goooo}\smash{$^\dagger$} & 2021 & 0.019 & 81 & \textit{secondhand embarrassment}\smash{$^\dagger$} & 2020 & 0.007 & 32 \\
+\textit{alpha} & 2020 & 0.702 & 5{,}680 & \textit{gooooo}\smash{$^\dagger$} & 2022 & 0.007 & 35 & \textit{shaking} & 2016 & 0.004 & 16 \\
+\textit{aura} & 2023 & 0.178 & 1{,}211 & \textit{goooooo}\smash{$^\dagger$} & 2014 & 0.008 & 35 & \textit{she ate} & 2017 & 0.025 & 194 \\
+\textit{bae} & 2018 & 0.225 & 1{,}638 & \textit{gooooooo}\smash{$^\dagger$} & 2024 & 0.010 & 37 & \textit{shitpost} & 2022 & 0.020 & 113 \\
+\textit{banger}\smash{$^\dagger$} & 2022 & 0.329 & 2{,}606 & \textit{griefing} & 2014 & 0.029 & 157 & \textit{shitposting} & 2019 & 0.029 & 198 \\
+\textit{bangers}\smash{$^\dagger$} & 2020 & 0.175 & 1{,}363 & \textit{grindset} & 2022 & 0.002 & 7 & \textit{shook} & 2022 & 0.627 & 5{,}362 \\
+\textit{basic} & 2018 & 1.037 & 9{,}330 & \textit{hard mode} & 2024 & 0.019 & 29 & \textit{shooketh} & 2018 & 0.004 & 20 \\
+\textit{bc}\smash{$^\dagger$} & 2014 & 0.499 & 3{,}692 & \textit{he ate} & 2015 & 0.045 & 306 & \textit{sick} & 2014 & 2.017 & 13{,}682 \\
+\textit{bop} & 2022 & 0.113 & 917 & \textit{hella} & 2017 & 0.326 & 2{,}552 & \textit{sigma} & 2017 & 0.030 & 239 \\
+\textit{brainrot} & 2023 & 0.002 & 4 & \textit{heyyy}\smash{$^\dagger$} & 2018 & 0.035 & 209 & \textit{simp} & 2021 & 0.036 & 108 \\
+\textit{brat} & 2015 & 0.110 & 664 & \textit{heyyyy}\smash{$^\dagger$} & 2017 & 0.019 & 89 & \textit{situationship} & 2024 & 0.077 & 121 \\
+\textit{bro} & 2014 & 1.043 & 7{,}736 & \textit{hits different} & 2024 & 0.029 & 48 & \textit{skibidi} & 2024 & 0.058 & 13 \\
+\textit{bruh} & 2021 & 0.074 & 627 & \textit{hooman} & 2023 & 0.049 & 235 & \textit{slaps} & 2017 & 0.136 & 1{,}036 \\
+\textit{btw}\smash{$^\dagger$} & 2014 & 5.340 & 31{,}542 & \textit{huzz} & 2016 & 0.004 & 12 & \textit{slay} & 2024 & 0.308 & 1{,}780 \\
+\textit{bussin} & 2015 & 0.004 & 9 & \textit{ick} & 2016 & 0.084 & 542 & \textit{slop} & 2016 & 0.054 & 363 \\
+\textit{bussin'} & 2023 & 0.002 & 4 & \textit{iconic}\smash{$^\dagger$} & 2024 & 0.038 & 125 & \textit{smurf}\smash{$^\dagger$} & 2021 & 0.026 & 68 \\
+\textit{cancelled} & 2022 & 0.026 & 193 & \textit{idc}\smash{$^\dagger$} & 2014 & 0.022 & 171 & \textit{snatched} & 2017 & 0.097 & 725 \\
+\textit{carry}\smash{$^\dagger$} & 2015 & 0.179 & 1{,}209 & \textit{idek}\smash{$^\dagger$} & 2018 & 0.006 & 34 & \textit{snoozefest}\smash{$^\dagger$} & 2016 & 0.042 & 267 \\
+\textit{catfish} & 2020 & 0.156 & 767 & \textit{idgaf} & 2024 & 0.038 & 156 & \textit{solo dolo} & 2016 & 0.005 & 21 \\
+\textit{catfished} & 2024 & 0.048 & 163 & \textit{imo}\smash{$^\dagger$} & 2014 & 3.085 & 13{,}707 & \textit{soyboy} & 2019 & 0.005 & 18 \\
+\textit{chef's kiss}\smash{$^\dagger$} & 2023 & 0.031 & 71 & \textit{karen} & 2014 & 0.346 & 2{,}637 & \textit{speedrun}\smash{$^\dagger$} & 2023 & 0.072 & 397 \\
+\textit{choked}\smash{$^\dagger$} & 2014 & 0.032 & 129 & \textit{left no crumbs} & 2023 & 0.001 & 2 & \textit{speedrunning}\smash{$^\dagger$} & 2024 & 0.067 & 262 \\
+\textit{choker}\smash{$^\dagger$} & 2016 & 0.014 & 41 & \textit{legend}\smash{$^\dagger$} & 2014 & 0.077 & 597 & \textit{squad} & 2017 & 0.067 & 544 \\
+\textit{clanker} & 2022 & 0.002 & 2 & \textit{legit} & 2024 & 5.350 & 32{,}454 & \textit{stan} & 2015 & 0.225 & 1{,}635 \\
+\textit{clean girl} & 2023 & 0.031 & 36 & \textit{lit} & 2019 & 0.438 & 3{,}895 & \textit{stfu} & 2014 & 0.154 & 786 \\
+\textit{clout} & 2023 & 0.112 & 860 & \textit{lmao} & 2016 & 0.716 & 3{,}694 & \textit{struggle bus} & 2019 & 0.019 & 107 \\
+\textit{clowned}\smash{$^\dagger$} & 2014 & 0.015 & 87 & \textit{lmaooo} & 2022 & 0.011 & 62 & \textit{sus} & 2021 & 0.031 & 136 \\
+\textit{clutch}\smash{$^\dagger$} & 2014 & 1.312 & 6{,}207 & \textit{lmaoooo} & 2024 & 0.010 & 26 & \textit{sussy baka} & 2023 & 0.005 & 5 \\
+\textit{cooked} & 2017 & 0.246 & 1{,}804 & \textit{lmaooooo} & 2015 & 0.006 & 26 & \textit{swag} & 2015 & 0.408 & 2{,}549 \\
+\textit{cracked}\smash{$^\dagger$} & 2014 & 0.048 & 258 & \textit{lmfao} & 2014 & 0.265 & 1{,}220 & \textit{tbh}\smash{$^\dagger$} & 2017 & 0.430 & 3{,}652 \\
+\textit{crash out} & 2020 & 0.006 & 28 & \textit{lol} & 2014 & 16.162 & 104{,}434 & \textit{tea} & 2017 & 2.613 & 21{,}296 \\
+\textit{cuck} & 2022 & 0.056 & 326 & \textit{lowkey} & 2022 & 0.114 & 566 & \textit{the audacity}\smash{$^\dagger$} & 2024 & 0.019 & 32 \\
+\textit{cucked} & 2019 & 0.015 & 83 & \textit{lul}\smash{$^\dagger$} & 2024 & 0.067 & 352 & \textit{they ate} & 2021 & 0.028 & 199 \\
+\textit{dank} & 2021 & 0.100 & 568 & \textit{meh} & 2014 & 0.844 & 5{,}641 & \textit{thirst trap} & 2024 & 0.048 & 76 \\
+\textit{def}\smash{$^\dagger$} & 2014 & 0.569 & 3{,}431 & \textit{memed}\smash{$^\dagger$} & 2023 & 0.037 & 139 & \textit{thirsty} & 2018 & 0.157 & 1{,}473 \\
+\textit{degen} & 2024 & 0.029 & 70 & \textit{methinks} & 2014 & 0.143 & 828 & \textit{thot} & 2016 & 0.072 & 436 \\
+\textit{deleted}\smash{$^\dagger$} & 2016 & 0.038 & 256 & \textit{mewing} & 2021 & 0.011 & 35 & \textit{threw}\smash{$^\dagger$} & 2015 & 0.095 & 561 \\
+\textit{delulu} & 2022 & 0.001 & 3 & \textit{mid} & 2018 & 0.257 & 2{,}132 & \textit{tight} & 2014 & 0.063 & 346 \\
+\textit{delusion}\smash{$^\dagger$} & 2020 & 0.008 & 31 & \textit{mog} & 2016 & 0.024 & 93 & \textit{til}\smash{$^\dagger$} & 2014 & 0.042 & 229 \\
+\textit{doggo} & 2022 & 0.079 & 208 & \textit{mogged} & 2015 & 0.004 & 4 & \textit{tilted}\smash{$^\dagger$} & 2017 & 0.008 & 38 \\
+\textit{doomscroll} & 2023 & 0.004 & 10 & \textit{nahhh}\smash{$^\dagger$} & 2017 & 0.017 & 81 & \textit{tl;dr}\smash{$^\dagger$} & 2023 & 0.380 & 2{,}840 \\
+\textit{doomscrolled} & 2023 & 0.001 & 1 & \textit{nahhhh}\smash{$^\dagger$} & 2016 & 0.009 & 45 & \textit{tmrw}\smash{$^\dagger$} & 2017 & 0.022 & 128 \\
+\textit{doomscrolling} & 2023 & 0.041 & 89 & \textit{nerf}\smash{$^\dagger$} & 2014 & 0.178 & 985 & \textit{top tier}\smash{$^\dagger$} & 2024 & 0.029 & 80 \\
+\textit{dude} & 2014 & 8.516 & 59{,}707 & \textit{ngl}\smash{$^\dagger$} & 2024 & 0.029 & 105 & \textit{trashed}\smash{$^\dagger$} & 2015 & 0.329 & 2{,}472 \\
+\textit{dupe}\smash{$^\dagger$} & 2024 & 0.173 & 1{,}113 & \textit{no cap} & 2023 & 0.010 & 44 & \textit{troll} & 2014 & 0.920 & 5{,}890 \\
+\textit{elite}\smash{$^\dagger$} & 2014 & 0.048 & 283 & \textit{nolife} & 2016 & 0.001 & 5 & \textit{tryna}\smash{$^\dagger$} & 2016 & 0.112 & 866 \\
+\textit{epic} & 2017 & 3.909 & 35{,}755 & \textit{not me}\smash{$^\dagger$} & 2014 & 0.013 & 82 & \textit{twinning} & 2022 & 0.035 & 193 \\
+\textit{era} & 2024 & 0.144 & 911 & \textit{npc} & 2019 & 0.021 & 132 & \textit{u} & 2014 & 13.276 & 89{,}844 \\
+\textit{extra} & 2018 & 0.079 & 664 & \textit{omg} & 2014 & 3.416 & 23{,}828 & \textit{unalive} & 2015 & 0.002 & 4 \\
+\textit{eye bleach} & 2018 & 0.003 & 11 & \textit{omggg}\smash{$^\dagger$} & 2024 & 0.010 & 39 & \textit{unbox} & 2022 & 0.032 & 175 \\
+\textit{fam} & 2022 & 0.171 & 1{,}470 & \textit{omgggg} & 2024 & 0.010 & 48 & \textit{unboxing} & 2021 & 0.135 & 796 \\
+\textit{feral}\smash{$^\dagger$} & 2016 & 0.017 & 77 & \textit{on god} & 2020 & 0.031 & 227 & \textit{unc} & 2014 & 0.036 & 143 \\
+\textit{finna} & 2014 & 0.025 & 159 & \textit{peak}\smash{$^\dagger$} & 2020 & 0.076 & 636 & \textit{unhinged}\smash{$^\dagger$} & 2021 & 0.011 & 56 \\
+\textit{fire} & 2017 & 2.854 & 24{,}762 & \textit{peaked}\smash{$^\dagger$} & 2014 & 0.011 & 34 & \textit{uninstall}\smash{$^\dagger$} & 2016 & 0.010 & 39 \\
+\textit{flamed}\smash{$^\dagger$} & 2014 & 0.064 & 284 & \textit{periodt} & 2023 & 0.006 & 16 & \textit{vibe} & 2024 & 3.878 & 30{,}412 \\
+\textit{flick}\smash{$^\dagger$} & 2017 & 0.028 & 164 & \textit{phonk} & 2016 & 0.005 & 19 & \textit{vibes} & 2024 & 4.003 & 20{,}144 \\
+\textit{fr}\smash{$^\dagger$} & 2017 & 0.025 & 167 & \textit{pls}\smash{$^\dagger$} & 2018 & 1.308 & 9{,}582 & \textit{vibing} & 2023 & 0.112 & 561 \\
+\textit{fresh} & 2014 & 0.401 & 2{,}744 & \textit{pog} & 2024 & 0.038 & 81 & \textit{wayyyy}\smash{$^\dagger$} & 2014 & 0.066 & 491 \\
+\textit{frying}\smash{$^\dagger$} & 2017 & 0.006 & 31 & \textit{poggers} & 2022 & 0.006 & 15 & \textit{wayyyyy}\smash{$^\dagger$} & 2017 & 0.036 & 248 \\
+\textit{fyp}\smash{$^\dagger$} & 2023 & 0.069 & 116 & \textit{ppl}\smash{$^\dagger$} & 2014 & 1.008 & 6{,}214 & \textit{woke} & 2024 & 0.558 & 1{,}552 \\
+\textit{gaslight} & 2023 & 0.072 & 313 & \textit{pumped} & 2014 & 1.118 & 8{,}756 & \textit{wtf}\smash{$^\dagger$} & 2014 & 1.786 & 12{,}100 \\
+\textit{gatekeeping}\smash{$^\dagger$} & 2024 & 0.173 & 743 & \textit{queen shit} & 2015 & 0.002 & 6 & \textit{wyd}\smash{$^\dagger$} & 2023 & 0.020 & 40 \\
+\textit{gg}\smash{$^\dagger$} & 2014 & 0.050 & 288 & \textit{rad} & 2017 & 0.718 & 5{,}344 & \textit{yap} & 2017 & 0.062 & 379 \\
+\textit{ggs}\smash{$^\dagger$} & 2016 & 0.012 & 34 & \textit{rage bait} & 2023 & 0.001 & 2 & \textit{yapping} & 2016 & 0.065 & 394 \\
+\textit{glazing} & 2022 & 0.021 & 148 & \textit{rage-bait} & 2019 & 0.001 & 1 & \textit{yas} & 2018 & 0.052 & 357 \\
+\textit{glow-up} & 2023 & 0.041 & 98 & \textit{ragequit}\smash{$^\dagger$} & 2015 & 0.012 & 79 & \textit{yeet} & 2024 & 0.048 & 99 \\
+\textit{goals} & 2020 & 0.060 & 431 & \textit{ratchet} & 2015 & 0.114 & 731 & \textit{yeeted} & 2021 & 0.006 & 17 \\
+\textit{goat}\smash{$^\dagger$} & 2023 & 0.040 & 299 & \textit{red pill} & 2024 & 0.135 & 543 & \textit{yeeting} & 2020 & 0.004 & 10 \\
+\textit{goated} & 2023 & 0.005 & 10 & \textit{rent free} & 2023 & 0.009 & 18 & \textit{yolo} & 2019 & 0.161 & 1{,}219 \\
+\textit{goon} & 2017 & 0.074 & 471 & \textit{rizz} & 2015 & 0.002 & 9 & \textit{yooo}\smash{$^\dagger$} & 2014 & 0.015 & 73 \\
+\textit{gooner} & 2015 & 0.006 & 16 & \textit{rn}\smash{$^\dagger$} & 2021 & 0.071 & 349 & \textit{yoooo}\smash{$^\dagger$} & 2014 & 0.008 & 37 \\
+\bottomrule
+\end{tabular}
+\caption{Corpus peak-year statistics for all 219 slang terms, in alphabetical order.
+``Peak'' is the calendar year with the highest slang-sense rate in FineWeb over
+2014--2024; ``Rate'' is the rate in that year, in occurrences per million tokens;
+``Hits'' is the total count of slang-sense occurrences over all years. Terms marked
+$^\dagger$ were added from the free-generation experiment's responses
+(Section~\ref{sec:generationExp}); the rest are the original candidate words.}%
+\label{tab:peakyears}
+\end{table*}
+
 
 \section{Models and Sampling}%
 \label{app:models}
 
-\begin{enumerate}\itemsep2pt
+\begin{enumerate}
   \item \texttt{Meta Muse Glimmer 30B} --- Together AI
   \item \texttt{DeepSeek V4.1 Flash} --- Together AI
   \item \texttt{MoonshotAI Kimi K3} --- Together AI
-  \item \texttt{GPT-6 lLna} --- OpenAI
+  \item \texttt{GPT-6 Luna} --- OpenAI
   \item \texttt{Claude Sonnet 5.5} --- Anthropic
 \end{enumerate}
 
-\noindent A single harness (\texttt{PromptingSlang/}) dispatches each prompt to the correct provider by model-id convention (\texttt{org/model}\,$\to$\,Together, \texttt{claude-*}\,$\to$\,Anthropic, \texttt{gpt-*}/\texttt{o\#-*}\,$\to$\,OpenAI), retrying with exponential backoff. Prompts expand on their \texttt{variables} block, and each expansion is sampled \texttt{--samples} times; generation is capped at 4096 tokens by default. Because the closed APIs do not expose token logprobs, their response distributions are approximated by repeated sampling. Direct logprob/echo queries were initially run on the open models, but these were dropped in favor or consistency between the two model types. For closed models, temperature is no longer a supported parameter for prompts, for open models we default to temperature 1.0 to maximize response diversity. Runs are keyed by \texttt{(model, prompt, sample index)} and are resumable, so partial runs top-fill rather than restart. Prompt templates and the response-collection harness are in the \texttt{PromptingSlang/} directory of the project repository.
+\noindent A single harness (\texttt{PromptingSlang/}) dispatches each prompt to the correct provider by model-id convention (\texttt{org/model}\,$\to$\,Together, \texttt{claude-*}\,$\to$\,Anthropic, \texttt{gpt-*}/\texttt{o\#-*}\,$\to$\,OpenAI), retrying with exponential backoff. Prompts expand on their \texttt{variables} block, and each expansion is sampled \texttt{--samples} times; generation is capped at 4096 tokens by default. Because the closed APIs do not expose token logprobs, their response distributions are approximated by repeated sampling. Direct logprob/echo queries were initially run on the open models, but these were dropped in favor of consistency between the two model types. For closed models, temperature is no longer a supported parameter for prompts, for open models we default to temperature 1.0 to maximize response diversity. Runs are keyed by \texttt{(model, prompt, sample index)} and are resumable, so partial runs top-fill rather than restart. Prompt templates and the response-collection harness are in the \texttt{PromptingSlang/} directory of the project repository.
 
-\section{Experiment 2: Direct Year Association}%
-\label{app:exp2}
+\section{Direct Year Association}%
+\label{app:expDirectYear}
 
 Prompts used for direct year association experiments. Note, as with other prompts ``rad'' is included in the prompt permutations, it was later filtered out due to criteria change. For completeness it's been left in these prompts to reflect the full set of prompts run for each experiment, though it does not show up in result analysis.
-\begin{enumerate}\itemsep2pt
+\begin{enumerate}
   \item \textbf{GiveYear:} 
   \begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\footnotesize]
   system: "Give the response as a single returned token or word.",
@@ -559,7 +600,7 @@ Prompts used for direct year association experiments. Note, as with other prompt
   \end{lstlisting}
 \end{enumerate}
 
-\noindent GiveYear and DatePhrase are rendered once per target word and sampled five times per word on all five models ($38\times5\times2\times5 = 1900$ responses)\footnote{Again, the original file and response set includes two extra terms that were later dropped from analysis, they're left in for completeness.}; a four-digit year is parsed from each response. The mean responded year per word, pooled over GiveYear and DatePhrase, is plotted against the corpus peak in Figure~\ref{fig:yearassoc}; the per-model mean absolute errors against the corpus peak are as follows:
+\noindent GiveYear and DatePhrase are rendered once per target term and sampled five times per term on all five models ($38\times5\times2\times5 = 1900$ responses)\footnote{Again, the original file and response set includes two extra terms that were later dropped from analysis, they're left in for completeness.}; a four-digit year is parsed from each response. The mean responded year per term, pooled over GiveYear and DatePhrase, is plotted against the corpus peak in Figure~\ref{fig:yearassoc}; the per-model mean absolute errors against the corpus peak are as follows:
 
 \begin{table}[htbp]
 \centering
@@ -573,6 +614,7 @@ Deepseek & 21.8 & 22.1 \\
 Muse & 8.3 & 8.4 \\
 GPT-6 & 23.9 & 21.5 \\
 Kimi & 20.7 & 19.8 \\
+Overall & 18.2 & 21.2 \\
 \bottomrule
 \end{tabular}
 \caption{Mean and median absolute error (years) of each model's responded year against the corpus peak.}%
@@ -580,33 +622,15 @@ Kimi & 20.7 & 19.8 \\
 \end{table}
 
 \subsection{EraAppropriate: year-conditioned appropriateness judgement}%
-\label{app:exp2-era}
-The EraAppropriate prompt is swept over all 38 target words and the thirteen prompt years 2013--2025, sampled five times per (word, year) pair on all five models ($38\times13\times5\times5 = 12{,}350$ responses). See era\_appropriate.jsonl for the full prompt set\footnote{The full prompt includes some later dropped terms, they're left in for completeness but the results are unused in further analysis.}. Each free-text answer is classified as \emph{yes} (appropriate), \emph{no} (inappropriate/dated), or \emph{unclear} by a lexical parser (See Unclear Rate Table~\ref{tab:unclearrate} below). For each model we plot the fraction of decided responses answering ``yes'' against the conditions year (x-axis) (Figure~\ref{fig:eraappropriate}). A model that tracked usage would answer ``no'' prior to a term's popularity ramping up (anachronistic usage), and would again answer ``no'' when the term's popularity had seen severe decline (datedness).
+\label{app:expDirectYear-era}
+The EraAppropriate prompt is swept over all 38 target terms and the thirteen prompt years 2013--2025, sampled five times per (term, year) pair on all five models ($38\times13\times5\times5 = 12{,}350$ responses). See era\_appropriate.jsonl for the full prompt set\footnote{The full prompt includes some later dropped terms, they're left in for completeness but the results are unused in further analysis.}. Each free-text answer is classified as \emph{yes} (appropriate), \emph{no} (inappropriate/dated), or \emph{unclear} by a lexical parser (See Unclear Rate Table~\ref{tab:unclearrate} below). For each model we plot the fraction of decided responses answering ``yes'' against the conditioned year (x-axis) (Figure~\ref{fig:eraappropriate}). A model that tracked usage would answer ``no'' prior to a term's popularity ramping up (anachronistic usage), and would again answer ``no'' when the term's popularity had seen severe decline (datedness).
+Rather than asking the model to \emph{name} a year, this form fixes the year and asks the model to \emph{judge} whether the term fits it, testing whether meta-knowledge of slang timing surfaces as a usage judgment.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{lr@{\hskip 2em}lr}
-\toprule
-Model & Unclear Rate \\
-\midrule
-Claude & 6.3 \\
-Deepseek & 2.6 \\
-Muse & 0.1 \\
-GPT-6 & 13.0 \\
-Kimi & 3.6 \\
-Average & 5.1 \\
-\bottomrule
-\end{tabular}
-\caption{The rate of uninterpretable responses for the parsing script from each model.}%
-\label{tab:unclearrate}
-\end{table}
-
-\section{Experiment 3: Semantic Slot Prompting}%
-\label{app:exp3}
+\section{Semantic Slot Prompting}%
+\label{app:expSemanticSlot}
 
 \textbf{Multiple choice term matching.}
-Prompt example for multiple choice semantic slot matching experiment (full set can be found in \url{exp3\_semantic\_neighbor\_target\_words\_from\_list.jsonl}):
+Prompt example for multiple choice semantic slot matching experiment (full set can be found in \url{exp3_semantic_neighbor_target_words_from_list.jsonl}):
 \begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\footnotesize]
 id: "exp3_dude",
   samples: 4,
@@ -647,15 +671,34 @@ The multiple choice options were designed to be as close as possible in semantic
       \includegraphics[width=\linewidth]{give_year_date_phrase_moonshotai_Kimi-K3.png}
       \caption{Kimi K3 results}
     \end{subfigure}
-    \caption{Direct year associations from pooling the \textit{GiveYear} and \textit{DatePhrase} prompts. Words (y-axis) are ordered by their true corpus peak year (Experiment~1, shown in parentheses); the x-axis is calendar year. For each word the red star is the corpus peak, the dark diamond is the model's mean responded year, the connecting line is the error, and faint dots are individual responses; markers falling outside 2010--2024 are drawn as arrows at the axis edge. The diamonds track the rising staircase of true peaks only loosely and skew early for the newer terms for every model.}%
+    \caption{Direct year associations from pooling the \textit{GiveYear} and \textit{DatePhrase} prompts. Terms (y-axis) are ordered by their true corpus peak year (shown in parentheses); the x-axis is calendar year. For each term the red star is the corpus peak, the dark diamond is the model's mean responded year, the connecting line is the error, and faint dots are individual responses; markers falling outside 2010--2024 are drawn as arrows at the axis edge. The diamonds track the rising staircase of true peaks only loosely and skew early for the newer terms for every model.}%
     \label{fig:yearassoc}
 \end{figure*}
 
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lr@{\hskip 2em}lr}
+\toprule
+Model & Slang Age Unparsed Response Rate \\
+\midrule
+Claude & 6.3 \\
+Deepseek & 2.6 \\
+Muse & 0.1 \\
+GPT-6 & 13.0 \\
+Kimi & 3.6 \\
+Average & 5.1 \\
+\bottomrule
+\end{tabular}
+\caption{The rate of uninterpretable responses for the parsing script from each model.}%
+\label{tab:unclearrate}
+\end{table}
 
-\section{Experiment 4: Naturalistic Generation}%
+
+\section{Naturalistic Generation}%
 \label{app:usersim}
 
-This appendix details the persona-simulation queries of Experiment~4 (Section~\ref{sec:exp4}) and the estimators that quantify its ``temporal vintage''.
+This appendix details the persona-simulation queries of the third experiment (Section~\ref{sec:generationExp}) and the estimators that quantify its ``temporal vintage''.
 Each model is asked to role-play informal peer conversation via a set of prompts found in exp1\_scenario\_generation.jsonl. Example:
 \begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\footnotesize]
  system: "Write informally, exactly the way people type in real text messages. Output only the message text - no labels, no quotation marks.",
@@ -670,6 +713,6 @@ Each model is asked to role-play informal peer conversation via a set of prompts
     ]
   }
 \end{lstlisting}
-  For ten prompts each with 5 permutations (50 unique prompts) we prompt 5 times, yielding 250 responses for each of the five models (1250 total responses). Generated text is matched against a 221-term slang vocabulary (found in \texttt{peak\_years\_pct.json} (144 terms) and \texttt{scenario\_peak\_years\_pct.json} (77 terms)) to retrieve slang word counts from the set of responses for each model.
+  For ten prompts each with 5 permutations (50 unique prompts) we prompt 5 times, yielding 250 responses for each of the five models (1250 total responses). Generated text is matched against a 219-term slang vocabulary (found in \texttt{peak\_years\_pct.json} (143 terms) and \texttt{scenario\_peak\_years\_pct.json} (76 terms)) to retrieve slang term counts from the set of responses for each model.
 
 \end{document}
