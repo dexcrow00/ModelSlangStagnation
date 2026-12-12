@@ -13,8 +13,6 @@ target word; columns: `target, is_slang, target_context, uri`.
    `python finetune_roberta.py --annotations scenario_finetune_annotations \
        --model-dir ./ft_model_roberta_scenario/`
 
-Words with no standard sense (`slang_constants.ALWAYS_SLANG`: brooo, broooo, brooooo, brooooooo, cappin, circlejerked, cluttercore, gatekeeping, kekw, legit, lmaooo, lmaoooo, lmaooooo, lmfao, lul, meme'd, memed, meme’d, nahhh, nahhhh, nahhhhh, omegalul, omg, omggg, omgggg, peepoparty, pogchamp, ragequit, situationship, snoozefest, speedran, speedrun, speedrunning, stunlocked, tl;dr, yooo, yoooo, yooooo, yoooooo, 💀, 😭) are **excluded** --- `roberta_filter.py` always passes them, so they need no classifier training.
-
 Spelling variants that differ only in punctuation share one CSV; each row's
 `target` keeps the spelling it matched.
 

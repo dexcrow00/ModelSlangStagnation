@@ -43,8 +43,6 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 # this file is run as a script or imported from another directory.
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-# Single source of truth for the always-slang allowlist.
-from roberta_filtering.slang_constants import ALWAYS_SLANG  # noqa: E402
 # Same grouping and minimum as the training-data prep, so the words left for
 # manual scoring are exactly the ones the model never saw training data for.
 from finetuning.prepare_finetune_data import (  # noqa: E402
@@ -98,14 +96,13 @@ def _rare_groups(paths: List[Path]) -> Dict[str, int]:
     """``{group key: usable contexts}`` for target groups below ``MIN_CONTEXTS``.
 
     Counts across all *paths* the way prepare_finetune_data.py does (punctuation
-    variants pooled, contexts outside MIN_CHARS..MAX_CHARS ignored). Always-slang
-    words are excluded since they bypass the model anyway.
+    variants pooled, contexts outside MIN_CHARS..MAX_CHARS ignored).
     """
     totals: Dict[str, int] = defaultdict(int)
     for path in paths:
         for row in _read_rows(path):
             w = (row.get("target") or "").strip()
-            if not w or w.casefold() in ALWAYS_SLANG:
+            if not w:
                 continue
             key = _group_key(w)
             totals[key] += 0  # register the group even if no context is usable
@@ -115,8 +112,7 @@ def _rare_groups(paths: List[Path]) -> Dict[str, int]:
 
 
 def _is_manual(row: Dict[str, str], rare: Dict[str, int]) -> bool:
-    w = (row.get("target") or "").strip()
-    return w.casefold() not in ALWAYS_SLANG and _group_key(w) in rare
+    return _group_key((row.get("target") or "").strip()) in rare
 
 
 # ---------------------------------------------------------------------------
@@ -160,47 +156,28 @@ class TransformerSlangClassifier:
     def score_rows(self, rows: List[Dict[str, str]], batch_size: int) -> List[float]:
         """Return a score ∈ [-1, 1] per row, scoring its ``target_context``
         conditioned on its ``target`` word via the saved prompt template.
-
-        Rows whose target is in ``ALWAYS_SLANG`` are assigned the maximum score
-        (1.0) without invoking the model, since those words have no standard
-        sense and should always pass the filter.
         """
         assert self.model is not None, "Call load() before score_rows()."
         if not rows:
             return []
 
-        scores: List[Optional[float]] = [None] * len(rows)
-        texts: List[str] = []
-        model_idx: List[int] = []
-        for i, r in enumerate(rows):
-            target = (r.get("target") or "").strip()
-            if target.casefold() in ALWAYS_SLANG:
-                scores[i] = 1.0
-                continue
-            # Only the template is parsed for {target}/{context} fields; braces in
-            # the raw web text are inserted literally, never re-interpreted.
-            texts.append(self.prompt_template.format(target=target,
-                                                     context=r.get("target_context", "")))
-            model_idx.append(i)
+        # Only the template is parsed for {target}/{context} fields; braces in
+        # the raw web text are inserted literally, never re-interpreted.
+        texts = [self.prompt_template.format(target=(r.get("target") or "").strip(),
+                                             context=r.get("target_context", ""))
+                 for r in rows]
 
-        n_bypass = len(rows) - len(texts)
-        if texts:
-            log.info("  Scoring %d rows%s ...", len(texts),
-                     f" ({n_bypass} always-slang bypassed)" if n_bypass else "")
-            model_scores: List[float] = []
-            for batch in _batched(texts, batch_size):
-                enc = self.tokenizer(
-                    batch, padding=True, truncation=True,
-                    max_length=256, return_tensors="pt",
-                ).to(self.device)
-                with torch.no_grad():
-                    probs = torch.softmax(self.model(**enc).logits, dim=1)[:, 1].cpu().tolist()
-                model_scores.extend(float(2 * p - 1) for p in probs)  # [0,1] -> [-1,1]
-            for idx, s in zip(model_idx, model_scores):
-                scores[idx] = s
-        elif n_bypass:
-            log.info("  %d rows all always-slang; model not invoked.", n_bypass)
-        return [s if s is not None else 0.0 for s in scores]
+        log.info("  Scoring %d rows ...", len(texts))
+        scores: List[float] = []
+        for batch in _batched(texts, batch_size):
+            enc = self.tokenizer(
+                batch, padding=True, truncation=True,
+                max_length=256, return_tensors="pt",
+            ).to(self.device)
+            with torch.no_grad():
+                probs = torch.softmax(self.model(**enc).logits, dim=1)[:, 1].cpu().tolist()
+            scores.extend(float(2 * p - 1) for p in probs)  # [0,1] -> [-1,1]
+        return scores
 
 
 # ---------------------------------------------------------------------------

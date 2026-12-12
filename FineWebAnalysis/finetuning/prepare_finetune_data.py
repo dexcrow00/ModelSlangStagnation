@@ -17,10 +17,6 @@ one CSV, one ``--per-word`` cap. Each row keeps the exact target it matched in
 the ``target`` column. Groups with fewer than ``MIN_CONTEXTS`` usable contexts
 in the corpus are skipped.
 
-Words in ``slang_constants.ALWAYS_SLANG`` have no standard sense and are always
-passed by ``roberta_filter.py``, so they need no classifier training and are
-excluded by default (pass them explicitly via ``--words`` to override).
-
 Usage:
     python prepare_finetune_data.py
     python prepare_finetune_data.py --contexts 10BT_scenario_merged \\
@@ -52,10 +48,6 @@ MIN_CHARS, MAX_CHARS = 40, 600  # drop fragments and over-long boilerplate
 # Skip words with fewer usable contexts than this in the corpus (all punctuation
 # variants counted together, before --exclude).
 MIN_CONTEXTS = 50
-
-# Shared with roberta_filter.py: words with no standard sense are pre-labelled.
-sys.path.insert(0, str(ROOT))
-from roberta_filtering.slang_constants import ALWAYS_SLANG  # noqa: E402
 
 
 def _slug(word: str) -> str:
@@ -143,10 +135,6 @@ def sample_contexts(contexts_dir: Path, words: set[str] | None, per_word: int,
                     continue
                 key = _group_key(w)
                 if want is not None and key not in want:
-                    continue
-                # Always-slang words are handled by the filter allowlist and need
-                # no training data; skip them unless explicitly requested.
-                if words is None and w.casefold() in ALWAYS_SLANG:
                     continue
                 ctx = _clean(row.get("target_context") or "")
                 if not (MIN_CHARS <= len(ctx) <= MAX_CHARS):
@@ -237,10 +225,6 @@ def write_readme(out_dir: Path, summary: list[tuple[str, int]], per_word: int,
             "2. Fine-tune:",
             "   `python finetune_roberta.py --annotations scenario_finetune_annotations \\",
             "       --model-dir ./ft_model_roberta_scenario/`",
-            "",
-            "Words with no standard sense (`slang_constants.ALWAYS_SLANG`: "
-            f"{', '.join(sorted(ALWAYS_SLANG))}) are **excluded** --- `roberta_filter.py` "
-            "always passes them, so they need no classifier training.",
         ]
     lines += [
         "",
