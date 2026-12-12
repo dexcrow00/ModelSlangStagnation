@@ -29,6 +29,9 @@ Usage:
     python fineweb_context.py --output-dir contexts/ --words target_words.txt \\
         --from-dump CC-MAIN-2022-05 --to-dump CC-MAIN-2024-10
 
+    # Words already present in a *peak_years*.json file are skipped by default;
+    # pass --recollect to extract them anyway, or --collected to name the files.
+
     # Parallel workers (e.g. 4-way): run one process per worker-id, 0..3.
     # Parquet files are partitioned round-robin so each is processed once;
     # each worker writes its own .partNNN.parquet shard per dump.
@@ -42,13 +45,13 @@ Requires: pyarrow, huggingface_hub
 from __future__ import annotations
 
 import argparse
+import json
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from huggingface_hub import HfFileSystem
 import logging
 import re
-import string
 import sys
 import time
 from pathlib import Path
@@ -90,9 +93,49 @@ def load_target_words(path: str) -> List[str]:
     return targets
 
 
+def load_collected_words(paths: List[Path]) -> set:
+    """Return the words that already have data in the given peak-years JSON files.
+
+    Each file is a list of records with a ``word`` key (as written by
+    peak_year.py). Words are lowercased and stripped to match load_target_words.
+    Apostrophes are NOT normalised: "i'm dead" and "i’m dead" are distinct
+    targets to the matcher, so one being collected says nothing about the other.
+    """
+    collected: set = set()
+    for path in paths:
+        try:
+            records = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            log.warning("Could not read collected-words file %s: %s", path, exc)
+            continue
+        collected.update(str(r["word"]).strip().lower()
+                         for r in records if isinstance(r, dict) and "word" in r)
+    return collected
+
+
 # ---------------------------------------------------------------------------
-# Context extraction  (identical to word_context.py)
+# Context extraction  (derived from CCAnalysis/word_context.py)
 # ---------------------------------------------------------------------------
+
+# A token's leading/trailing run of non-alphanumeric characters (Unicode-aware:
+# ASCII and Unicode punctuation, curly quotes, ellipses, emoji, ZWJ/variation
+# selectors, underscores). Python's \W is "not str.isalnum() and not '_'", so
+# [\W_] is exactly "not alphanumeric" -- the same set as RE2's [^\pL\pN] used in
+# build_prefilter.
+_EDGE_RE = re.compile(r"^[\W_]+|[\W_]+$")
+
+
+def normalize_token(tok: str) -> str:
+    """Lowercase a whitespace-delimited token and strip non-alphanumeric edges.
+
+    "lol🔥" -> "lol", "“lol”" -> "lol", "lol…" -> "lol", "W!!!" -> "w".
+    Internal characters are kept, so "mid-sentence" stays "mid-sentence" (does
+    not match "mid") and "chef's" stays "chef's".
+    """
+    if tok[:1].isalnum() and tok[-1:].isalnum():   # fast path: nothing to strip
+        return tok.lower()
+    return _EDGE_RE.sub("", tok).lower()
+
 
 def compile_targets(targets: List[str]) -> Dict[str, List[Tuple[str, int]]]:
     """Bucket targets by first character and precompute word counts once.
@@ -117,7 +160,9 @@ def extract_contexts(
     """Find all target matches and return (matched_target, context_string) pairs.
 
     Matching is done on normalised tokens (whitespace-split, lowercased, with
-    leading/trailing punctuation stripped); each token is only compared against
+    leading/trailing non-alphanumeric characters -- punctuation of any script,
+    curly quotes, emoji -- stripped; see normalize_token); each token is only
+    compared against
     the targets sharing its first character (see compile_targets). Single-word
     targets match directly; multiword targets compare the joined slice. Advances
     past matched words to avoid double-counting.
@@ -129,7 +174,7 @@ def extract_contexts(
     """
     # (char_start, char_end) of each whitespace-delimited token in the original.
     spans = [(m.start(), m.end()) for m in re.finditer(r"\S+", text)]
-    words = [text[s:e].strip(string.punctuation).lower() for s, e in spans]
+    words = [normalize_token(text[s:e]) for s, e in spans]
     results: List[Tuple[str, str]] = []
     n_words = len(words)
     i = 0
@@ -178,18 +223,25 @@ def build_prefilter(targets: List[str]) -> Optional[str]:
     mask over a whole text column at once, so documents with zero targets are
     discarded before any per-row Python tokenisation.
 
-    The pattern mirrors the tokeniser's semantics exactly, so it is a true
-    superset of ``extract_contexts`` (no false negatives):
-      * ``(?:^|\\s)`` + ``[[:punct:]]*`` allows the leading punctuation the
-        tokeniser strips (incl. ``_``, which ``\\b`` would treat as a word char);
-      * internal whitespace in multiword targets becomes ``\\s+``;
-      * ``[[:punct:]]*`` + ``(?:\\s|$)`` allows trailing punctuation/whitespace.
-    Case-insensitive via the inline ``(?i)`` flag.
+    The pattern is a superset of ``extract_contexts`` (no false negatives).
+    A token matches there when, after stripping its non-alphanumeric edges, it
+    equals the target -- so in the raw text the target is always bounded by
+    start/end of text or a character that is not a letter or number (whitespace,
+    or an edge character normalize_token strips). Hence:
+      * ``(?:^|[^\\pL\\pN])`` before and ``(?:[^\\pL\\pN]|$)`` after -- Unicode
+        letter/number classes, matching Python's ``str.isalnum`` (so curly
+        quotes, ellipses, emoji and non-ASCII whitespace all count as
+        boundaries, and ``_`` does too);
+      * the gap between words of a multiword target becomes ``[^\\pL\\pN]+``,
+        covering whitespace plus any punctuation stripped from either side of
+        it (e.g. "huge, W" for "huge w").
+    The prefilter may admit a few extra documents (e.g. "lol/lmao"); those are
+    rejected by extract_contexts. Case-insensitive via the inline ``(?i)`` flag.
     """
-    alts = [r"\s+".join(re.escape(w) for w in t.split()) for t in targets if t]
+    alts = [r"[^\pL\pN]+".join(re.escape(w) for w in t.split()) for t in targets if t]
     if not alts:
         return None
-    return r"(?i)(?:^|\s)[[:punct:]]*(?:" + "|".join(alts) + r")[[:punct:]]*(?:\s|$)"
+    return r"(?i)(?:^|[^\pL\pN])(?:" + "|".join(alts) + r")(?:[^\pL\pN]|$)"
 
 
 # ---------------------------------------------------------------------------
@@ -304,6 +356,17 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Plain-text target words/phrases file, one per line "
                         "(default: target_words.txt).")
 
+    # Skip words whose data is already collected
+    p.add_argument("--collected", nargs="+", type=Path, metavar="JSON",
+                   default=sorted(ROOT.glob("*peak_years*.json")),
+                   help="Peak-years JSON files (from peak_year.py) listing words "
+                        "whose FineWeb data is already collected; those words are "
+                        "skipped (default: every *peak_years*.json in "
+                        "FineWebAnalysis/).")
+    p.add_argument("--recollect", action="store_true",
+                   help="Don't skip already-collected words; extract every word "
+                        "in --words.")
+
     # FineWeb config
     p.add_argument("--sample", default="sample-10BT", metavar="CONFIG",
                    choices=_SAMPLE_CONFIGS,
@@ -356,10 +419,20 @@ def main() -> None:
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     targets = load_target_words(args.words)
+    if not args.recollect:
+        collected = load_collected_words(args.collected)
+        skipped = [t for t in targets if t in collected]
+        targets = [t for t in targets if t not in collected]
+        log.info("Skipping %d already-collected word(s) found in %d peak-years "
+                 "file(s); %d left to extract (use --recollect to keep them)",
+                 len(skipped), len(args.collected), len(targets))
+        if skipped:
+            log.info("  skipped: %s", ", ".join(skipped))
     compiled = compile_targets(targets)
     prefilter = build_prefilter(targets)
     if prefilter is None:
-        log.error("No usable target words in %s — nothing to do.", args.words)
+        log.error("No target words left to extract from %s (all blank or already "
+                  "collected) — nothing to do.", args.words)
         return
 
     # ── Step 1: enumerate the sample's (flat) parquet files ───────────────────
@@ -497,6 +570,7 @@ def main() -> None:
         f"sample          : {args.sample}",
         f"words file      : {args.words}",
         f"target words    : {len(targets)}",
+        f"skip collected  : {'no (--recollect)' if args.recollect else 'yes'}",
         f"context-window  : {args.context_window}",
     ]
     if args.num_workers > 1:
