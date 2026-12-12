@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-eval_scenario_model.py — Evaluate the fine-tuned scenario RoBERTa model on the
+eval_model.py — Evaluate the fine-tuned RoBERTa model on the
 held-out validation set and write metrics to the model dir.
 
-Scores every labelled row in ``scenario_finetune_validation`` with the model in
-``scenario_ft_model_roberta`` (slang predicted when roberta_score >= 0, i.e.
+Scores every labelled row in ``finetune_validation`` with the model in
+``ft_model_roberta`` (slang predicted when roberta_score >= 0, i.e.
 P_slang >= 0.5), then reports accuracy / precision / recall / F1 overall, per
 word, and split by source (synthetic vs. real). Writes
-``scenario_ft_model_roberta_metrics.json``.
+``ft_model_roberta_metrics.json``.
 """
 
 from __future__ import annotations
