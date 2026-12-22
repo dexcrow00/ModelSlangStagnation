@@ -1,0 +1,2241 @@
+{
+  "model_dir": "ft_model_roberta",
+  "base_model": "roberta-base",
+  "eval_set": "finetune_validation",
+  "decision_rule": "predict slang if roberta_score >= 0 (P_slang >= 0.5)",
+  "overall": {
+    "n": 1437,
+    "n_slang": 431,
+    "accuracy": 0.9381,
+    "precision": 0.8817,
+    "recall": 0.9165,
+    "f1": 0.8987,
+    "confusion": {
+      "tn": 953,
+      "fp": 53,
+      "fn": 36,
+      "tp": 395
+    }
+  },
+  "by_source": {
+    "synthetic": null,
+    "real": {
+      "n": 1437,
+      "n_slang": 431,
+      "accuracy": 0.9381,
+      "precision": 0.8817,
+      "recall": 0.9165,
+      "f1": 0.8987
+    }
+  },
+  "per_word": {
+    "absolute cinema": {
+      "n": 1,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "arc": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "babe": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.6667,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "babes": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "banger": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "bangers": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "based": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "basic": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "bc": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "bestie": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "besties": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "bet": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "bro": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "brooooo": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "bruh": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "btw": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "built different": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "bussin": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "carried": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "carry": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "chef's kiss": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "chef\u2019s kiss": {
+      "n": 4,
+      "n_slang": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "choke": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "choked": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cinema": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "circle back": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "clean girl": {
+      "n": 6,
+      "n_slang": 4,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "clip it": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "clip that": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "clutch": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "clutched": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "collab": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "comfort show": {
+      "n": 5,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cooked": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "copium": {
+      "n": 5,
+      "n_slang": 5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "coquette": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "core memories": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "cottagecore": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cracked": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "crashing out": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "criminally underrated": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cringe": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "crisp": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 0.8333,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571
+    },
+    "cuz": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "dead": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "deadass": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 0.8333,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    "deceased": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "def": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "demure": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "dm": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "dms": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "don't sleep on it": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "don\u2019t sleep on it": {
+      "n": 5,
+      "n_slang": 5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "doomscrolling": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "dude": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "elite": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "emotional damage": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "era": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "facts": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "fancam": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "fellow kids": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.6667,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "feral": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "fire": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "fit ate": {
+      "n": 1,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "fit check": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "flop": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.6667,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "flopped": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+    },
+    "flopping": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "for you page": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.8333,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "fr": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "fresh out the box": {
+      "n": 5,
+      "n_slang": 3,
+      "accuracy": 0.2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "fyp": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 0.8333,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571
+    },
+    "gatekeeping": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 0.6667,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "gem": {
+      "n": 6,
+      "n_slang": 4,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571
+    },
+    "gg": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ggs": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "girl dinner": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "girlies": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+    },
+    "glow up": {
+      "n": 5,
+      "n_slang": 5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "glow-up": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "goat": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "goated": {
+      "n": 5,
+      "n_slang": 2,
+      "accuracy": 0.8,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "gooo": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "goooo": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "gooooo": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 0.8333,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    "goooooo": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 0.6667,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "gooooooo": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 0.5,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667
+    },
+    "grail": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "gremlin": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "grindset": {
+      "n": 3,
+      "n_slang": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "he ate": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "he's him": {
+      "n": 1,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "heat": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "heyyy": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "he\u2019s him": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "hit different": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "hits different": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.8333,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "hitting different": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "holy grail": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.6667,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "hot take": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "how do you do fellow kids": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "huge w": {
+      "n": 4,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i can't even": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i can\u2019t even": {
+      "n": 4,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i'm cooked": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i'm crying": {
+      "n": 3,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i'm dead": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i'm not okay": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i'm screaming": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i'm shaking": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i'm sobbing": {
+      "n": 1,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i'm unwell": {
+      "n": 1,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i'm weak": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "icon": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "iconic": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "idc": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "idk": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "if you know you know": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 0.6667,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "f1": 0.6667
+    },
+    "ily": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "imo": {
+      "n": 6,
+      "n_slang": 4,
+      "accuracy": 0.6667,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "irl": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 0.8333,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    "it\u2019s giving": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m crying": {
+      "n": 3,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m dead": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m not okay": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m screaming": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m shaking": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m sobbing": {
+      "n": 5,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m unwell": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i\u2019m weak": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "jk": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.8333,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "king": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "left on read": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 0.8333,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    "legend": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "legendary": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "legit": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "let's gooo": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "let's goooo": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "let's gooooo": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "let's goooooo": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lets goooo": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lets gooooo": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lets goooooo": {
+      "n": 3,
+      "n_slang": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lets gooooooo": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lil": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.6667,
+      "precision": 0.3333,
+      "recall": 1.0,
+      "f1": 0.5
+    },
+    "lit": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "literally shaking": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "little guy": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "living rent free": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "lmao": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lmaooo": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lmaoooo": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lmaooooo": {
+      "n": 5,
+      "n_slang": 5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lmk": {
+      "n": 6,
+      "n_slang": 4,
+      "accuracy": 0.8333,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889
+    },
+    "lock in": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "locked in": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "lol": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lore": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "low key": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "low-key": {
+      "n": 4,
+      "n_slang": 4,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lowball": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "lowballers": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "lowballs": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "lowkey": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "lul": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "main character": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "manifesting": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "mathing": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 0.8333,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571
+    },
+    "me fr": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "menace": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "merch": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "mid": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "mindful": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "mood": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "mother": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "my guy": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "nahhh": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "nerf": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "ngl": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "no cap": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "no crumbs": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "no lowballs": {
+      "n": 1,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "no notes": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "nobody asked": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "nooo": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "noooo": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "npc": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "og": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "omg": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "on read": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "on the floor": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "outfit check": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "outta": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "overhyped": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "overrated": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "parasocial": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "peak": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "peaked": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "pls": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pogchamp": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "poggers": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "ppl": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pressed": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "queen": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "ragequit": {
+      "n": 6,
+      "n_slang": 4,
+      "accuracy": 0.6667,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "ratio": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "real ones": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "receipts": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "rent free": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "rigged": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "rn": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "salty": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "screaming crying": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "send help": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "sending me": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "sent me": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "served": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "side quest": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "skill issue": {
+      "n": 3,
+      "n_slang": 2,
+      "accuracy": 0.6667,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "slaps": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "slay": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "slept on": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "smurf": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "snatched": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "so back": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "so over": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "so real": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "sooo": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "speedrun": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "speedrunning": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "stan": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "stans": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sweaty": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "take the l": {
+      "n": 6,
+      "n_slang": 3,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "tbh": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "tea": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "tf": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "that girl": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "the algorithm": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "the goat": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "the math is mathing": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "this is fine": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "tho": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.5,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4
+    },
+    "threw": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "thrifted": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "thrifting": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "tilted": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "tmrw": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 0.8333,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "too real": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "top tier": {
+      "n": 4,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "top-tier": {
+      "n": 2,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "touch grass": {
+      "n": 2,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "tryna": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "understood the assignment": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 0.8333,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    "unhinged": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 0.8333,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1": 0.9091
+    },
+    "unpopular opinion": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "unwell": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "very demure": {
+      "n": 5,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "very mindful": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "villain era": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "w stream": {
+      "n": 1,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "wayyyy": {
+      "n": 6,
+      "n_slang": 1,
+      "accuracy": 0.8333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "wayyyyy": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 0.6667,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "we stan": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "welp": {
+      "n": 6,
+      "n_slang": 5,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "whiffed": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "who asked": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "who hurt you": {
+      "n": 6,
+      "n_slang": 0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "wtf": {
+      "n": 6,
+      "n_slang": 4,
+      "accuracy": 0.8333,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889
+    },
+    "wyd": {
+      "n": 6,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "y'all": {
+      "n": 3,
+      "n_slang": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "y2k": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "yall": {
+      "n": 1,
+      "n_slang": 1,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "yooo": {
+      "n": 6,
+      "n_slang": 4,
+      "accuracy": 0.6667,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    "yoooo": {
+      "n": 6,
+      "n_slang": 6,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "y\u2019all": {
+      "n": 2,
+      "n_slang": 2,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  }
+}

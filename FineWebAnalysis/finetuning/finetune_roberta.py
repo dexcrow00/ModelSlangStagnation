@@ -82,6 +82,23 @@ def _pick_device(device: Optional[str]) -> str:
     return "cpu"
 
 
+def _log_mps_memory(device: str, where: str) -> None:
+    """Log MPS memory use: live tensors vs. total held by the Metal driver.
+
+    If 'tensors' stays flat while 'driver' keeps climbing, the growth is the
+    allocator's cache, not the model's actual working set. No-op off MPS.
+    """
+    if device != "mps":
+        return
+    log.info(
+        "%s — MPS tensors: %.2f GB | driver total: %.2f GB | limit: %.2f GB",
+        where,
+        torch.mps.current_allocated_memory() / 1e9,
+        torch.mps.driver_allocated_memory() / 1e9,
+        torch.mps.recommended_max_memory() / 1e9,
+    )
+
+
 def build_prompt(target: str, context: str, template: str = PROMPT_TEMPLATE) -> str:
     """Render the target+context prompt fed to the classifier.
 
@@ -231,7 +248,10 @@ def finetune(
 
     train_ds     = _SlangDataset(train_texts, train_labels, tokenizer)
     val_ds       = _SlangDataset(val_texts,   val_labels,   tokenizer)
-    collator     = DataCollatorWithPadding(tokenizer)  # pad to longest in each batch
+    # Pad to the longest example in each batch, rounded up to a multiple of 32.
+    # The rounding keeps the number of distinct batch shapes small (~8), which
+    # stops the MPS allocator's cache from growing a buffer set per shape.
+    collator     = DataCollatorWithPadding(tokenizer, pad_to_multiple_of=32)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, collate_fn=collator)
     val_loader   = DataLoader(val_ds,   batch_size=batch_size, collate_fn=collator)
 
@@ -250,7 +270,9 @@ def finetune(
     for epoch in range(1, epochs + 1):
         model.train()
         total_loss = 0.0
-        for batch in train_loader:
+        for step, batch in enumerate(train_loader):
+            if step % 50 == 0:
+                _log_mps_memory(device, f"[{label}] Epoch {epoch} step {step}/{len(train_loader)}")
             input_ids      = batch["input_ids"].to(device)
             attention_mask = batch["attention_mask"].to(device)
             batch_labels   = batch["labels"].to(device)
@@ -262,6 +284,11 @@ def finetune(
             scheduler.step()
             optimizer.zero_grad()
             total_loss += loss.item()
+
+        # Release cached-but-unused MPS blocks before validation.
+        if device == "mps":
+            torch.mps.empty_cache()
+            _log_mps_memory(device, f"[{label}] Epoch {epoch} after empty_cache")
 
         model.eval()
         correct = total = 0

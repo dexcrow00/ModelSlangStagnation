@@ -32,6 +32,7 @@ import csv
 import glob
 import logging
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Tuple
@@ -43,11 +44,35 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 # this file is run as a script or imported from another directory.
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-# Same grouping and minimum as the training-data prep, so the words left for
-# manual scoring are exactly the ones the model never saw training data for.
-from finetuning.prepare_finetune_data import (  # noqa: E402
-    MAX_CHARS, MIN_CHARS, MIN_CONTEXTS, _clean, _group_key,
-)
+# Grouping and minimums carried over verbatim from the former
+# finetuning/prepare_finetune_data.py (removed in 03b7fa5), so the words left
+# for manual scoring are chosen the same way as before.
+MIN_CHARS, MAX_CHARS = 40, 600  # drop fragments and over-long boilerplate
+# Words with fewer usable contexts than this (all punctuation variants counted
+# together) are left unscored for manual annotation.
+MIN_CONTEXTS = 50
+
+_APOSTROPHES = {"'", "’", "‘", "ʼ"}
+
+
+def _group_key(word: str) -> str:
+    """Punctuation-insensitive key shared by spelling variants of one target.
+
+    Apostrophes are dropped (``chef's`` / ``chef’s`` / ``chefs``); any other
+    punctuation becomes a space (``top-tier`` == ``top tier``). Emoji and other
+    symbols are kept.
+    """
+    chars = []
+    for ch in word.casefold():
+        if ch in _APOSTROPHES:
+            continue
+        chars.append(" " if unicodedata.category(ch).startswith("P") else ch)
+    return " ".join("".join(chars).split())
+
+
+def _clean(context: str) -> str:
+    """Collapse whitespace/newlines to a single readable line."""
+    return " ".join(context.split())
 
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(line_buffering=True)  # type: ignore[attr-defined]
