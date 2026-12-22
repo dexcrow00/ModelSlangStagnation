@@ -3,20 +3,24 @@
 annotate_terms.py — Desktop UI (Tkinter) for building the RoBERTa slang-sense
 fine-tuning and validation sets for every term in ``target_terms.txt``.
 
-For each term the UI walks through four quotas (set in the CONFIGURATION block):
+For each term the UI walks through three quotas (set in the CONFIGURATION block):
 
   1. Write N_MANUAL_SLANG sentences that use the term in its slang sense.
   2. Write N_MANUAL_NONSLANG sentences that use it in an ordinary sense.
-  3. Label FineWeb contexts sampled from ``10BT_terms_merged`` as slang /
-     not slang until N_SAMPLED_SLANG and N_SAMPLED_NONSLANG are reached.
+  3. Label N_SAMPLED_PER_TERM FineWeb contexts sampled from
+     ``10BT_terms_merged`` as slang / not slang. Every label is recorded,
+     whatever the mix of senses; contexts marked "unclear" are discarded and
+     don't count towards the quota.
 
 Every example is appended immediately to a per-term CSV in either
 ``finetune_annotations/`` or ``finetune_validation/``, with the columns
 ``finetune_roberta.py`` and ``eval_model.py`` read. Hand-written sentences
 always go to finetune_annotations/: they are cleaner and more prototypical than
 real web text, so validating on them would overstate accuracy. Only sampled
-FineWeb contexts are split: VALIDATION_FRACTION of each sampled quota goes to
-finetune_validation/, at positions chosen by a fixed seed.
+FineWeb contexts are split: round(VALIDATION_FRACTION * N_SAMPLED_PER_TERM) of
+each term's contexts go to finetune_validation/, at positions chosen by a fixed
+seed (topped up automatically so every completed term ends with exactly that
+many, including terms started under an earlier quota scheme).
 
     target, is_slang, target_context, uri, source
 
@@ -69,13 +73,12 @@ from typing import Callable, Dict, List, Optional, Tuple
 # ---------------------------------------------------------------------------
 
 N_MANUAL_SLANG = 3        # hand-written slang-sense sentences per term
-N_SAMPLED_SLANG = 10      # FineWeb contexts labelled slang per term
 N_MANUAL_NONSLANG = 3     # hand-written ordinary-sense sentences per term
-N_SAMPLED_NONSLANG = 10   # FineWeb contexts labelled not-slang per term
+N_SAMPLED_PER_TERM = 30   # FineWeb contexts labelled per term (any mix of senses)
 
-# Fraction of each SAMPLED quota written to finetune_validation/ instead of
-# finetune_annotations/ (rounded per quota, e.g. 0.2 of 10 -> 2). Hand-written
-# examples are never used for validation; they all go to finetune_annotations/.
+# Fraction of each term's SAMPLED contexts written to finetune_validation/
+# instead of finetune_annotations/ (0.2 of 30 -> 6). Hand-written examples are
+# never used for validation; they all go to finetune_annotations/.
 VALIDATION_FRACTION = 0.2
 
 HERE = Path(__file__).resolve().parent
@@ -87,9 +90,9 @@ VALIDATION_DIR = HERE / "finetune_validation"
 STATE_FILE = HERE / "annotation_state.json"
 CANDIDATE_CACHE = HERE / "fineweb_candidates.json"
 
-# FineWeb contexts kept per term for labelling. Generous, because for many terms
-# one sense is rare and you may need to look at many contexts to fill its quota.
-CANDIDATE_POOL = max(100, 5 * (N_SAMPLED_SLANG + N_SAMPLED_NONSLANG))
+# FineWeb contexts kept per term for labelling: head-room for "unclear"
+# discards (and for contexts used up under the earlier 10/10 quota scheme).
+CANDIDATE_POOL = max(50, 2 * N_SAMPLED_PER_TERM)
 MIN_CHARS, MAX_CHARS = 40, 600  # drop fragments and over-long boilerplate
 SEED = 13
 
@@ -98,12 +101,8 @@ SEED = 13
 COLUMNS = ["target", "is_slang", "target_context", "uri", "source"]
 MANUAL, FINEWEB = "manual", "fineweb"
 MANUAL_URI = "synthetic:manual"
-QUOTAS: Dict[Tuple[str, int], int] = {
-    (MANUAL, 1): N_MANUAL_SLANG,
-    (MANUAL, 0): N_MANUAL_NONSLANG,
-    (FINEWEB, 1): N_SAMPLED_SLANG,
-    (FINEWEB, 0): N_SAMPLED_NONSLANG,
-}
+MANUAL_QUOTAS: Dict[int, int] = {1: N_MANUAL_SLANG, 0: N_MANUAL_NONSLANG}
+N_SAMPLED_VALIDATION = min(N_SAMPLED_PER_TERM, round(VALIDATION_FRACTION * N_SAMPLED_PER_TERM))
 SENSE = {1: "slang", 0: "not slang"}
 
 
@@ -280,32 +279,45 @@ def _atomic_write(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
-def _validation_positions(key: str, source: str, label: int) -> set:
-    """Which 0-based example positions of a quota go to validation (seeded).
+def _sampled_to_validation(key: str, pos: int, val_now: int) -> bool:
+    """Should a term's sampled context number *pos* (0-based) go to validation?
 
-    Only sampled FineWeb contexts are validated; hand-written ones never are.
+    Seeded positions decide, but the rule is driven by the term's actual
+    validation count *val_now*, so a term always ends with exactly
+    N_SAMPLED_VALIDATION validation rows once its quota is met -- also for terms
+    resumed from files written under a different quota or fraction:
+      * at the target already  -> training;
+      * the remaining slots are all needed to reach it -> validation;
+      * otherwise              -> validation iff *pos* is a seeded position.
     """
-    if source != FINEWEB:
-        return set()
-    quota = QUOTAS[(source, label)]
-    n_val = min(quota, round(VALIDATION_FRACTION * quota))
-    rng = random.Random(f"{SEED}|{key}|{source}|{label}")
-    return set(rng.sample(range(quota), n_val))
+    if val_now >= N_SAMPLED_VALIDATION:
+        return False
+    if N_SAMPLED_VALIDATION - val_now >= N_SAMPLED_PER_TERM - pos:
+        return True
+    rng = random.Random(f"{SEED}|{key}|{FINEWEB}")
+    return pos in set(rng.sample(range(N_SAMPLED_PER_TERM), N_SAMPLED_VALIDATION))
 
 
 class Store:
-    """Counts, writes and undoes examples; the CSVs are the source of truth."""
+    """Counts, writes and undoes examples; the CSVs are the source of truth.
+
+    Skip tokens in the state file: ``key|manual|<label>`` ("no more written
+    examples of this sense") and ``key|fineweb`` ("stop sampling this term").
+    Label-specific ``key|fineweb|<label>`` tokens from the earlier 10/10 quota
+    scheme are ignored, so those terms are sampled again up to the new quota.
+    """
 
     def __init__(self, groups: List[TermGroup]) -> None:
         self.groups = groups
         self.by_key = {g.key: g for g in groups}
-        self.counts: Dict[Tuple[str, str, int], int] = defaultdict(int)
+        self.counts: Dict[Tuple[str, str, int], int] = defaultdict(int)  # (key, source, label)
+        self.val_counts: Dict[str, int] = defaultdict(int)  # key -> sampled rows in validation
         self.seen: set = set()          # FineWeb context ids already used/discarded
         self.undo_stack: List[tuple] = []
         state = {}
         if STATE_FILE.exists():
             state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
-        self.skipped: set = set(state.get("skipped", []))      # "key|source|label"
+        self.skipped: set = set(state.get("skipped", []))
         self.discarded: set = set(state.get("discarded", []))  # context ids
         self.seen |= self.discarded
         ANNOTATIONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -327,6 +339,8 @@ class Store:
                         self.counts[(key, source, int(label))] += 1
                         if source == FINEWEB:
                             self.seen.add(context_id(uri, row.get("target_context") or ""))
+                            if d == VALIDATION_DIR:
+                                self.val_counts[key] += 1
 
     def _save_state(self) -> None:
         _atomic_write(STATE_FILE, json.dumps(
@@ -336,20 +350,31 @@ class Store:
     def count(self, g: TermGroup, source: str, label: int) -> int:
         return self.counts[(g.key, source, label)]
 
-    def is_skipped(self, g: TermGroup, source: str, label: int) -> bool:
-        return f"{g.key}|{source}|{label}" in self.skipped
+    def sampled_count(self, g: TermGroup) -> int:
+        return self.counts[(g.key, FINEWEB, 1)] + self.counts[(g.key, FINEWEB, 0)]
 
-    def remaining(self, g: TermGroup, source: str, label: int) -> int:
-        if self.is_skipped(g, source, label):
+    def manual_skipped(self, g: TermGroup, label: int) -> bool:
+        return f"{g.key}|{MANUAL}|{label}" in self.skipped
+
+    def sampling_stopped(self, g: TermGroup) -> bool:
+        return f"{g.key}|{FINEWEB}" in self.skipped
+
+    def manual_remaining(self, g: TermGroup, label: int) -> int:
+        if self.manual_skipped(g, label):
             return 0
-        return max(0, QUOTAS[(source, label)] - self.count(g, source, label))
+        return max(0, MANUAL_QUOTAS[label] - self.count(g, MANUAL, label))
+
+    def sampled_remaining(self, g: TermGroup) -> int:
+        if self.sampling_stopped(g):
+            return 0
+        return max(0, N_SAMPLED_PER_TERM - self.sampled_count(g))
 
     # -- actions (each pushes one undo entry) ------------------------------
     def add(self, g: TermGroup, target: str, label: int, source: str,
             context: str, uri: str) -> str:
         """Append one example; returns 'validation' or 'annotations'."""
-        pos = self.count(g, source, label)
-        to_val = pos in _validation_positions(g.key, source, label)
+        to_val = source == FINEWEB and _sampled_to_validation(
+            g.key, self.sampled_count(g), self.val_counts[g.key])
         path = (VALIDATION_DIR if to_val else ANNOTATIONS_DIR) / f"{g.slug}.csv"
         row = [target, str(label), context, uri, source]
         new = not path.exists()
@@ -359,10 +384,12 @@ class Store:
                 w.writerow(COLUMNS)
             w.writerow(row)
         self.counts[(g.key, source, label)] += 1
+        if to_val:
+            self.val_counts[g.key] += 1
         cid = context_id(uri, context) if source == FINEWEB else None
         if cid:
             self.seen.add(cid)
-        self.undo_stack.append(("row", g.key, path, row, (g.key, source, label), cid))
+        self.undo_stack.append(("row", g.key, path, row, (g.key, source, label), cid, to_val))
         return "validation" if to_val else "annotations"
 
     def discard(self, g: TermGroup, cid: str) -> None:
@@ -371,8 +398,13 @@ class Store:
         self._save_state()
         self.undo_stack.append(("discard", g.key, cid))
 
-    def skip(self, g: TermGroup, source: str, labels: List[int]) -> None:
-        tokens = [f"{g.key}|{source}|{lb}" for lb in labels]
+    def skip_manual(self, g: TermGroup, label: int) -> None:
+        self._skip(g, [f"{g.key}|{MANUAL}|{label}"])
+
+    def stop_sampling(self, g: TermGroup) -> None:
+        self._skip(g, [f"{g.key}|{FINEWEB}"])
+
+    def _skip(self, g: TermGroup, tokens: List[str]) -> None:
         self.skipped.update(tokens)
         self._save_state()
         self.undo_stack.append(("skip", g.key, tokens))
@@ -384,7 +416,7 @@ class Store:
         entry = self.undo_stack.pop()
         kind, key = entry[0], entry[1]
         if kind == "row":
-            _, _, path, row, ckey, cid = entry
+            _, _, path, row, ckey, cid, to_val = entry
             with path.open(newline="", encoding="utf-8") as fh:
                 rows = list(csv.reader(fh))
             for i in range(len(rows) - 1, 0, -1):
@@ -397,6 +429,8 @@ class Store:
                 with path.open("w", newline="", encoding="utf-8") as fh:
                     csv.writer(fh).writerows(rows)
             self.counts[ckey] -= 1
+            if to_val:
+                self.val_counts[key] -= 1
             if cid:
                 self.seen.discard(cid)
         elif kind == "discard":
@@ -422,13 +456,37 @@ class Task:
 
 def next_task(store: Store, g: TermGroup, cands: Dict[str, List[list]]) -> Optional[Task]:
     for label in (1, 0):
-        if store.remaining(g, MANUAL, label):
+        if store.manual_remaining(g, label):
             return Task("manual", label=label)
-    if store.remaining(g, FINEWEB, 1) or store.remaining(g, FINEWEB, 0):
-        for c in cands.get(g.key, []):
-            if context_id(c[1], c[2]) not in store.seen:
-                return Task("sample", candidate=c)
+    if store.sampled_remaining(g):
+        c = next_candidate(store, g, cands)
+        if c:
+            return Task("sample", candidate=c)
     return None
+
+
+def next_candidate(store: Store, g: TermGroup, cands: Dict[str, List[list]]) -> Optional[list]:
+    for c in cands.get(g.key, []):
+        if context_id(c[1], c[2]) not in store.seen:
+            return c
+    return None
+
+
+def unseen_candidates(store: Store, g: TermGroup, cands: Dict[str, List[list]]) -> int:
+    return sum(context_id(c[1], c[2]) not in store.seen for c in cands.get(g.key, []))
+
+
+def short_terms(store: Store, groups: List[TermGroup],
+                cands: Dict[str, List[list]]) -> List[Tuple[str, int, int]]:
+    """Terms that can't reach N_SAMPLED_PER_TERM from the cached contexts:
+    ``(name, labelled so far, unseen contexts left)``. Stopped terms excluded."""
+    out = []
+    for g in groups:
+        need = store.sampled_remaining(g)
+        left = unseen_candidates(store, g, cands)
+        if need > left:
+            out.append((g.name, store.sampled_count(g), left))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -506,14 +564,15 @@ class App:
     # -- rendering ---------------------------------------------------------
     def _progress_text(self, g: TermGroup) -> str:
         parts = []
-        for (source, label), quota in QUOTAS.items():
-            name = f"{'written' if source == MANUAL else 'FineWeb'} {SENSE[label]}"
-            done = self.store.count(g, source, label)
-            mark = " (skipped)" if self.store.is_skipped(g, source, label) else ""
-            parts.append(f"{name} {done}/{quota}{mark}")
-        avail = sum(context_id(c[1], c[2]) not in self.store.seen
-                    for c in self.cands.get(g.key, []))
-        parts.append(f"{avail} FineWeb contexts left")
+        for label, quota in MANUAL_QUOTAS.items():
+            mark = " (skipped)" if self.store.manual_skipped(g, label) else ""
+            parts.append(f"written {SENSE[label]} {self.store.count(g, MANUAL, label)}"
+                         f"/{quota}{mark}")
+        s = self.store
+        mark = " (stopped)" if s.sampling_stopped(g) else ""
+        parts.append(f"FineWeb {s.sampled_count(g)}/{N_SAMPLED_PER_TERM}{mark} "
+                     f"({s.count(g, FINEWEB, 1)} slang, {s.count(g, FINEWEB, 0)} not)")
+        parts.append(f"{unseen_candidates(s, g, self.cands)} contexts left")
         return "   ·   ".join(parts)
 
     def _set_buttons(self, specs: List[Tuple[str, Callable[[], None]]]) -> None:
@@ -534,7 +593,7 @@ class App:
         self.lbl_uri.config(text="")
         if t.kind == "manual":
             n = self.store.count(g, MANUAL, t.label) + 1
-            quota = QUOTAS[(MANUAL, t.label)]
+            quota = MANUAL_QUOTAS[t.label]
             if t.label == 1:
                 prompt = (f"Write a sentence that uses “{g.name}” as SLANG "
                           f"(example {n} of {quota}).")
@@ -545,17 +604,17 @@ class App:
             self._set_buttons([
                 ("Save example", self.on_save_manual),
                 (f"No more {SENSE[t.label]} examples for this term",
-                 lambda: self.on_skip(MANUAL, [t.label])),
+                 lambda: self.on_skip_manual(t.label)),
                 ("Skip term for now", self.on_defer),
                 ("Undo", self.on_undo),
             ])
             self.text.focus_set()
         else:
             target, uri, ctx = t.candidate
-            need = [SENSE[lb] for lb in (1, 0) if self.store.remaining(g, FINEWEB, lb)]
+            n = self.store.sampled_count(g) + 1
             self.lbl_prompt.config(
                 text=f"Is “{target}” used as slang in this FineWeb context?   "
-                     f"(still needed: {' and '.join(need)})   Keys: s / n / u")
+                     f"(context {n} of {N_SAMPLED_PER_TERM})   Keys: s / n / u")
             self.text.insert("1.0", ctx)
             for a, b in g.find(ctx):
                 self.text.tag_add("hl", _tk_index(ctx, a), _tk_index(ctx, b))
@@ -565,8 +624,7 @@ class App:
                 ("Slang (s)", lambda: self.on_label(1)),
                 ("Not slang (n)", lambda: self.on_label(0)),
                 ("Unclear / discard (u)", self.on_discard),
-                ("Stop sampling this term", lambda: self.on_skip(
-                    FINEWEB, [lb for lb in (1, 0) if self.store.remaining(g, FINEWEB, lb)])),
+                ("Stop sampling this term", self.on_stop_sampling),
                 ("Skip term for now", self.on_defer),
                 ("Undo", self.on_undo),
             ])
@@ -576,6 +634,10 @@ class App:
         self.lbl_term.config(text="All done 🎉" if not self.deferred else "Nothing left this session")
         self.lbl_progress.config(text="")
         msg = "Every term has met its quotas (or been marked as skipped)."
+        short = short_terms(self.store, self.groups, self.cands)
+        if short:
+            msg += (f"\n\n{len(short)} term(s) ran out of FineWeb contexts before reaching "
+                    f"{N_SAMPLED_PER_TERM} (see the terminal for the list).")
         if self.deferred:
             msg = (f"{len(self.deferred)} term(s) were skipped for now; restart the "
                    "script to return to them.")
@@ -624,14 +686,8 @@ class App:
             return
         g = self.group()
         target, uri, ctx = self.task.candidate
-        if self.store.remaining(g, FINEWEB, label):
-            where = self.store.add(g, target, label, FINEWEB, ctx, uri)
-            self.status(f"Labelled {SENSE[label]} → {where}.")
-        else:
-            # Quota for this sense is full: don't save, but don't show it again.
-            self.store.discard(g, context_id(uri, ctx))
-            self.status(f"{SENSE[label].capitalize()} quota already full for “{g.name}”; "
-                        "context not saved.")
+        where = self.store.add(g, target, label, FINEWEB, ctx, uri)
+        self.status(f"Labelled {SENSE[label]} → {where}.")
         self.advance()
 
     def on_discard(self) -> None:
@@ -642,12 +698,17 @@ class App:
         self.status("Discarded as unclear.")
         self.advance()
 
-    def on_skip(self, source: str, labels: List[int]) -> None:
-        if labels:
-            self.store.skip(self.group(), source, labels)
-            self.status(f"Marked {', '.join(SENSE[lb] for lb in labels)} "
-                        f"{'written' if source == MANUAL else 'FineWeb'} examples as done "
-                        f"for “{self.group().name}” (Undo reverts).")
+    def on_skip_manual(self, label: int) -> None:
+        self.store.skip_manual(self.group(), label)
+        self.status(f"No more written {SENSE[label]} examples for “{self.group().name}” "
+                    "(Undo reverts).")
+        self.advance()
+
+    def on_stop_sampling(self) -> None:
+        g = self.group()
+        self.store.stop_sampling(g)
+        self.status(f"Stopped sampling “{g.name}” at {self.store.sampled_count(g)}"
+                    f"/{N_SAMPLED_PER_TERM} (Undo reverts).")
         self.advance()
 
     def on_defer(self) -> None:
@@ -695,6 +756,13 @@ def main() -> None:
         print(f"{len(missing)} term(s) have no FineWeb contexts in {CONTEXTS_DIR.name} "
               f"(hand-written examples only): {', '.join(missing)}")
     store = Store(groups)
+    short = short_terms(store, groups, cands)
+    if short and cands:
+        print(f"{len(short)} term(s) can't reach {N_SAMPLED_PER_TERM} FineWeb labels from the "
+              f"{CANDIDATE_POOL} cached contexts each (name: labelled, unseen left):\n  "
+              + ", ".join(f"{n}: {done}, {left}" for n, done, left in short))
+    todo = sum(store.sampled_remaining(g) for g in groups)
+    print(f"{todo} FineWeb labels still to do across {len(groups)} terms.")
 
     root = tk.Tk()
     App(root, store, groups, cands)
