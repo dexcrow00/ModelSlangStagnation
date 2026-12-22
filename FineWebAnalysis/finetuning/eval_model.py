@@ -25,8 +25,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))  # FineWebAnalysis/
 from roberta_filtering.roberta_filter import TransformerSlangClassifier  # noqa: E402
 
-MODEL_DIR = HERE / "scenario_ft_model_roberta"
-VAL_DIR = HERE / "scenario_finetune_validation"
+MODEL_DIR = HERE / "ft_model_roberta"
+VAL_DIR = HERE / "finetune_validation"
 
 
 def load_labeled(d: Path) -> list[dict]:
