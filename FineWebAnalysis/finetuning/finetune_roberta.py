@@ -91,13 +91,19 @@ def build_prompt(target: str, context: str, template: str = PROMPT_TEMPLATE) -> 
 
 
 class _SlangDataset(Dataset):
-    """Tokenised binary classification dataset stored in memory."""
+    """Tokenised binary classification dataset stored in memory.
+
+    Examples are tokenised *unpadded* (truncated to ``max_len``); padding is
+    applied per batch by a ``DataCollatorWithPadding`` in the DataLoader, so
+    each batch is only as long as its longest example rather than the longest
+    example in the whole dataset.
+    """
 
     def __init__(self, texts: List[str], labels: List[int], tokenizer, max_len: int = 256) -> None:
-        enc = tokenizer(texts, padding=True, truncation=True, max_length=max_len, return_tensors="pt")
+        enc = tokenizer(texts, truncation=True, max_length=max_len)
         self.input_ids      = enc["input_ids"]
         self.attention_mask = enc["attention_mask"]
-        self.labels         = torch.tensor(labels, dtype=torch.long)
+        self.labels         = list(labels)
 
     def __len__(self) -> int:
         return len(self.labels)
@@ -175,6 +181,7 @@ def finetune(
         from transformers import (  # type: ignore
             AutoModelForSequenceClassification,
             AutoTokenizer,
+            DataCollatorWithPadding,
             get_linear_schedule_with_warmup,
         )
         from sklearn.model_selection import train_test_split  # type: ignore
@@ -222,8 +229,9 @@ def finetune(
 
     train_ds     = _SlangDataset(train_texts, train_labels, tokenizer)
     val_ds       = _SlangDataset(val_texts,   val_labels,   tokenizer)
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
-    val_loader   = DataLoader(val_ds,   batch_size=batch_size)
+    collator     = DataCollatorWithPadding(tokenizer)  # pad to longest in each batch
+    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, collate_fn=collator)
+    val_loader   = DataLoader(val_ds,   batch_size=batch_size, collate_fn=collator)
 
     optimizer   = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     total_steps = len(train_loader) * epochs
