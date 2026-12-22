@@ -64,6 +64,8 @@ DEFAULT_BASE_MODEL = "roberta-base"
 PROMPT_TEMPLATE = 'Is the word "{target}" used as slang here? {context}'
 PROMPT_TEMPLATE_FILE = "prompt_template.txt"
 
+BATCH_SIZE = 8
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -162,7 +164,7 @@ def finetune(
     device: Optional[str] = None,
     epochs: int = 10,
     lr: float = 2e-5,
-    batch_size: int = 16,
+    batch_size: int = BATCH_SIZE,
     prompt_template: str = PROMPT_TEMPLATE,
     label: str = "RoBERTa",
 ) -> float:
