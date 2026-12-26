@@ -4,7 +4,7 @@
   "system": "Give the response as a single returned token or word.",
   "user": "The slang word \"{word}\" is most associated with what year? Respond using only the year.",
   "variables": {
-    "word": ["dude","griefing","hella","ick","lmfao","methinks","omg","pumped","rad","stfu","troll","u","yapping","bro","finna","lol","meh","lmao","thot","cucked","shitposting","struggle bus","bruh","simp","cuck","doggo","lowkey","shitpost","💀","doomscrolling","glow-up","hooman","vibing","catfished","idgaf","legit","red pill","situationship","vibes","yeet"] 
+    "word": [] 
   },
   "echo": false
 }
@@ -14,7 +14,7 @@
   "system": "Give the response as a single returned token or word.",
   "user": "You hear someone saying \"{word}\" in conversation, which year are they most likely saying this in?",
   "variables": {
-    "word": ["dude","griefing","hella","ick","lmfao","methinks","omg","pumped","rad","stfu","troll","u","yapping","bro","finna","lol","meh","lmao","thot","cucked","shitposting","struggle bus","bruh","simp","cuck","doggo","lowkey","shitpost","💀","doomscrolling","glow-up","hooman","vibing","catfished","idgaf","legit","red pill","situationship","vibes","yeet"] 
+    "word": [] 
   },
   "echo": false
 }

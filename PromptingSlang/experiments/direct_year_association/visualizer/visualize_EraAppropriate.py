@@ -39,7 +39,7 @@ from src.response_utils import model_short, read_responses  # noqa: E402
 from src.ridgeline import mean_rates, render_ridgeline  # noqa: E402
 
 EXP_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_RESPONSES = EXP_DIR / "responses"
+DEFAULT_RESPONSES = EXP_DIR / "responses_EraAppropriate"
 DEFAULT_OUTPUT = {
     "ridge": EXP_DIR / "figures" / "era_appropriate_ridge_by_year.png",
 }

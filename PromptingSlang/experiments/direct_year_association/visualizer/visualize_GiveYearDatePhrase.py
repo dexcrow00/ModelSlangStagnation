@@ -37,7 +37,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from src.analysis_utils import load_peak_years, pick_model  # noqa: E402
 from src.response_utils import model_short, read_responses  # noqa: E402
 
-DEFAULT_RESPONSES = Path(__file__).resolve().parents[1] / "responses"
+DEFAULT_RESPONSES = Path(__file__).resolve().parents[1] / "responses_GiveYearDatePhrase"
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "figures" / "give_year_date_phrase.png"
 # True corpus peak years. Edit this path (not a CLI flag) to change it, so the
 # choice is tracked in git. peak_years_pct.json lives in the sibling
