@@ -56,18 +56,15 @@ sys.path.insert(0, str(REPO_ROOT))
 from src.analysis_utils import load_peak_records, load_vocab, word_pattern  # noqa: E402
 from src.response_utils import read_responses  # noqa: E402
 
-# target_words and scenario_words peaks come from separate peak_year.py runs.
+# target_terms and scenario_words peaks come from separate peak_year.py runs.
 DEFAULT_PEAKS = [PROJECT_ROOT / "FineWebAnalysis" / "peak_years_pct.json",
                  PROJECT_ROOT / "FineWebAnalysis" / "scenario_peak_years_pct.json"]
 DEFAULT_COUNTS = (REPO_ROOT / "experiments" / "scenario_based_prompting"
-                  / "slang_counts_by_model.json")
-DEFAULT_WORDS = [PROJECT_ROOT / "FineWebAnalysis" / "target_words.txt",
-                 PROJECT_ROOT / "FineWebAnalysis" / "scenario_words.txt"]
+                  / "slang_counts_by_model_roberta.json")
+DEFAULT_WORDS = [PROJECT_ROOT / "FineWebAnalysis" / "target_terms.txt"]
 # Unfiltered per-crawl context CSVs (target, uri, target_context); every row is
 # one corpus occurrence of its target word.
-DEFAULT_MERGED_DIRS = [PROJECT_ROOT / "FineWebAnalysis" / "prompt_scored",
-                       PROJECT_ROOT / "FineWebAnalysis" / "scenario_prompt_scored",
-                       PROJECT_ROOT / "FineWebAnalysis" / "scenario_prompt_scored_old"]
+DEFAULT_MERGED_DIRS = [PROJECT_ROOT / "FineWebAnalysis" / "10BT_terms_scored"]
 CORPUS_THRESHOLD = 0.99  # min roberta_score for a corpus row to count as the slang sense
 DEFAULT_OUTPUT = Path(__file__).resolve().parent / "results" / "effective_vintage.txt"
 

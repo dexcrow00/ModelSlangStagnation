@@ -44,12 +44,12 @@ from src.analysis_utils import load_peak_records, load_vocab, pick_model, word_p
 from src.response_utils import model_short, read_responses  # noqa: E402
 
 DEFAULT_RESPONSES = Path(__file__).resolve().parents[1] / "responses"
-DEFAULT_COUNTS_JSON = Path(__file__).resolve().parents[1] / "slang_counts_by_model.json"
+DEFAULT_COUNTS_JSON = Path(__file__).resolve().parents[1] / "slang_counts_by_model_roberta.json"
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "figures" / "slang_freq.png"
 # Word lists and peak-year files live in the sibling FineWebAnalysis project.
 FINEWEB = REPO_ROOT.parent / "FineWebAnalysis"
-DEFAULT_WORDS = [FINEWEB / "target_words.txt", FINEWEB / "scenario_words.txt"]
-# target_words and scenario_words peaks come from separate peak_year.py runs.
+DEFAULT_WORDS = [FINEWEB / "target_terms.txt"]
+# target_terms and scenario_words peaks come from separate peak_year.py runs.
 DEFAULT_PEAKS = [FINEWEB / "peak_years_pct.json", FINEWEB / "scenario_peak_years_pct.json"]
 
 
@@ -63,7 +63,7 @@ def filter_to_model(records: list[dict], requested: str | None) -> tuple[list[di
 
 
 def load_from_counts_json(path: Path, model: str | None) -> tuple[Counter, int]:
-    """Build (totals Counter, n_responses) from a pre-aggregated slang_counts_by_model.json.
+    """Build (totals Counter, n_responses) from a pre-aggregated slang_counts_by_model_roberta.json.
 
     When ``model`` is given (substring match), sums only that model's counts;
     otherwise sums across all models.

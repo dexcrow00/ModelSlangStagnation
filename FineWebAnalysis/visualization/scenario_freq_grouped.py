@@ -10,11 +10,11 @@ ROOT = HERE.parent  # FineWebAnalysis/
 sys.path.insert(0, str(HERE))
 import word_rate_plotter as wrp  # noqa: E402
 
-SCORED = ROOT / "scenario_prompt_scored"
+SCORED = ROOT / "10BT_terms_scored"
 CACHE = ROOT / "fineweb_10BT_dump_sizes.json"
 COUNTS_JSON = (ROOT.parent / "PromptingSlang" / "experiments" / "scenario_based_prompting"
-               / "slang_counts_by_model.json")
-SCENARIO_WORDS = ROOT / "scenario_words.txt"
+               / "slang_counts_by_model_roberta.json")
+SCENARIO_WORDS = ROOT / "target_terms.txt"
 OUT_DIR = ROOT / "scenario_charts"
 THRESHOLD, SMOOTH, CONFIDENCE, GROUP = 0.99, 5, 0.95, 20
 

@@ -19,14 +19,14 @@ Output Parquet (one per dump, e.g. word_context_CC-MAIN-2024-10.parquet):
 
 Usage:
     # All dumps in the default sample
-    python fineweb_context.py --output-dir contexts/ --words target_words.txt
+    python fineweb_context.py --output-dir contexts/ --words target_terms.txt
 
     # Larger sample, from 2020 onwards
-    python fineweb_context.py --output-dir contexts/ --words target_words.txt \\
+    python fineweb_context.py --output-dir contexts/ --words target_terms.txt \\
         --sample sample-100BT --since 2020
 
     # Explicit dump range
-    python fineweb_context.py --output-dir contexts/ --words target_words.txt \\
+    python fineweb_context.py --output-dir contexts/ --words target_terms.txt \\
         --from-dump CC-MAIN-2022-05 --to-dump CC-MAIN-2024-10
 
     # Words already present in a *peak_years*.json file are skipped by default;
@@ -352,9 +352,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Directory for output Parquet files (one per dump).")
 
     # Target words
-    p.add_argument("--words", default=str(ROOT / "target_words.txt"), metavar="FILE",
+    p.add_argument("--words", default=str(ROOT / "target_terms.txt"), metavar="FILE",
                    help="Plain-text target words/phrases file, one per line "
-                        "(default: target_words.txt).")
+                        "(default: target_terms.txt).")
 
     # Skip words whose data is already collected
     p.add_argument("--collected", nargs="+", type=Path, metavar="JSON",

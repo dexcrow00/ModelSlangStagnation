@@ -32,7 +32,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_DIRS = [HERE / "prompt_scored", HERE / "scenario_prompt_scored"]
+DEFAULT_DIRS = [HERE / "10BT_terms_scored"]
 DEFAULT_CACHE = HERE / "score_hist.json"
 SCALE = 10_000          # scores are stored to 4 decimal places; bin exactly
 

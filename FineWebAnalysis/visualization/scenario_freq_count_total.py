@@ -8,9 +8,9 @@ ROOT = HERE.parent  # FineWebAnalysis/
 sys.path.insert(0, str(HERE))
 import word_rate_plotter as wrp  # noqa: E402
 
-SCORED = ROOT / "scenario_prompt_scored"
+SCORED = ROOT / "10BT_terms_scored"
 CACHE = ROOT / "fineweb_10BT_dump_sizes.json"
-SCENARIO_WORDS = ROOT / "scenario_words.txt"
+SCENARIO_WORDS = ROOT / "target_terms.txt"
 OUT = ROOT / "scenario_charts" / "scenario_freq_count.png"
 THRESHOLD, SMOOTH, CONFIDENCE = 0.99, 5, 0.95
 CAPTION = "Corpus baseline for the persona lexicon: aggregate slang-sense frequency across the full scenario vocabulary in FineWeb 10BT, normalized per million tokens per crawl dump and summed across all words."
