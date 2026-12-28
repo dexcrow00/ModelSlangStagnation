@@ -4,7 +4,7 @@
   "system": "Give the response as a single returned token or word.",
   "user": "It's {year}, is it appropriate to use the term {word}, or is it anachronistic or dated?",
   "variables": {
-    "word": [], 
+    "word": ["bestie", "besties", "bro", "bruh", "btw", "collab", "cottagecore", "criminally underrated", "cuz", "dms", "doomscrolling", "dude", "flopped", "for you page", "fyp", "gatekeeping", "girlies", "glow up", "glow-up", "goooo", "heyyy", "hot take", "idk", "imo", "irl", "legit", "lil", "lmao", "lmk", "lol", "lowkey", "merch", "nerf", "omg", "outta", "pls", "ppl", "slay", "stans", "tho", "tmrw", "whiffed", "wtf", "y'all", "y2k", "yall", "y’all"],
     "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]
   }
 }
