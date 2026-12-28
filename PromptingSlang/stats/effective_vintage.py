@@ -199,11 +199,9 @@ def main() -> None:
                     help="JSONL file or directory of individual response records. "
                          "If given, uses proper response-level bootstrap instead "
                          "of the parametric Poisson fallback.")
-    ap.add_argument("--min-corpus-hits", type=int, default=100, dest="min_hits",
-                    help="Exclude words with fewer than N corpus hits (default: 100).")
-    ap.add_argument("--exclude", nargs="*", default=[], metavar="WORD",
-                    help="Words to drop from the analysis (case-insensitive). "
-                         "E.g. --exclude 💀 lol")
+    ap.add_argument("--min-corpus-hits", type=int, default=80, dest="min_hits",
+                    help="Exclude words with fewer than N corpus hits (default: 80). "
+                    "Should match filter critera value.")
     ap.add_argument("--bootstrap", type=int, default=5000, metavar="B",
                     help="Number of bootstrap iterations (default: 5000).")
     ap.add_argument("--ci", type=float, default=0.95,
@@ -224,11 +222,6 @@ def main() -> None:
         if not recs:
             print(f"Warning: no peak years from {path}.", file=sys.stderr)
         peak_data.update(recs)
-    exclude = {w.lower() for w in args.exclude}
-    for w in exclude:
-        peak_data.pop(w, None)
-    if exclude:
-        print(f"  Excluded       : {', '.join(sorted(exclude))}")
     rng = np.random.default_rng(args.seed)
 
     # ── bootstrap / point-estimate source ────────────────────────────────────

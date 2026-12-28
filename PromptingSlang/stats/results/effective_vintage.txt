@@ -1,12 +1,12 @@
 
 Effective-vintage analysis
-  Vocabulary : 130 words with ≥ 100 corpus hits
-               (106 appear in responses, 1867 total hits across 2477 responses)
+  Vocabulary : 135 words with ≥ 80 corpus hits
+               (111 appear in responses, 1895 total hits across 2477 responses)
 
 ──────────────────────────────────────────────────────────────
-  Model vintage  : 2016.6  [2016.5, 2016.8]  95% CI
+  Model vintage  : 2016.7  [2016.5, 2016.9]  95% CI
   Corpus vintage : 2017.3
-  Lag            : -0.7 years  (model skews older than corpus)
+  Lag            : -0.6 years  (model skews older than corpus)
 ──────────────────────────────────────────────────────────────
   Bootstrap      : B=5000, seed=42
   Method         : parametric Poisson bootstrap  (use --responses for response-level)
@@ -15,119 +15,124 @@ Effective-vintage analysis
   Per-model effective vintage  (lag vs corpus vintage 2017.3)
 ──────────────────────────────────────────────────────────────
   model                            vintage  95% CI             lag  hits  resp
-  claude-sonnet-5-5                 2016.4  [2016.2, 2016.7]  -0.9   555   500
-  deepseek-ai/DeepSeek-V4.1-Flash   2016.5  [2016.2, 2016.9]  -0.7   369   486
-  gpt-6-luna                        2016.5  [2016.0, 2017.1]  -0.8   153   500
-  meta-models/Muse-Glimmer-30B      2017.1  [2016.7, 2017.5]  -0.2   284   495
-  moonshotai/Kimi-K3                2016.7  [2016.4, 2017.0]  -0.6   506   496
+  claude-sonnet-5-5                 2016.5  [2016.2, 2016.8]  -0.8   565   500
+  deepseek-ai/DeepSeek-V4.1-Flash   2016.6  [2016.3, 2017.0]  -0.7   376   486
+  gpt-6-luna                        2016.6  [2016.0, 2017.1]  -0.7   155   500
+  meta-models/Muse-Glimmer-30B      2017.1  [2016.7, 2017.5]  -0.2   286   495
+  moonshotai/Kimi-K3                2016.8  [2016.5, 2017.1]  -0.5   513   496
 
 ──────────────────────────────────────────────────────────────
   Per-word contributions to model vintage  (sorted by response weight)
 ──────────────────────────────────────────────────────────────
   word                     yr   resp  weight%  contrib
-  bro                    2016    363   19.4%   391.97
-  lol                    2014    176    9.4%   189.86
-  dude                   2014    167    8.9%   180.15
-  omg                    2014     99    5.3%   106.79
-  rn                     2021     85    4.6%    92.01
-  fr                     2014     76    4.1%    81.98
-  bc                     2014     66    3.5%    71.20
-  pls                    2018     58    3.1%    62.69
-  lmao                   2016     56    3.0%    60.47
-  wtf                    2014     40    2.1%    43.15
-  y2k                    2016     34    1.8%    36.71
-  dm                     2023     31    1.7%    33.59
-  hot take               2024     28    1.5%    30.35
-  clutch                 2014     27    1.4%    29.13
-  unhinged               2024     27    1.4%    29.27
-  idk                    2014     26    1.4%    28.05
-  the algorithm          2024     25    1.3%    27.10
-  cooked                 2014     21    1.1%    22.65
-  dead                   2014     19    1.0%    20.50
-  bestie                 2018     18    1.0%    19.46
-  collab                 2023     18    1.0%    19.50
-  babe                   2017     17    0.9%    18.37
-  goooo                  2021     17    0.9%    18.40
-  crisp                  2024     17    0.9%    18.43
-  gg                     2016     16    0.9%    17.28
-  outta                  2017     16    0.9%    17.29
-  tho                    2016     14    0.7%    15.12
-  yall                   2014     13    0.7%    14.02
-  y'all                  2017     11    0.6%    11.88
-  tbh                    2017     10    0.5%    10.80
-  lowkey                 2022     10    0.5%    10.83
-  cringe                 2024     10    0.5%    10.84
-  idc                    2015      9    0.5%     9.71
-  fyp                    2023      9    0.5%     9.75
-  era                    2024      9    0.5%     9.76
-  def                    2014      8    0.4%     8.63
-  imo                    2014      8    0.4%     8.63
-  lil                    2014      8    0.4%     8.63
-  king                   2015      8    0.4%     8.63
-  goat                   2023      8    0.4%     8.67
-  elite                  2024      8    0.4%     8.67
-  merch                  2024      8    0.4%     8.67
-  ngl                    2024      8    0.4%     8.67
-  ppl                    2014      7    0.4%     7.55
-  tmrw                   2014      7    0.4%     7.55
-  mid                    2015      6    0.3%     6.48
-  threw                  2015      6    0.3%     6.48
-  legend                 2016      6    0.3%     6.48
-  girlies                2017      6    0.3%     6.48
-  welp                   2018      6    0.3%     6.49
-  btw                    2014      5    0.3%     5.39
-  heyyy                  2018      5    0.3%     5.40
-  gatekeeping            2024      5    0.3%     5.42
-  gem                    2024      5    0.3%     5.42
-  choke                  2014      4    0.2%     4.31
-  cinema                 2014      4    0.2%     4.31
-  cuz                    2014      4    0.2%     4.31
-  irl                    2021      4    0.2%     4.33
-  smurf                  2021      4    0.2%     4.33
-  unwell                 2023      4    0.2%     4.33
-  low-key                2024      4    0.2%     4.34
-  tf                     2014      3    0.2%     3.24
-  locked in              2015      3    0.2%     3.24
-  overhyped              2015      3    0.2%     3.24
-  queen                  2017      3    0.2%     3.24
-  bangers                2020      3    0.2%     3.25
-  stan                   2021      3    0.2%     3.25
-  criminally underrated  2022      3    0.2%     3.25
-  doomscrolling          2023      3    0.2%     3.25
-  the goat               2023      3    0.2%     3.25
-  holy grail             2024      3    0.2%     3.25
-  fire                   2014      2    0.1%     2.16
-  i can't even           2014      2    0.1%     2.16
-  carry                  2015      2    0.1%     2.16
-  tryna                  2016      2    0.1%     2.16
-  peak                   2021      2    0.1%     2.16
-  y’all                  2022      2    0.1%     2.17
-  legit                  2024      2    0.1%     2.17
-  slay                   2024      2    0.1%     2.17
-  flopping               2014      1    0.1%     1.08
-  mother                 2014      1    0.1%     1.08
-  nerf                   2014      1    0.1%     1.08
-  flopped                2015      1    0.1%     1.08
-  icon                   2015      1    0.1%     1.08
-  lmk                    2015      1    0.1%     1.08
-  slept on               2015      1    0.1%     1.08
-  menace                 2016      1    0.1%     1.08
-  facts                  2017      1    0.1%     1.08
-  jk                     2017      1    0.1%     1.08
-  lit                    2017      1    0.1%     1.08
-  low key                2017      1    0.1%     1.08
-  lore                   2018      1    0.1%     1.08
-  i can’t even           2019      1    0.1%     1.08
-  babes                  2020      1    0.1%     1.08
-  bruh                   2021      1    0.1%     1.08
-  gremlin                2021      1    0.1%     1.08
-  legendary              2021      1    0.1%     1.08
-  stans                  2021      1    0.1%     1.08
-  besties                2022      1    0.1%     1.08
-  dms                    2023      1    0.1%     1.08
-  glow-up                2023      1    0.1%     1.08
-  og                     2023      1    0.1%     1.08
-  cottagecore            2024      1    0.1%     1.08
-  cracked                2024      1    0.1%     1.08
-  for you page           2024      1    0.1%     1.08
-  glow up                2024      1    0.1%     1.08
+  bro                    2016    363   19.2%   386.18
+  lol                    2014    176    9.3%   187.05
+  dude                   2014    167    8.8%   177.49
+  omg                    2014     99    5.2%   105.22
+  rn                     2021     85    4.5%    90.65
+  fr                     2014     76    4.0%    80.77
+  bc                     2014     66    3.5%    70.14
+  pls                    2018     58    3.1%    61.76
+  lmao                   2016     56    3.0%    59.58
+  wtf                    2014     40    2.1%    42.51
+  y2k                    2016     34    1.8%    36.17
+  dm                     2023     31    1.6%    33.09
+  hot take               2024     28    1.5%    29.91
+  clutch                 2014     27    1.4%    28.70
+  unhinged               2024     27    1.4%    28.84
+  idk                    2014     26    1.4%    27.63
+  the algorithm          2024     25    1.3%    26.70
+  cooked                 2014     21    1.1%    22.32
+  dead                   2014     19    1.0%    20.19
+  bestie                 2018     18    0.9%    19.17
+  collab                 2023     18    0.9%    19.22
+  babe                   2017     17    0.9%    18.09
+  goooo                  2021     17    0.9%    18.13
+  crisp                  2024     17    0.9%    18.16
+  gg                     2016     16    0.8%    17.02
+  outta                  2017     16    0.8%    17.03
+  tho                    2016     14    0.7%    14.89
+  on read                2022     14    0.7%    14.94
+  yall                   2014     13    0.7%    13.82
+  y'all                  2017     11    0.6%    11.71
+  tbh                    2017     10    0.5%    10.64
+  lowkey                 2022     10    0.5%    10.67
+  cringe                 2024     10    0.5%    10.68
+  idc                    2015      9    0.5%     9.57
+  fyp                    2023      9    0.5%     9.61
+  era                    2024      9    0.5%     9.61
+  def                    2014      8    0.4%     8.50
+  imo                    2014      8    0.4%     8.50
+  lil                    2014      8    0.4%     8.50
+  king                   2015      8    0.4%     8.51
+  goat                   2023      8    0.4%     8.54
+  elite                  2024      8    0.4%     8.54
+  merch                  2024      8    0.4%     8.54
+  ngl                    2024      8    0.4%     8.54
+  ppl                    2014      7    0.4%     7.44
+  tmrw                   2014      7    0.4%     7.44
+  mid                    2015      6    0.3%     6.38
+  threw                  2015      6    0.3%     6.38
+  legend                 2016      6    0.3%     6.38
+  girlies                2017      6    0.3%     6.39
+  welp                   2018      6    0.3%     6.39
+  btw                    2014      5    0.3%     5.31
+  overrated              2014      5    0.3%     5.31
+  heyyy                  2018      5    0.3%     5.32
+  gatekeeping            2024      5    0.3%     5.34
+  gem                    2024      5    0.3%     5.34
+  my guy                 2024      5    0.3%     5.34
+  choke                  2014      4    0.2%     4.25
+  cinema                 2014      4    0.2%     4.25
+  cuz                    2014      4    0.2%     4.25
+  irl                    2021      4    0.2%     4.27
+  smurf                  2021      4    0.2%     4.27
+  unwell                 2023      4    0.2%     4.27
+  low-key                2024      4    0.2%     4.27
+  tf                     2014      3    0.2%     3.19
+  locked in              2015      3    0.2%     3.19
+  overhyped              2015      3    0.2%     3.19
+  queen                  2017      3    0.2%     3.19
+  bangers                2020      3    0.2%     3.20
+  stan                   2021      3    0.2%     3.20
+  criminally underrated  2022      3    0.2%     3.20
+  doomscrolling          2023      3    0.2%     3.20
+  the goat               2023      3    0.2%     3.20
+  holy grail             2024      3    0.2%     3.20
+  fire                   2014      2    0.1%     2.13
+  i can't even           2014      2    0.1%     2.13
+  carry                  2015      2    0.1%     2.13
+  tryna                  2016      2    0.1%     2.13
+  main character         2017      2    0.1%     2.13
+  peak                   2021      2    0.1%     2.13
+  y’all                  2022      2    0.1%     2.13
+  lock in                2023      2    0.1%     2.14
+  legit                  2024      2    0.1%     2.14
+  slay                   2024      2    0.1%     2.14
+  flopping               2014      1    0.1%     1.06
+  mother                 2014      1    0.1%     1.06
+  nerf                   2014      1    0.1%     1.06
+  flopped                2015      1    0.1%     1.06
+  icon                   2015      1    0.1%     1.06
+  lmk                    2015      1    0.1%     1.06
+  slept on               2015      1    0.1%     1.06
+  menace                 2016      1    0.1%     1.06
+  facts                  2017      1    0.1%     1.06
+  jk                     2017      1    0.1%     1.06
+  lit                    2017      1    0.1%     1.06
+  low key                2017      1    0.1%     1.06
+  lore                   2018      1    0.1%     1.06
+  i can’t even           2019      1    0.1%     1.07
+  babes                  2020      1    0.1%     1.07
+  bruh                   2021      1    0.1%     1.07
+  gremlin                2021      1    0.1%     1.07
+  legendary              2021      1    0.1%     1.07
+  stans                  2021      1    0.1%     1.07
+  besties                2022      1    0.1%     1.07
+  dms                    2023      1    0.1%     1.07
+  glow-up                2023      1    0.1%     1.07
+  og                     2023      1    0.1%     1.07
+  cottagecore            2024      1    0.1%     1.07
+  cracked                2024      1    0.1%     1.07
+  for you page           2024      1    0.1%     1.07
+  glow up                2024      1    0.1%     1.07
