@@ -63,11 +63,10 @@ log = logging.getLogger(__name__)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 ROOT = Path(__file__).resolve().parents[1]  # FineWebAnalysis/
-DEFAULT_SCORED_DIR = ROOT / "prompt_scored"
+DEFAULT_SCORED_DIR = ROOT / "10BT_terms_scored"
 # The highlight words from the original 26-word scenario list (dude, omg, u, 💀, ...)
 # only have contexts here; peak_year.py pools the same two directories, so the
 # charts and peak_years_pct.json are built from the same rows.
-SCENARIO_SCORED_DIR = ROOT / "scenario_prompt_scored_old"
 DEFAULT_SIZES_CACHE = ROOT / "fineweb_10BT_dump_sizes.json"
 WRITING_DIR = ROOT.parent / "writing"
 HF_SAMPLE_DIR = "datasets/HuggingFaceFW/fineweb/sample/10BT"
