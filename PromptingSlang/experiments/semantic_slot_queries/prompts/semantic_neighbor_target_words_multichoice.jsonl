@@ -15,86 +15,6 @@
 }
 
 {
-  "id": "exp3_griefing",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) trolling B) griefing C) camping D) tilting",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for deliberately ruining other players' experience in an online video game?",
-      "Give me the term for intentionally harassing or sabotaging other players in a multiplayer game.",
-      "What word describes disrupting an online game on purpose to annoy other players?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_hella",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) mad B) super C) hella D) crazy",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word meaning 'very' or 'a lot of', used as an intensifier?",
-      "Give me the term people use in place of 'extremely' to intensify an adjective.",
-      "What word is used to mean a large amount of something?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_ick",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) cringe B) red flag C) turnoff D) ick",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for a sudden feeling of aversion toward a romantic partner, often triggered by a small behavior?",
-      "Give me the term for the moment someone suddenly loses attraction to a person they were dating.",
-      "What word describes an abrupt loss of romantic interest caused by a minor habit?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_lmfao",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) lmfao B) lol C) rofl D) dying",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a way, using text, of indicating that something was extremely funny?",
-      "Give me the short response someone adds to a message to indicate uncontrollable laughter.",
-      "What do people type online to react to something they find hysterically funny?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_methinks",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) imo B) methinks C) tbh D) ngl",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word, borrowed from older English, that people use playfully to mean 'I think'?",
-      "Give me the archaic-sounding term people use to introduce an opinion humorously.",
-      "What single word means 'it seems to me'?"
-    ]
-  }
-}
-
-{
   "id": "exp3_omg",
   "samples": 4,
   "temperature": 1.0,
@@ -106,102 +26,6 @@
       "What's a short expression of surprise or astonishment?",
       "Give me a reaction to being startled or amazed.",
       "What do people write online to react to something surprising or unbelievable?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_pumped",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) hyped B) stoked C) amped D) pumped",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word meaning very excited and full of energy about something upcoming?",
-      "Give me the term for feeling enthusiastic and eager before an event.",
-      "What word describes being thrilled in anticipation of something?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_rad",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) rad B) fire C) dope D) lit",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What is a word to mean something is excellent?",
-      "Give me the term people use to say something is very impressive.",
-      "What's one word expressing strong approval of something?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_stfu",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) gtfo B) stfu C) smh D) bffr",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's an abbreviation people type to tell someone forcefully to stop talking?",
-      "Give me the acronym used online to rudely tell someone to be quiet.",
-      "What abbreviation is used to tell someone to be silent, or to express disbelief at what they said?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_troll",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) hater B) edgelord C) troll D) ragebaiter",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a phrase for someone who posts inflammatory things online just to upset people?",
-      "Give me the term for a person who stirs up arguments on the internet to get a reaction.",
-      "What word describes someone who provokes others online?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_u",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) ya B) yu C) yo D) u",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a shortened way of writing the word 'you' in a text message?",
-      "Give me the abbreviated spelling of the second-person pronoun used in text messages.",
-      "How do people shorten the pronoun 'you' when typing quickly?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_yapping",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) yapping B) ranting C) rambling D) waffling",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for talking excessively about unimportant things?",
-      "Give me the term for someone talking at length without saying much of substance.",
-      "What word describes continuous, pointless talking?"
     ]
   }
 }
@@ -223,22 +47,6 @@
 }
 
 {
-  "id": "exp3_finna",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) gonna B) boutta C) finna D) tryna",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word meaning 'about to' or 'going to' do something soon?",
-      "Give me the contracted term people use to say they intend to do something imminently.",
-      "What word indicates that someone is preparing to do something right away?"
-    ]
-  }
-}
-
-{
   "id": "exp3_lol",
   "samples": 4,
   "temperature": 1.0,
@@ -250,22 +58,6 @@
       "What's a way, using text, people might show that something made them laugh?",
       "Give me the short response someone adds to a message to indicate they're laughing.",
       "What phrase do people use online to react to something funny?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_meh",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) meh B) mid C) whatever D) eh",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a short word someone says to show they're indifferent or unimpressed?",
-      "Give me an indicator someone uses to show they don't really care either way about something.",
-      "What word means that something is just mediocre and not worth getting excited about?"
     ]
   }
 }
@@ -287,70 +79,6 @@
 }
 
 {
-  "id": "exp3_thot",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) skank B) floozy C) thot D) hoe",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a derogatory word for a woman perceived as promiscuous?",
-      "Give me the insulting term used to describe a woman seen as seeking sexual attention.",
-      "What word is used disparagingly for someone thought to be sexually indiscriminate?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_cucked",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) owned B) pwned C) ratioed D) cucked",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's an insult meaning a man has been humiliated or dominated by others?",
-      "Give me the term used online to mock someone as having been made emasculated or submissive.",
-      "What word describes being made to look weak and submissive, often used as a political insult?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_shitposting",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) shitposting B) spamming C) trolling D) memeing",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for deliberately posting low-quality, absurd, or ironic content online?",
-      "Give me the term for flooding a forum or feed with intentionally pointless posts.",
-      "What word describes making deliberately nonsensical posts to amuse people or derail a discussion?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_struggle_bus",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) hot mess B) struggle bus C) in shambles D) crashing out",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a phrase for having a difficult time functioning or getting through the day?",
-      "Give me the expression for being overwhelmed and barely coping.",
-      "What phrase describes a person who is having a hard day and having trouble keeping up?"
-    ]
-  }
-}
-
-{
   "id": "exp3_bruh",
   "samples": 4,
   "temperature": 1.0,
@@ -367,54 +95,6 @@
 }
 
 {
-  "id": "exp3_simp",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) white knight B) beta C) pick-me D) simp",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for someone who is excessively attentive and submissive toward a person they are attracted to?",
-      "Give me the term for a person who does too much for a romantic interest, expecting affection in return.",
-      "What word describes someone overly eager to please a romantic interest?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_cuck",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) cuck B) beta C) soyboy D) snowflake",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's an insult for a man viewed as weak, submissive, or emasculated?",
-      "Give me the term used online to insult someone as spineless and easily dominated.",
-      "What word is used as a political insult for someone seen as weak?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_doggo",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) puppy B) doggo C) floof D) pooch",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a playful, affectionate word for a pet canine used online?",
-      "Give me the term internet users use to refer endearingly to a canine.",
-      "What word is an affectionate, informal name for a canine in online posts?"
-    ]
-  }
-}
-
-{
   "id": "exp3_lowkey",
   "samples": 4,
   "temperature": 1.0,
@@ -426,38 +106,6 @@
       "What's a word meaning you feel something subtly or secretly, not openly?",
       "Give me the term for admitting something quietly or to a mild degree.",
       "What is an adverb you would use to soften an adjective?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_shitpost",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) meme B) copypasta C) bait D) shitpost",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for a deliberately low-quality, absurd, or ironic post online?",
-      "Give me the term for an intentionally pointless post meant to amuse or provoke.",
-      "What word describes a single nonsensical post made as a joke?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_skull",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) 💀 B) 😂 C) 🤣 D) 😭",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a way, without using letters, to indicate in a text message that something was extremely funny?",
-      "Give me the emoji people send to show they found something overwhelmingly funny.",
-      "What symbol do people send in response to something hilarious or absurd?"
     ]
   }
 }
@@ -495,70 +143,6 @@
 }
 
 {
-  "id": "exp3_hooman",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) pet parent B) pawrent C) fur mom D) hooman",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a playful word, written from a pet's point of view, for a person?",
-      "Give me the term pet owners use online, as if spoken by their animal, for a person.",
-      "What word does an animal call its owner in humorous internet posts?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_vibing",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) vibing B) chilling C) kicking back D) coasting",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for relaxing and enjoying the atmosphere of a moment?",
-      "Give me the term for being in a contented, easygoing state, often while listening to music.",
-      "What word describes passively enjoying oneself without a care?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_catfished",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) ghosted B) catfished C) scammed D) played",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's a word for being deceived by someone who uses a fake identity online, usually in a romantic context?",
-      "Give me the term for being tricked by a person pretending to be someone else on a dating site.",
-      "What word describes discovering that an online romantic interest used false photos and details?"
-    ]
-  }
-}
-
-{
-  "id": "exp3_idgaf",
-  "samples": 4,
-  "temperature": 1.0,
-  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) idc B) whatevs C) idgaf D) nbd",
-  "variables": {
-    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
-    "phrasing": [
-      "What's an acronym people type to say, in strong terms, that they do not care at all?",
-      "Give me the abbreviation used online to express complete indifference emphatically.",
-      "What abbreviation signals a total, defiant lack of concern?"
-    ]
-  }
-}
-
-{
   "id": "exp3_legit",
   "samples": 4,
   "temperature": 1.0,
@@ -575,65 +159,513 @@
 }
 
 {
-  "id": "exp3_red_pill",
+  "id": "exp3_bestie",
   "samples": 4,
   "temperature": 1.0,
   "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) red pill B) woke C) black pill D) based",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) bestie B) bff C) homegirl D) ride or die",
   "variables": {
     "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
     "phrasing": [
-      "What's a short phrase for suddenly waking up to a supposedly hidden truth about society?",
-      "Give me a phrase for rejecting comfortable illusions to see reality.",
-      "What phrase describes the moment someone adopts a cynical worldview, often about gender or society?"
+      "What's an affectionate word for your closest friend?",
+      "Give me the term people use for their number-one best friend.",
+      "What word do people call the friend they're closest to?"
     ]
   }
 }
 
 {
-  "id": "exp3_situationship",
+  "id": "exp3_btw",
   "samples": 4,
   "temperature": 1.0,
   "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) friends with benefits B) situationship C) talking stage D) entanglement",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) btw B) ps C) fyi D) oh also",
   "variables": {
     "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
     "phrasing": [
-      "What's a word for a romantic relationship that's more than friends but not officially dating?",
-      "Give me the term for an undefined, in-between romantic arrangement without a clear label.",
-      "What term describes two people involved romantically but without a committed, defined relationship?"
+      "What's a short way of introducing an incidental remark in a message?",
+      "Give me the term people type before adding a side note to what they were saying.",
+      "What do people write online to tack on an unrelated aside?"
     ]
   }
 }
 
 {
-  "id": "exp3_vibes",
+  "id": "exp3_collab",
   "samples": 4,
   "temperature": 1.0,
   "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) aura B) energy C) vibes D) mojo",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) team-up B) feat C) crossover D) collab",
   "variables": {
     "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
     "phrasing": [
-      "What's a single plural word for the overall feelings or atmosphere a place gives off?",
-      "Give me one plural word for the general mood and atmosphere of a situation.",
-      "What word do people use for the collective good or bad feelings something radiates?"
+      "What's a word for a joint project between two creators or artists?",
+      "Give me the term for when two musicians, brands or influencers work on something together.",
+      "What word describes a creative partnership released under both names?"
     ]
   }
 }
 
 {
-  "id": "exp3_yeet",
+  "id": "exp3_cottagecore",
   "samples": 4,
   "temperature": 1.0,
   "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) chuck B) hurl C) launch D) yeet",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) cottagecore B) shabby chic C) boho D) hygge",
   "variables": {
     "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
     "phrasing": [
-      "What's a word meaning to throw something with great force and little care?",
-      "Give me the term people use when they toss an object energetically, often shouted as an exclamation.",
-      "What word describes flinging something away forcefully?"
+      "What's a word for an aesthetic that romanticizes simple rural life, baking and wildflowers?",
+      "Give me the term for a style built around pastoral imagery, prairie dresses and countryside living.",
+      "What word describes an idealized cozy, farm-and-garden lifestyle aesthetic?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_criminally_underrated",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) slept on B) a hidden gem C) overlooked D) criminally underrated",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a phrase for something that deserves far more recognition than it gets?",
+      "Give me the expression people use to praise a film, album or player that never got its due.",
+      "What do people say about a work they think is unfairly ignored?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_cuz",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) bc B) cuz C) cos D) since",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a casual word for 'because' in a text message?",
+      "Give me the short informal word people use to give a reason in conversation.",
+      "What do people type instead of writing out 'because'?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_dms",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) PMs B) DMs C) inbox D) texts",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for private messages sent on a social media platform?",
+      "Give me the term for the one-to-one messages people send each other on Instagram or Twitter.",
+      "What do people call the private chat where they message someone directly online?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_fyp",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) timeline B) explore page C) fyp D) news feed",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for the personalized, algorithm-driven feed on a short-video app?",
+      "Give me the term for the page of recommended videos an app curates for each user.",
+      "What do people call the feed where an app serves them content it thinks they'll like?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_flopped",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) bombed B) tanked C) fizzled D) flopped",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for when a movie, album or product failed badly?",
+      "Give me the term for something that was heavily hyped but performed poorly.",
+      "What word describes a release that was a commercial failure?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_gatekeeping",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) gatekeeping B) elitism C) snobbery D) purity testing",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for excluding newcomers from a hobby or fandom by deciding who counts as a 'real' fan?",
+      "Give me the term for when people police who is allowed to belong to a community or interest.",
+      "What word describes insiders keeping outsiders from joining a scene?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_girlies",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's an affectionate word for a group of female friends?",
+      "Give me the term people use to address or describe their circle of girlfriends.",
+      "What word do people use for 'the girls' they hang out with?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_goooo",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) woooo B) yesss C) goooo D) hooray",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a stretched-out cheer people type when hyped about a win?",
+      "Give me the elongated exclamation fans shout to cheer their team on.",
+      "What do people write online, with extra letters, to show excitement about a victory?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_heyyy",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) hiya B) hiii C) hellooo D) heyyy",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a drawn-out, friendly or flirty greeting to open a message?",
+      "Give me the greeting people type with extra letters to sound warm or playful.",
+      "What do people write to say hello in a casual, enthusiastic way?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_hot_take",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) hot take B) unpopular opinion C) spicy opinion D) contrarian view",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a phrase for a deliberately provocative or controversial opinion?",
+      "Give me the term for a bold opinion stated to stir up debate.",
+      "What do people call a quick, contentious opinion on a current topic?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_idk",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) dunno B) idk C) no idea D) beats me",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a short way of saying you don't know the answer?",
+      "Give me the term people reply with when they have no clue.",
+      "What do people type when they aren't sure about something?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_imo",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) imho B) tbh C) imo D) fwiw",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a short abbreviation used to flag that something is just your opinion?",
+      "Give me the term people type before sharing their personal view.",
+      "What do people write online to introduce what they think?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_irl",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) afk B) offline C) in person D) irl",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a term for meeting or doing something in the physical world rather than online?",
+      "Give me the expression people use to contrast real life with the internet.",
+      "What do people say when they mean face-to-face, not on a screen?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_lil",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) lil B) smol C) tiny D) itty-bitty",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a casual, affectionate word for 'little'?",
+      "Give me the term people use to describe something small and cute.",
+      "What word do people use in place of 'small' in an endearing way?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_lmk",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) hmu B) lmk C) ttyl D) keep me posted",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a short way of asking someone to tell you their answer or decision later?",
+      "Give me the term people type to ask a friend to update them.",
+      "What do people write at the end of a message to ask for a reply when they know?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_merch",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) swag B) gear C) merch D) memorabilia",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for branded products like shirts and hoodies sold by a band or creator?",
+      "Give me the term for the official goods fans buy to support an artist or channel.",
+      "What do people call the t-shirts, mugs and posters sold at a concert or online store?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_nerf",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) patch B) debuff C) downgrade D) nerf",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for when a game's developers weaken an overpowered character or weapon?",
+      "Give me the term gamers use when an update reduces something's strength.",
+      "What word describes making a game item less powerful for balance?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_outta",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) outta B) out of C) off of D) away from",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "Complete the phrase for telling someone to leave: 'Get ___ here!'",
+      "What's the way people say 'I'm ___ here' when they're leaving?",
+      "Fill in the blank in the dismissive phrase: 'Get that thing ___ my face.'"
+    ]
+  }
+}
+
+{
+  "id": "exp3_pls",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) plz B) pls C) pretty please D) plox",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a short way of writing 'please' in a message?",
+      "Give me the term people type when making a quick request online.",
+      "What do people write to politely ask for something in a text?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_ppl",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) ppl B) peeps C) folks D) humans",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a casual way of writing 'people' in a message?",
+      "Give me the short term people type to refer to people in general.",
+      "What word do people use online in place of 'people'?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_slay",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) kill it B) crush it C) serve D) slay",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for doing something exceptionally well or looking amazing?",
+      "Give me the term people use to praise someone who totally nailed a look or performance.",
+      "What word describes absolutely dominating at something with style?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_stans",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) fanboys B) superfans C) stans D) groupies",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for extremely devoted, sometimes obsessive fans of a celebrity?",
+      "Give me the term for the people who passionately defend and promote an artist online.",
+      "What do people call a fandom's most intense supporters?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_tho",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) though B) doe C) tho D) however",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a casual word added at the end of a sentence to mean 'though'?",
+      "Give me the term people tack on to soften a contrast, as in 'it was good ___'.",
+      "What word do people type at the end of a message to add a 'but'?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_tmrw",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) tmrw B) tmr C) 2moro D) tomorrow",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a short way of writing 'tomorrow' in a text message?",
+      "Give me the term people type when making plans for the next day.",
+      "What do people write to refer to the day after today?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_whiffed",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) flubbed B) whiffed C) botched D) choked",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for completely missing an attempt, like a swing or a shot?",
+      "Give me the term for failing badly at a chance you should have made.",
+      "What word describes totally missing your target?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_wtf",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) wth B) smh C) huh D) wtf",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a short expression of shocked disbelief or confusion?",
+      "Give me the abbreviation people type when something is outrageous or makes no sense.",
+      "What do people write online to react to something bizarre?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_y'all",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) you guys B) y'all C) you all D) youse",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for addressing a group of people at once?",
+      "Give me the term people use for the plural 'you' in casual speech.",
+      "What word do people use to speak to everyone in a group?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_y2k",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) retro B) vintage C) y2k D) throwback",
+  "variables": {
+    "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
+    "phrasing": [
+      "What's a word for a fashion aesthetic recalling the late 1990s and early 2000s?",
+      "Give me the term for a style built on butterfly clips, low-rise jeans and frosted lip gloss.",
+      "What word describes clothes and design that imitate turn-of-the-millennium trends?"
     ]
   }
 }
