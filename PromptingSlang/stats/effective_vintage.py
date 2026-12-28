@@ -57,8 +57,7 @@ from src.analysis_utils import load_peak_records, load_vocab, word_pattern  # no
 from src.response_utils import read_responses  # noqa: E402
 
 # target_terms and scenario_words peaks come from separate peak_year.py runs.
-DEFAULT_PEAKS = [PROJECT_ROOT / "FineWebAnalysis" / "peak_years_pct.json",
-                 PROJECT_ROOT / "FineWebAnalysis" / "scenario_peak_years_pct.json"]
+DEFAULT_PEAKS = [PROJECT_ROOT / "FineWebAnalysis" / "peak_years_pct.json"]
 DEFAULT_COUNTS = (REPO_ROOT / "experiments" / "scenario_based_prompting"
                   / "slang_counts_by_model_roberta.json")
 DEFAULT_WORDS = [PROJECT_ROOT / "FineWebAnalysis" / "target_terms.txt"]
@@ -103,8 +102,8 @@ def _load_corpus_counts(merged_dirs: list[Path]) -> Counter:
         for path in sorted(d.glob("*.csv")):
             with path.open(newline="", encoding="utf-8-sig", errors="replace") as fh:
                 for row in csv.DictReader(fh):
-                    score = row["roberta_score"].strip()
-                    if score and float(score) >= CORPUS_THRESHOLD:
+                    score = row["roberta_score"]
+                    if score and float(score.strip()) >= CORPUS_THRESHOLD:
                         counts[row["target"].lower()] += 1
     return counts
 
