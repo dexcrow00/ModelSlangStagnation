@@ -45,13 +45,7 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "figures" / "give_year_da
 # including every current target word.
 PEAK_YEARS = Path(__file__).resolve().parents[4] / "FineWebAnalysis" / "peak_years_pct.json"
 PROMPT_IDS = ("GiveYear", "DatePhrase")
-# Words left out of the chart: responses exist for them, but they are no longer in
-# the target set (rad fails the ephemerality cutoff once 2013 is excluded from the
-# peak years). A constant rather than a flag so it can't be forgotten on a run.
-EXCLUDED_WORDS: tuple[str, ...] = ("rad","💀","😭")
 XMIN, XMAX = 2010, 2024  # x-axis (calendar year) window
-# Words the plot font can't draw, shown under a text label instead.
-LABELS = {"💀": "skull emoji"}
 
 _YEAR_RE = re.compile(r"(?<!\d)(1\d{3}|20\d{2})(?!\d)")
 
@@ -70,7 +64,7 @@ def collect(records: list[dict]) -> dict[str, dict[str, list[int]]]:
             continue
         word = (rec.get("variables") or {}).get("word")
         year = responded_year(rec)
-        if word and year is not None and str(word) not in EXCLUDED_WORDS:
+        if word and year is not None:
             data[rec.get("model", "unknown")][str(word)].append(year)
     return data
 
@@ -133,7 +127,7 @@ def render(data: dict, model: str, peaks: dict[str, int], output: Path | None) -
                        edgecolors="black", linewidths=0.4, zorder=5)
 
     ax.set_yticks(range(len(words)))
-    labels = [LABELS.get(w, w) for w in words]
+    labels = [w for w in words]
     ax.set_yticklabels([f"{l} ({peaks[w]})" if w in peaks else l for w, l in zip(words, labels)],
                        fontsize=8)
     ax.set_ylim(-0.6, len(words) - 0.4)
@@ -201,12 +195,6 @@ def main() -> None:
     if not peaks:
         print(f"Warning: no peak years loaded from {PEAK_YEARS}; "
               "words will be ordered alphabetically and true-peak markers omitted.", file=sys.stderr)
-    words = {str(r["variables"]["word"]) for r in records
-             if r.get("prompt_id") in PROMPT_IDS and (r.get("variables") or {}).get("word")}
-    unknown = sorted(w for w in EXCLUDED_WORDS if w not in words)
-    if unknown:
-        print(f"Warning: EXCLUDED_WORDS not found in the responses: {', '.join(unknown)}",
-              file=sys.stderr)
     data = collect(records)
     model = pick_model(
         data, args.model,
