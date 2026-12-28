@@ -5,7 +5,7 @@ Same matching and output schema as ``count_slang_by_model.py``, with one extra
 step: every match is cut into a ±K-token context window (the same shape as the
 FineWeb contexts the classifier was trained on) and scored by the fine-tuned
 sense classifier from ``FineWebAnalysis/roberta_filtering/roberta_filter.py``.
-Only matches scored as slang (roberta_score >= --threshold, i.e. P(slang) >= 0.5
+Only matches scored as slang (roberta_score >= THRESHOLD, i.e. P(slang) >= 0.5
 at the default 0) are counted. So for every model and word, the count here is
 at most the regex count from ``count_slang_by_model.py``.
 
@@ -18,7 +18,7 @@ also write every match with its context and score, for spot-checking.
 
 Usage (run from anywhere):
     python experiments/scenario_based_prompting/analysis/count_slang_by_model_roberta.py
-    python .../count_slang_by_model_roberta.py --threshold 0.2 --scored-csv scored.csv
+    python .../count_slang_by_model_roberta.py --scored-csv scored.csv
 """
 
 from __future__ import annotations
@@ -45,6 +45,7 @@ DEFAULT_OUTPUT = EXP_DIR / "slang_counts_by_model_roberta.json"
 DEFAULT_MODEL_DIR = PROJECT_ROOT / "FineWebAnalysis" / "finetuning" / "ft_model_roberta"
 # Same default window as FineWebAnalysis/fineweb_extraction/fineweb_context.py.
 DEFAULT_WINDOW = 20
+THRESHOLD = 0.99
 
 _TOKEN_RE = re.compile(r"\S+")
 
@@ -74,8 +75,6 @@ def main() -> None:
     p.add_argument("--roberta-model-dir", type=Path, default=DEFAULT_MODEL_DIR,
                    help="Fine-tuned model directory from finetune_roberta.py "
                         f"(default: {DEFAULT_MODEL_DIR.relative_to(PROJECT_ROOT)}).")
-    p.add_argument("--threshold", type=float, default=0.0,
-                   help="Min roberta_score (2*P(slang)-1) for a match to count (default: 0.0).")
     p.add_argument("--context-window", type=int, default=DEFAULT_WINDOW, dest="context_window",
                    help=f"Tokens of context on each side of a match (default: {DEFAULT_WINDOW}).")
     p.add_argument("--batch-size", type=int, default=32, dest="batch_size",
@@ -127,7 +126,7 @@ def main() -> None:
     # 3. Count only the matches scored as slang.
     counts: dict[str, Counter] = defaultdict(Counter)
     for row in matches:
-        if row["roberta_score"] >= args.threshold:
+        if row["roberta_score"] >= THRESHOLD:
             counts[row["model"]][row["target"]] += 1
 
     models = {}
