@@ -42,15 +42,13 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_SCORED_DIR = HERE / "prompt_scored"
+DEFAULT_SCORED_DIR = HERE / "10BT_terms_scored"
 DEFAULT_SIZES_CACHE = HERE / "fineweb_10BT_dump_sizes.json"
 CRAWL_ID_RE = re.compile(r"CC-MAIN-(\d{4})-(\d{2})")
 
 # Calendar years whose dumps are left out of every statistic. A constant rather
 # than a flag so the choice is tracked in git.
 EXCLUDED_YEARS: tuple[int, ...] = (2013,)
-# Exclude emojis, they're interesting but aren't really slang and disproportionally affect analysis.
-EXCLUDED_TERMS = ("💀", "😭")
 # Min roberta_score for a scored row to count as the slang sense (the value the
 # paper's peak years use). A constant rather than a flag, like EXCLUDED_YEARS.
 THRESHOLD = 0.99
@@ -80,20 +78,16 @@ def load_year_counts(scored_dir: Path, threshold: float) -> dict[int, dict[str, 
             # warn and skip them rather than crash. line_num is the record's last line.
             reader = csv.DictReader(fh)
             for row in reader:
-                if row["target"].strip() in EXCLUDED_TERMS:
-                    n_term_rows += 1
-                    continue
-                score = row["roberta_score"].strip()
+                score = row["roberta_score"]
                 if not score:
-                    print(f"  skipping unscored row in {path.name} (line {reader.line_num}, "
-                          f"target {row['target']!r})", file=sys.stderr)
+                    #print(f"  skipping unscored row in {path.name} (line {reader.line_num}, "
+                    #      f"target {row['target']!r})", file=sys.stderr)
                     continue
-                if float(score) >= threshold:
+                if float(score.strip()) >= threshold:
                     counts[year][row["target"]] += 1
     print(f"  loaded {n_files} dump CSV(s) across {len(counts)} year(s) "
           f"(threshold {threshold:g}); skipped {n_excluded} from EXCLUDED_YEARS "
-          f"{list(EXCLUDED_YEARS)} and {n_term_rows} row(s) for EXCLUDED_TERMS "
-          f"{list(EXCLUDED_TERMS)}", file=sys.stderr)
+          f"{list(EXCLUDED_YEARS)}", file=sys.stderr)
     return counts
 
 
