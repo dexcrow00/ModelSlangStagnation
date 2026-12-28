@@ -67,7 +67,7 @@
   "samples": 4,
   "temperature": 1.0,
   "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
-  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) haha B) lmao C) rofl D) 😂",
+  "user": "The year is {year}. {phrasing} Select your response from the following multiple choice: A) haha B) lmao C) rofl D) lol",
   "variables": {
     "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], 
     "phrasing": [
