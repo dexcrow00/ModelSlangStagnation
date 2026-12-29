@@ -50,7 +50,7 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "figures" / "slang_freq.p
 FINEWEB = REPO_ROOT.parent / "FineWebAnalysis"
 DEFAULT_WORDS = [FINEWEB / "target_terms.txt"]
 # target_terms and scenario_words peaks come from separate peak_year.py runs.
-DEFAULT_PEAKS = [FINEWEB / "peak_years_pct.json", FINEWEB / "scenario_peak_years_pct.json"]
+DEFAULT_PEAKS = [FINEWEB / "peak_years_pct.json"]
 
 
 def filter_to_model(records: list[dict], requested: str | None) -> tuple[list[dict], str | None]:
@@ -295,9 +295,9 @@ def main() -> None:
                         f"(default: {', '.join(p.name for p in DEFAULT_PEAKS)}).")
     p.add_argument("--rate", action="store_true",
                    help="Plot occurrences per response instead of raw counts.")
-    p.add_argument("--min-peak-hits", type=int, default=100, dest="min_peak_hits", metavar="N",
+    p.add_argument("--min-peak-hits", type=int, default=80, dest="min_peak_hits", metavar="N",
                    help="Grey out (treat peak year as unreliable) words backed by fewer than N "
-                        "sense-filtered corpus hits (default: 100).")
+                        "sense-filtered corpus hits (default: 80).")
     p.add_argument("--show-unreliable", action="store_true", dest="show_unreliable",
                    help="Show words below --min-peak-hits as greyed out on the chart, instead of droppin them.")
     p.add_argument("--x", choices=["count", "peak-year"], default="count", dest="x_axis",
@@ -305,9 +305,6 @@ def main() -> None:
                         "corpus peak year; the title's Pearson r follows the choice.")
     p.add_argument("--log-y", action="store_true", dest="log_y",
                    help="Use a log scale on the y-axis (trend line fitted in log space).")
-    p.add_argument("--exclude", nargs="*", default=[], metavar="WORD",
-                   help="Words to remove from the analysis entirely (case-insensitive). "
-                        "E.g. --exclude 💀 lol")
     p.add_argument("--counts-json", type=Path, default=None, dest="counts_json",
                    metavar="FILE",
                    help="Use a pre-aggregated slang_counts_by_model.json instead of raw "
@@ -344,21 +341,18 @@ def main() -> None:
         totals, n = collect(records, words)
         n_models = len({r.get("model") for r in records})
 
-    for w in {x.lower() for x in args.exclude}:
-        totals.pop(w, None)
-
     # ── Figure caption ────────────────────────────────────────────────────────
     # Edit this string, then regenerate to embed the caption in the image.
     # The response counts are filled in from the data.
     caption = (
         f"Experiment 4: We generated about {round(n / max(n_models, 1))} responses per model "
-        f"({n} in total) for a user-simulation prompt (see the Experiment 4 appendix) in order "
+        f"({n} in total) for a scenario simulation prompt in order "
         "to collect natural slang usage. We then calculated the peak usage year and total "
         "count of each word in the FineWeb corpus. As expected, models more frequently use "
         "slang words that appear in the corpus more often."
     ) if args.x_axis == "count" else (
         f"Experiment 4: We generated about {round(n / max(n_models, 1))} responses per model "
-        f"({n} in total) for a user-simulation prompt (see the Experiment 4 appendix) in order "
+        f"({n} in total) for a user-simulation prompt in order "
         "to collect natural slang usage. Words are ordered by their peak usage year in the "
         "FineWeb corpus; the title gives the Pearson correlation between peak year and "
         "response frequency."
