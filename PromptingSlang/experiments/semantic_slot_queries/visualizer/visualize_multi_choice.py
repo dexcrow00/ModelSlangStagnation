@@ -17,10 +17,11 @@ prefer a distractor). A dark vertical line through each ridge marks that word's
 true corpus peak year, so a model population tracking the data distribution
 would put the crest of each ridge on its line.
 
-Cells are scored over *valid* responses only --- a record whose letter could not
-be parsed is excluded rather than counted as a miss --- so a partial run shows up
-as a thin cell, not a wrong one. ``--min-n`` drops cells too thin to read from
-the model average.
+Every response counts. A response is correct only if it names exactly one of the
+letters A-D (as a standalone capital letter, so "B", "B)", "**B) slay**" and
+"The answer is B" all read as B) and that letter is the target's; a response
+naming no letter, or two different ones, counts as incorrect. ``--min-n`` drops
+cells too thin to read from the model average.
 
 Only the slots in the current prompt file are drawn, so responses left over from
 slots since removed from the lexicon are ignored. Each slot's word is the text of
@@ -35,7 +36,6 @@ Usage (run from the PromptingSlang root):
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import re
 import sys
@@ -53,21 +53,85 @@ from src.ridgeline import mean_rates, render_ridgeline  # noqa: E402
 EXP_DIR = Path(__file__).resolve().parents[1]
 
 
-def _load(path: Path, name: str):
-    """Import a sibling script by path (they are scripts, not an importable package)."""
-    spec = importlib.util.spec_from_file_location(name, path)
-    if spec:
-        module = importlib.util.module_from_spec(spec)
-        if spec.loader:
-            spec.loader.exec_module(module)            
+# ── forced-choice parsing and scoring ─────────────────────────────────────────
 
-    return module
+# "... multiple choice: A) lmao B) lol C) haha D) rofl" -> the option block.
+_OPTS_TAIL = re.compile(r"multiple choice:\s*(.*)$", re.IGNORECASE | re.DOTALL)
+# One option: letter, then everything up to the next letter marker or the end.
+# Non-greedy with a lookahead so multi-word values ("hot take", "criminally
+# underrated") stay intact.
+_OPT = re.compile(r"\b([ABCD])\)\s*(.*?)(?=\s+\b[ABCD]\)|$)", re.DOTALL)
+# A standalone capital option letter anywhere in a response.
+_LETTER = re.compile(r"\b([ABCD])\b")
+
+def normalize(word: str) -> str:
+    """Fold the spellings that differ between a prompt id and its option text.
+
+    ``exp3_glow_up`` has to match the option ``glow-up``, so underscores and
+    hyphens both collapse to spaces.
+    """
+    return re.sub(r"[\s_-]+", " ", word.strip().lower())
 
 
-# The A/B/C/D parsing comes from the forced-choice analysis script, so the two
-# stay in lockstep.
-_cf = _load(EXP_DIR / "analysis" / "exp3_choice_freq.py", "_exp3_choice_freq")
+def parse_options(prompt_text: str) -> dict[str, str]:
+    """``{letter: word}`` for one rendered prompt, or ``{}`` if unparseable."""
+    tail = _OPTS_TAIL.search(prompt_text or "")
+    if not tail:
+        return {}
+    return {letter: word.strip() for letter, word in _OPT.findall(tail.group(1))}
 
+
+def parse_answer(response: str | None) -> tuple[str | None, str]:
+    """``(letter, status)`` for one response.
+
+    The answer is the one option letter (A-D, standalone and capitalized) that
+    appears in the response. Status is ``single`` when exactly one distinct
+    letter appears, ``no_letter`` when none does and ``multiple_letters`` when
+    two or more do; in the last two cases the letter is None and the response
+    is scored as incorrect.
+    """
+    letters = set(_LETTER.findall(response or ""))
+    if len(letters) == 1:
+        return letters.pop(), "single"
+    return None, "no_letter" if not letters else "multiple_letters"
+
+
+def target_letter(slot: str, options: dict[str, str]) -> str | None:
+    """Which option holds the slot's own word (``exp3_slay`` -> the ``slay`` option)."""
+    want = normalize(slot.removeprefix("exp3_"))
+    for letter, word in options.items():
+        if normalize(word) == want:
+            return letter
+    return None
+
+
+def score(records: list[dict]) -> tuple[list[dict], Counter]:
+    """Flatten records into scored rows, plus a tally of parse outcomes."""
+    rows: list[dict] = []
+    health: Counter = Counter()
+    for rec in records:
+        slot = rec.get("prompt_id", "")
+        if not slot.startswith("exp3_"):
+            continue
+        options = parse_options(rec.get("prompt_text", ""))
+        target = target_letter(slot, options)
+        if not options or target is None:
+            health["no_options"] += 1
+            continue
+        letter, status = parse_answer(rec.get("response"))
+        health[status] += 1
+        rows.append({
+            "model": rec.get("model", "?"),
+            "slot": slot,
+            "target": options[target],
+            "year": rec.get("variables", {}).get("year", "?"),
+            "choice": options.get(letter, letter) if letter else None,
+            "is_target": int(letter == target),
+        })
+    return rows, health
+
+
+# ── chart ─────────────────────────────────────────────────────────────────────
 
 def prompt_slots(path: Path) -> set[str]:
     """The ``exp3_*`` prompt ids in a prompt file of concatenated JSON objects."""
@@ -86,11 +150,11 @@ DEFAULT_OUTPUT = EXP_DIR / "figures" / "multi_choice_ridge_by_year.png"
 
 
 def collect(records: list[dict], slots: set[str]) -> tuple[dict, Counter]:
-    """``{model: {word: {year: [n_target, n_valid]}}}`` and parse health.
+    """``{model: {word: {year: [n_target, n_total]}}}`` and parse health.
 
     Rows from prompt ids outside ``slots`` are dropped.
     """
-    rows, health = _cf.score(records)
+    rows, health = score(records)
     data: dict[str, dict[str, dict[str, list[int]]]] = defaultdict(
         lambda: defaultdict(lambda: defaultdict(lambda: [0, 0])))
     for r in rows:
@@ -101,7 +165,7 @@ def collect(records: list[dict], slots: set[str]) -> tuple[dict, Counter]:
         if not year or year == "?":
             continue  # pre-year-dimension data; skip
         cell = data[r["model"]][word][str(year)]
-        cell[1] += 1                 # valid (letter parsed) responses
+        cell[1] += 1                 # all responses (no single letter = incorrect)
         cell[0] += r["is_target"]    # of which chose the intended word
     return data, health
 
@@ -109,7 +173,7 @@ def collect(records: list[dict], slots: set[str]) -> tuple[dict, Counter]:
 def chance_rate(records: list[dict]) -> float:
     """Mean 1/(number of options), the rate a model guessing at random would score."""
     sizes = [len(opts) for rec in records
-             if (opts := _cf.parse_options(rec.get("prompt_text", "")))]
+             if (opts := parse_options(rec.get("prompt_text", "")))]
     return float(np.mean([1.0 / n for n in sizes])) if sizes else 0.25
 
 
@@ -132,12 +196,12 @@ def report_coverage(data: dict, min_n: int) -> None:
 def aggregate_rates(data: dict, min_n: int) -> dict[str, dict[str, float]]:
     """``{word: {year: rate}}`` averaged over models, each model weighted equally.
 
-    Cells where a model has fewer than ``min_n`` valid responses are left out of
+    Cells where a model has fewer than ``min_n`` responses are left out of
     that cell's mean.
     """
     return mean_rates({
-        m: {w: {y: target / valid if valid >= min_n else np.nan
-                for y, (target, valid) in years.items()} for w, years in words.items()}
+        m: {w: {y: target / n if n >= min_n else np.nan
+                for y, (target, n) in years.items()} for w, years in words.items()}
         for m, words in data.items()})
 
 
@@ -162,7 +226,7 @@ def main() -> None:
     p.add_argument("--peak-years", type=Path, default=DEFAULT_PEAK_YEARS, dest="peak_years",
                    help=f"peak_years_pct.json with true corpus peaks (default: {DEFAULT_PEAK_YEARS}).")
     p.add_argument("--min-n", type=int, default=1, dest="min_n",
-                   help="Minimum valid responses for a model's cell to count toward the mean "
+                   help="Minimum responses for a model's cell to count toward the mean "
                         "(default: 1).")
     p.add_argument("-o", "--output", type=Path, default=None,
                    help=f"Output path (default: {DEFAULT_OUTPUT}). "
@@ -176,10 +240,11 @@ def main() -> None:
     data, health = collect(records, slots)
     if not data:
         sys.exit("No forced-choice records found — is this a free-response results directory?")
-    parsed = health["clean"] + health["lenient"]
     total = sum(health.values())
     if total:
-        print(f"{total} records · {parsed} scored ({100 * parsed / total:.1f}%)")
+        print(f"{total} records · {health['single']} name a single letter "
+              f"({100 * health['single'] / total:.1f}%) · {health['no_letter']} name none · "
+              f"{health['multiple_letters']} name several (both scored incorrect)")
     report_coverage(data, args.min_n)
     answered = {w for words in data.values() for w in words}
     if len(answered) < len(slots):
