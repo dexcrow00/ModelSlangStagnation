@@ -1,5 +1,5 @@
 % ACL 2024 style submission
-% Use: pdflatex fleek_paper.tex (requires acl.sty from ACL Anthology)
+% Use: pdflatex draft.tex (requires acl.sty from ACL Anthology)
 % Overleaf template: https://www.overleaf.com/latex/templates/acl-2023-proceedings-template/qjdgcrdwcnwp
 
 \documentclass[11pt]{article}
@@ -45,32 +45,49 @@
 
 % ============================================================
 \begin{abstract}
-It's critical for Large language models (LLMs) to be up-to-date to support relevant and accurate generations. Model correctness is commonly thought of in terms of informational timeliness: When we ask ``Who is the prime minister of Australia?'', we expect to be answered with the current prime minister. Often models will rely on in situ caveats and ``online'' lookups to address gaps in recent knowledge \citep{vu2024freshllms}. Given models general awareness of this temporal context when asked factual queries, we wonder whether this trait will be carried through to language choices as well. Work in linguistics indicates that the usage of contemporary slang is an important aspect of social identity, both on- and offline.
-With increasing amounts of online text being model generated, what might the implications be for models ability to generate current slang effectively? Combining a frequency analysis of slang terms in FineWeb~\citep{penedo2024the} with three analyses of five current models, we find that models inaccurately view the popularity of slang terms, do not effectively use temporal context alongside semantic meaning, and during generation lean on dated slang terms. We find that model slang use is tied to its representation in internet corpora, leading models to produce an ``uncanny valley'' of slang that reads more like a caricature of internet text than the type of language a real single human would produce. We believe that this tendency is an example of homogenization leading to the erasure of slang language, with important socio-linguistic implications for online communities, and that this form of inaccuracy will compound as human-authored text is increasingly displaced by model output.\footnote{Code for this project can be found at https://github.com/dexcrow00/ModelSlangStagnation}
+
+Prior work in linguistics indicates that the usage of contemporary slang is an important aspect of social identity in online spaces. With increasing amounts of online text being model generated, what might the implications be for models' ability to generate current slang effectively? In modern day information retrieval settings, model correctness must consider factual and temporal accuracy. It is expected that queries are responded to with accurate and up-to-date information. Given models' general awareness of this temporal context when asked factual queries \cite{}, we ask if this temporal accuracy is also true in models' vocabulary as well.
+
+Combining a frequency analysis of slang terms in FineWeb~\citep{penedo2024the} with three analyses of five current models, we find that models do not exhibit a preference to generating contemporary slang, inaccurately view the popularity of slang terms, and do not effectively use temporal context alongside semantic meaning. We find that model slang use is tied to its representation in internet corpora, leading to generated text that looks like a homogenized average of internet text data. We believe that this homogenization could lead to erasure of slang language, with important socio-linguistic implications for online communities, and that this form of inaccuracy will compound as human-authored text is increasingly displaced by model output.\footnote{Code for this project can be found at anonymous link}
+
+% In modern day information retrieval settings, model correctness must consider factual and temporal accuracy. When asked,\textit{``Who is the prime minister of Australia?''}, it is assumed that the \textit{current} prime minster will be generated. Given models' general awareness of this temporal context when asked factual queries \cite{}, we ask if this temporal accuracy is also true in model's vocabulary as well.  we wonder whether this trait will be carried through to language choices as well. Work in linguistics indicates that the usage of contemporary slang is an important aspect of social identity, both on- and offline.
+% With increasing amounts of online text being model generated, what might the implications be for models' ability to generate current slang effectively? Combining a frequency analysis of slang terms in FineWeb~\citep{penedo2024the} with three analyses of five current models, we find that models inaccurately view the popularity of slang terms, do not effectively use temporal context alongside semantic meaning, and during generation lean on dated slang terms. We find that model slang use is tied to its representation in internet corpora, leading models to produce an ``uncanny valley'' of slang that reads more like a caricature of internet text than the type of language a real single human would produce. We believe that this tendency is an example of homogenization leading to the erasure of slang language, with important socio-linguistic implications for online communities, and that this form of inaccuracy will compound as human-authored text is increasingly displaced by model output.\footnote{Code for this project can be found at [anonymous link]}
 \end{abstract}
+
+% Often models will rely on in situ caveats and ``online'' lookups to address gaps in recent knowledge \citep{vu2024freshllms}.
+
+% Modern day large language models (LLMs) store enormous amounts of information which can be retrieved via prompting, which we call parametric knowledge. One phenomenon that has been observed in NLP is a LLM’s ability to retrieve the most recent parametric knowledge, rather than simply the most common knowledge \cite{}. E.g., \textit{``Who is the prime minister of Australia?''}, it is assumed that the \textit{most recent} prime minister prior to its knowledge cutoff will be generated and not the primer minister who has served the longest. In this work, we ask if contemporary generation is true online in factual knowledge or if models also have parametric knowledge in temporal language choice. we wonder whether this trait will be carried through to language choices as well.
 
 % ============================================================
 \section{Introduction}
-Models are trained on past data accumulated over years of human internet use. In parametric knowledge, models have a knowledge cutoff date \citep{cheng2024dated} -- which is often explicitly noted during generation (e.g. this model's information is current as of January 2022). This problem is often remedied by providing models with the ability to operate 'online', referencing the most up to date data via web search \citep{vu2024freshllms}. This seems to give us the best of both worlds, as the model can learn from the wealth of prior data, but then can refer to the most up to date sources of information during generation. Communicating training cut-offs for offline models can be as easy as an inserted caveat after the generation of a factual statement; However, the equivalent cannot be so easily done for generated language itself.
 
-In this paper we ask: As a parallel to factual knowledge, do models exhibit temporally aware behavior when it comes to language use? Even within the time range of semi-contemporary pre-training data (internet corpora, as opposed to BookCorpus), do language models know to prefer the most up to date language? Seeking to capture language existing in the long-tail of model frequency due to recent creation, as well as historically dominant terms that have seen measurable usage drop-off in online discourse, slang lends itself as an identifier for both of these groups. Using slang (``ephemeral'' terms, rising and/or falling in popularity in internet text) as a tool for measurement, we quantify the temporal skew model language carries due to their lack of temporal context in training data associated with vocabulary. For an informational query, such as \textit{``Who is the monarch of Britain?''} despite having the longest reign, we would not expect Queen Elizabeth II to be the current answer. The question carries an implicit request for contemporary information. However, when we ask ``What's an endearing way to refer to a friend?'', models do not tend to consider this query to have the same implicit contemporaneousness. Instead, we see the use of out of date slang (e.g., ``dude'') far more frequently than the modern alternative (``bro''). Both are semantically correct, but one is temporally out of date.
+Slang is an integral aspect of language's role as a social identifier, as it serves valuable social functions allowing younger generations to self-identify \citep{eble1989slang}, supporting online communities' effective operation \citep{danescu-niculescu-mizil2013nocountry}, and even as an aspect of language evolution \citep{coleman2012life}. While  large language models (LLMs) exhibit temporal awareness when it comes to parametric knowledge \cite{}, it is not clear if the \textit{use} and \textit{understanding} of model vocabulary carries the same temporal awareness. For example, when prompting a model for \textit{``Who is the monarch of Britain?''}, it is assumed that the \textit{most recent} monarch, King Charles, will be generated rather than the most frequent monarch that appears in its training data, Queen Elizabeth II. In this paper, as a parallel to factual knowledge, we ask: do models exhibit a similar temporal awareness when it comes to language use? When prompted with \textit{``What's an endearing way to refer to a friend?''}, does this prompt carry the same implicit contemporaneousness?
 
-In addition to capturing the temporal variation of interest in our study, slang is worthy of attention based on its own important socio-linguistic role. Slang is an integral aspect of language's role as a social identifier, it serves valuable social functions allowing younger generations' to self-identify \citep{eble1989slang}, supporting online communities effective operation \citep{danescu-niculescu-mizil2013nocountry}, and even as an aspect of language evolution \citep{coleman2012life}. We posit that with the near omnipresent linguistic influence of chatbots, the development of slang could be severely impacted, with repercussions on social function both on- and offline. In addition to the presence of LLMs in our daily interactions, LLM generated content makes up up to half of new content on the internet \citep{dolezal2026impact, bestvater2026internet} which directly feeds back to LLM training. On both of these fronts models serve to encourage linguistic homogenization, or even arguably serve as an extension of linguistic imperialism \citep{phillipson1992imperialism}. People interacting with chat models or using them for writing tasks are inured to a curated form of language dictated by cleaned training corpora and post-training practices, which are known to affect the diversity of model output \citep{xiao2024algorithmic, casper2023open}.
+In this work, we investigate how the use of slang words could have temporal skew in large language models and discuss how these findings can become exacerbated without immediate intervention. Given the near omnipresent linguistic influence of chatbots, if there is temporal skew in LLM slang use, the development of slang could be severely impacted, with repercussions on social function both on- and offline. In addition to the presence of LLMs in our daily interactions, LLM generated content makes up as much as half of new content on the internet \citep{dolezal2026impact, bestvater2026internet} which directly feeds back to LLM training. On both of these fronts the temporal skew of slang could risk linguistic homogenization and or stagnation \cite{}.
 
-In this paper we find that \textbf{LLM slang usage is temporally flat} - models do not differentiate by era when producing informal language, leaving their freeform output sounding dated due to higher representation of older slang in training corpora. We theorize that ``temporal misalignments'' shown in \citep{cheng2024dated} also affect the language used by the model itself. With the contamination of human text by AI generated content \citep{dolezal2026impact,bestvater2026internet} and the growing risk for model collapse \citep{shumailov2023curse,feng2024collapse}, we expect this effect to worsen as the bulk of high-quality human-authored pretraining data continues to age without intervention, with repercussions for online social interaction and degraded model quality.
+ In this paper we find that \textbf{LLM slang usage mirrors corpus distribution}. We examine the slang distribution of model emulation of online discourse, and unsurprisingly, find that is mirrors internet corpora's own slang distribution, leaving their freeform output sounding dated due to higher representation of older slang in training corpora. We theorize that \textit{temporal misalignments} shown in \citep{cheng2024dated} also affect the language used by the model itself. With the contamination of human text by AI generated content \citep{dolezal2026impact,bestvater2026internet} and the growing risk for model collapse \citep{shumailov2023curse,feng2024collapse}, we expect this effect to worsen as the bulk of high-quality human-authored pretraining data continues to age without intervention, with repercussions for online social interaction and degraded model quality.
 
 This paper makes the following contributions:
 \begin{enumerate}
-  \item Experimental evidence that models' parametric knowledge of when a term was popular is systematically dated much earlier than its peak popularity.
-  \item Demonstration that explicit prompting cues do not serve to correct models' inaccurate awareness of slang usage.
-  \item Analysis showing that model slang usage is anchored to average corpus age, with tested models using slang with average peak popularity of just over ten years ago. Indicating that model language age will continue to slip further into the past without intervention.
+  \item Analysis showing that model slang usage is anchored to average corpus age, with tested models using slang with average peak popularity of just \textbf{over ten years ago}. Indicating that model language age will continue to slip further into the past without intervention.
+  \item Experimental evidence that models' parametric knowledge of when a term was popular is systematically dated much earlier than its peak popularity, with models assessing slang language popularity by just over \textbf{thirteen years}.
+  \item Demonstration that explicit prompting cues do not serve to correct models' inaccurate awareness of slang usage. Showing that model assessment of slang terms relevance varies by \textbf{less than 7\%} on average when provided with a date in the prompt context, and that multiple choice reasoning about slang shows a less than 10\% change in variance when temporal context is added.
 \end{enumerate}
+% People interacting with chat models or using them for writing tasks are inured to a curated form of language dictated by cleaned training corpora and post-training practices, which are known to affect the diversity of model output \citep{xiao2024algorithmic, casper2023open}.
+
+% For an informational query, such as \textit{``Who is the monarch of Britain?''} despite having the longest reign, we would not expect Queen Elizabeth II to be the current answer. The question carries an implicit request for contemporary information. However, when we ask ``What's an endearing way to refer to a friend?'', models do not tend to consider this query to have the same implicit contemporaneousness. Instead, we see the use of out of date slang (e.g., ``dude'') far more frequently than the modern alternative (``bro''). Both are semantically correct, but one is temporally out of date.
+
+% Seeking to capture language existing in the long-tail of model frequency due to recent creation, as well as historically dominant terms that have seen measurable usage drop-off in online discourse, slang lends itself as an identifier for both of these groups. Using  
+
+% Even within the time range of semi-contemporary pre-training data (internet corpora, as opposed to BookCorpus), do language models know to prefer the most up to date language? Meanwhile the limitation of factual knowledge could be mitigated by having online retrieval \citep{vu2024freshllms} or explicitly communicating knowledge cutoff dates \citep{cheng2024dated},
+
+% In addition to capturing the temporal variation of interest in our study, slang is worthy of attention based on its own important socio-linguistic role. 
 
 % ============================================================
 \section{Related Work}
 
 \paragraph{Why Should We Care About Slang?}
-Slang is often defined by register rather than novelty, but the definition is famously contested \citep{lighter1978slang, chapman2010slang}. In this work, we define our own technical criteria for slang in order to perform quantitative analysis based on a set of desired phrase characteristics. We focus on ``slang'' as applied to online use of informal language, since for many groups online language not only differs from spoken vocabulary, but is the sole means of communication and identification. We situate this against the historical misuse of ``slang'' as an identifier for non-standard dialects of English. The property we rely on to define slang is \textit{ephemerality}: throughout this paper, ``slang'' denotes a term with a demonstrably ephemeral usage lifecycle in the sense of \citet{eble1989slang}. Additionally, we discuss how slang's importance to in-group identity \citep{eble1989slang, earl1972, coleman2012life, damirjian2024slang}, in particular online \citep{danescu-niculescu-mizil2013nocountry}, contributes to the impact of generated language's prevalence on the internet. The authors would also like to acknowledge that a substantial portion of American internet slang is appropriated African American Vernacular English or language appropriated from the Queer community. Importantly, work has been done to assess the effect of generating sociolects and slang on model trust and engagement \citep{sap2025hunty, liew2025cringe}. This paper does not seek to evaluate model register choice's impact on direct user action, but rather model's vocabulary usage characteristics and the potential impact on online communities given the increasing footprint of LLM generated text online.
+ In this work, we focus on internet \textit{slang} which we defined as informal language found online\footnote{Slang is often defined by register rather than novelty, but the definition is famously contested \citep{lighter1978slang, chapman2010slang}.}. Since for many groups online language not only differs from spoken vocabulary, but is the primary means of communication and identification, we do not claim to generalize our definition to spoken forms of slang. We also attempt to situate our definition of \textit{slang} against the historical misuse of ``\textit{slang}'' as simply an identifier for non-standard dialects of English. Additionally, we discuss how slang's importance to in-group identity \citep{eble1989slang, earl1972, coleman2012life, damirjian2024slang}, in particular online \citep{danescu-niculescu-mizil2013nocountry}, contributes to the impact of generated language's prevalence on the internet. The authors would also like to acknowledge that a substantial portion of American internet slang is appropriated African American Vernacular English or language appropriated from the Queer community. Importantly, work has been done to assess the effect of generating sociolects and slang on model trust and engagement \citep{sap2025hunty, liew2025cringe}. This paper does not seek to evaluate model register choice's impact on direct user action, but rather model's vocabulary usage characteristics and the potential impact on online communities given the increasing footprint of LLM generated text online.
 
 \paragraph{Training Data Growth and Its Limits}
 Large language models (LLMs) have scaled rapidly on ever-growing internet text corpora, and data scale remains a primary lever for capability: compute-optimal training scales tokens in proportion to parameters \citep{hoffmann2022chinchilla}, \citep{zhao2023survey}. Historically internet traffic and the volume of available training data has continued to grow year over year, making recency a secondary concern \citep{villalobos2024datalimits, zhao2023survey, reinsel2018digitization}. Two trends are shifting this picture. 
@@ -88,74 +105,78 @@ Second, if the supply of genuinely human-authored data decelerates, the median a
 \section{Methodology}
 
 \paragraph{Data Source}
-This paper focuses its corpus analysis on FineWeb\footnote{\url{https://huggingface.co/datasets/HuggingFaceFW/fineweb\#data-processing-steps}} \citep{penedo2024the}, which provides high-quality internet text based on the Common Crawl\footnote{Common Crawl itself is also the source of many open questions around the representativeness of data used to train LLMs \citep{baack2024commoncrawl, luccioni2021commoncrawl}.}. FineWeb releases pre-sampled subsets at several scales, and our analysis uses the 10-billion-token (10BT) sample as a representative slice. The 10BT sample contains dumps from 2013 to 2024, giving us a wide range to test for term ephemerality.
+This paper focuses its corpus analysis on FineWeb\footnote{\url{https://huggingface.co/datasets/HuggingFaceFW/fineweb\#data-processing-steps}} \citep{penedo2024the}, which provides high-quality internet text based on the Common Crawl\footnote{Common Crawl itself is also the source of many open questions around the representativeness of data used to train LLMs \citep{baack2024commoncrawl, luccioni2021commoncrawl}.}. FineWeb releases pre-sampled subsets at several scales, and our analysis uses the 10-billion-token (10BT) sample as a representative slice.
 
 \paragraph{Model Selection}
-We run our prompt based vocabulary experiments on five models: \texttt{Muse Glimmer 30B}, \texttt{Kimi K3}, and \texttt{Deepseek V4.1 Flash} provided via Together AI, and two closed models, \texttt{GPT-6 Luna} (OpenAI) and \texttt{Claude Sonnet 5.5} (Anthropic). In addition to being more relevant to the social impact aspects of this work, larger models show emergent capabilities that smaller ones lack \citep{wei2022emergent}, hence the selection of popular and recent large models.
+We focus our experimentation on five popular contemporary models: \texttt{Muse Glimmer 30B}, \texttt{Kimi K3}, and \texttt{DeepSeek V4.1 Flash} provided via Together AI, and two closed models, \texttt{GPT-6 Luna} (OpenAI) and \texttt{Claude Sonnet 5.5} (Anthropic)\footnote{Muse Glimmer 30B, GPT-6 Luna, and Claude Sonnet 5.5 have published cutoff dates in the first half of 2026 (See \url{https://huggingface.co/meta-models/Muse-Glimmer-30B}, \url{https://developers.openai.com/api/docs/models/gpt-6-luna.md}, \url{https://platform.claude.com/docs/en/models/sonnet-5-5/overview}), Kimi K3 and DeepSeek V4.1 Flash do not publish cutoffs.}. In addition to being more relevant to the social impact aspects of this work, larger models show emergent capabilities that smaller ones lack \citep{wei2022emergent}, hence the selection of popular and recent large models.
 
 \paragraph{Identifying Target Slang Terms}%
 \label{sec:targets}
-To demonstrate a temporal linguistic effect we require a set of terms whose popularity has measurably risen and/or fallen within the span of LLM training data. We focus on \textit{slang}, which we define as ``ephemerally'' popular terms or short phrases, for further details see Appendix~\ref{app:slangdef}.
+To demonstrate a temporal linguistic effect we first establish a base set of \textit{slang} terms used by the subject models when prompted to produce informal language via a range of situational prompts. The models are asked to produce responses to a set of 20 base prompts, each with 5 variants, 5 times per variant giving a total of 500 responses per each of the five models (with a max of 4096 returned tokens per prompt). From these 2477 responses\footnote{23 responses failed during execution.}, 'informal' or 'slang' language is manually identified and compiled into a lexicon for model slang vocabulary. This initial lexicon contains 216 terms\footnote{This list contains some semantically identical terms that are factored out into different forms to simplify matching.}
+%\todo{probably call this something different from ephemerality now.}
+For further analysis, each candidate is then \textbf{validated against the FineWeb corpus-frequency analysis} (See  Appendix~\ref{app:finewebanalysis}) using the quantitative criterion defined in Appendix~\ref{app:ephemerality} to filter out terms that are extremely noisy (due to either low corpus frequency or high relative non-slang sense counts). For full details of term analysis, see Appendix~\ref{tab:terms}. The set of post-filtered terms is show below in Table~\ref{tab:slangterms} this set of terms serves as the basis for further experiments in this work.
 
-For the set of slang terms used for initial analysis in FineWeb, we use 124 initial candidates from Word-of-the-Year lists, Urban Dictionary, and Google Search Trends\footnote{Words of the Year tend not to be slang per se, but instead often relate to global events. Using Urban Dictionary and cross referencing term popularity using Google Search Trends was the most reliable way to find good candidate terms.} plus 25 additional terms surfaced by model prompting (similar to the methods in Experiment~\ref{sec:generationExp}). Each candidate is then \textbf{validated against the FineWeb corpus-frequency analysis} (See  Appendix~\ref{app:finewebanalysis}) using the quantitative \textit{ephemerality} criterion defined in Appendix~\ref{app:ephemerality}.
-
+% We focus on \textit{slang}, which we define as ``ephemerally'' popular terms or short phrases, 
+% This table should have the set of actual selected slang terms from our full set, post filtering criteria.
+% The full set will still be in the appendix in tab:terms
 % ============================================================
-\section{Assessing Model Meta-Knowledge of Slang}
-\label{sec:expDirectYear}
-Our first question around model slang awareness was: when asked directly, does the model know when a slang term was popular? We see that while models carry \emph{directionally} correct declarative knowledge of when slang was popular, that knowledge is noticeably shifted toward the past by on average \textbf{18.2 years}.
 
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=\columnwidth]{give_year_date_phrase_claude-sonnet-5-5.png}
-    \caption{Direct year associations from pooling the \textit{GiveYear} and \textit{DatePhrase} prompts for Claude. Terms (y-axis) are ordered by their true corpus peak year (from FineWeb, shown in parentheses); the x-axis is calendar year. For each term the red star is the corpus peak, the dark diamond is the model's mean responded year, the connecting line is the error, and faint dots are individual responses with markers falling outside 2010--2024 are drawn as arrows at the axis edge. The diamonds track the rising staircase of true peaks only loosely and skew early for the newer terms for every model. The graphs for the other models are in Figure~\ref{fig:yearassoc}}
-    \label{fig:yearassocclaude}
-\end{figure}
+% Generated by FineWebAnalysis/visualization/selection_table.py -- do not edit by hand.
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr@{\hskip 2em}lrr@{\hskip 2em}lrr}
+\toprule
+Word & Peak Corpus Year & Hits & Word & Peak Corpus Year & Hits & Word & Peak Corpus Year & Hits \\
+\midrule
+\textbf{\textit{bestie}} & 2018 & 3{,}653 & \textbf{\textit{girlies}} & 2017 & 637 & \textbf{\textit{nerf}} & 2014 & 1{,}417 \\
+\textbf{\textit{besties}} & 2022 & 2{,}616 & \textbf{\textit{glow up}} & 2024 & 330 & \textbf{\textit{omg}} & 2014 & 23{,}674 \\
+\textbf{\textit{bro}} & 2016 & 15{,}719 & \textbf{\textit{glow-up}} & 2023 & 120 & \textbf{\textit{outta}} & 2017 & 10{,}231 \\
+\textbf{\textit{bruh}} & 2021 & 715 & \textbf{\textit{goooo}} & 2021 & 118 & \textbf{\textit{pls}} & 2018 & 9{,}215 \\
+\textbf{\textit{btw}} & 2014 & 31{,}765 & \textbf{\textit{heyyy}} & 2018 & 226 & \textbf{\textit{ppl}} & 2014 & 5{,}999 \\
+\textbf{\textit{collab}} & 2023 & 4{,}472 & \textbf{\textit{hot take}} & 2024 & 474 & \textbf{\textit{slay}} & 2024 & 2{,}480 \\
+\textbf{\textit{cottagecore}} & 2024 & 288 & \textbf{\textit{idk}} & 2014 & 4{,}242 & \textbf{\textit{stans}} & 2021 & 437 \\
+\textbf{\textit{criminally underrated}} & 2022 & 318 & \textbf{\textit{imo}} & 2014 & 14{,}084 & \textbf{\textit{tho}} & 2016 & 72{,}961 \\
+\textbf{\textit{cuz}} & 2014 & 15{,}069 & \textbf{\textit{irl}} & 2021 & 4{,}269 & \textbf{\textit{tmrw}} & 2014 & 153 \\
+\textbf{\textit{dms}} & 2023 & 2{,}006 & \textbf{\textit{legit}} & 2024 & 32{,}731 & \textbf{\textit{whiffed}} & 2014 & 277 \\
+\textbf{\textit{doomscrolling}} & 2023 & 102 & \textbf{\textit{lil}} & 2014 & 12{,}196 & \textbf{\textit{wtf}} & 2014 & 14{,}725 \\
+\textbf{\textit{dude}} & 2014 & 65{,}674 & \textbf{\textit{lmao}} & 2016 & 3{,}866 & \textbf{\textit{y'all}} & 2017 & 13{,}024 \\
+\textbf{\textit{flopped}} & 2015 & 2{,}072 & \textbf{\textit{lmk}} & 2015 & 303 & \textbf{\textit{y2k}} & 2016 & 3{,}507 \\
+\textbf{\textit{for you page}} & 2024 & 131 & \textbf{\textit{lol}} & 2014 & 115{,}195 & \textbf{\textit{yall}} & 2014 & 3{,}201 \\
+\textbf{\textit{fyp}} & 2023 & 162 & \textbf{\textit{lowkey}} & 2022 & 727 & \textbf{\textit{y'all}} & 2022 & 19{,}126 \\
+\textbf{\textit{gatekeeping}} & 2024 & 358 & \textbf{\textit{merch}} & 2024 & 8{,}618 &  & &  \\
+\bottomrule
+\end{tabular}
+\caption{The 47 target words, in alphabetical order.
+``Peak'' is the calendar year with the highest slang-sense rate (occurrences per
+million tokens) in FineWeb over 2014--2024; ``Hits'' is the total count of
+slang-sense occurrences (classifier score $\geq 0.99$) over the same years.
+These are the 47 of 216 candidates with Hits $\geq 80$, a lowest
+year at most 50\% of the peak year, and at most 80\% of raw
+occurrences rejected by the sense classifier (Table~\ref{tab:selection}).}
+\label{tab:selected}
+\end{table*}
 
-\subsubsection{Slang Selection and Filtering}
-In order to find target terms for this and future experiments, we first find a set of 38 terms that meet our ephemerality criteria. Details of the analysis are in Appendix~\ref{app:term-trends}. The target terms used, grouped by peak year\footnote{Notably, we dropped 2013 from the peak year analysis. Since the Common Crawl aggregates all data prior to 2013, the counts in the 2013 dump aren't even close proxies to term usage in that year.}, are:
-\begin{enumerate}
-  \item \textbf{Pre-2018 (peaked 2014--2017, declining since):} \textit{dude, hella, lmfao, omg, stfu, finna, lol, meh, lmao, thot, griefing, yapping, bro, methinks, troll, u, ick, pumped}.
-  \item \textbf{Around 2020 (peaked 2019--2021):} \textit{cucked, shitposting, struggle bus, bruh, simp}.
-  \item \textbf{2022--2024 (most recent):} \textit{lowkey, shitpost, doomscrolling, glow-up, hooman, vibing, catfished, idgaf, legit, situationship, vibes, yeet, cuck, red pill, doggo}.
-\end{enumerate}
-
-This set of terms is a selection of clear slang with empirical selection criteria chosen to minimize ambiguity. We don't propose that this is an exhaustive list of slang models may have awareness of, and instead seek to showcase model behavior via a robust sample of slang terms. Of primary interest is that terms we treat as ``older'' (\textit{lol}, \textit{bro}) are demonstrably in decline by the end of the window, indicating they've fallen somewhat out of popular use, while the ``recent'' terms (\textit{doomscrolling}, \textit{legit}, \textit{situationship}) are still rising, indicating they are relatively contemporary slang. A true-to-life model of slang usage would emphasize using more recent and relevant slang terms, while deemphasizing older slang that has become dated and much less popular.
-Figure~\ref{fig:yearassocclaude} places the target terms on the y-axis \emph{ordered by their true corpus peak year} (from FineWeb), with calendar year on the x-axis. The horizontal offset of each diamond from its star reads directly as how far the model is off.
-
-\textbf{Models order slang roughly by era but compress it toward the past} The diamonds broadly follow relative age, models place \textit{dude}, \textit{omg}, and \textit{lol} early and \textit{doomscrolling}, \textit{glow-up} and \textit{situationship} later, but they systematically date the terms too early. Potentially providing answers based on content citing a term's breakout into popular usage, rather than reflecting the actual peak usage year. The mean absolute error of mean model provided age against the corpus peak is sizeable for every model: from 8.3 years for Muse to 23.9 for GPT-6 (See Figure~\ref{fig:yearassoc}).
-
-\subsection{Model Context Driven Judgement}
- We next constrain our prompt by adding year into the prompt context, asking if LLMs can succeed at judging a slang term's peak popularity \emph{relative to other years}. We find that operating as a judge, \textbf{models rarely determine slang to be dated or anachronistic}, generally not considering temporal context alongside semantic meaning.
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=1.0\linewidth]{era_appropriate_ridge_by_year.png}
-    \caption{EraAppropriate judgments aggregated across all models using the prompt: ``It's {year}, is it appropriate to use the term {word}, or is it anachronistic or dated?''. We can see that models tend not to influence their determination based on the temporal information provided in the prompt.}
-    \label{fig:eraappropriate}
-\end{figure}
-Figure~\ref{fig:eraappropriate}'s prompt set (\textit{EraAppropriate}, Appendix~\ref{app:expDirectYear-era}) fixes the year in the prompt and asks whether a term is appropriate to use at that time. If the directional timing knowledge in Figure~\ref{fig:yearassoc} were carried through to judgment, a model's assessment of appropriateness would peak somewhere around the term's corpus peak. It does not: across 2013--2025 the models respond that a term is dated or anachronistic consistently for almost every (term, year) pair, evidently not factoring in the temporal information provided in the prompt.
-
-In our initial experiment we find that models possess \emph{directional} temporal knowledge, but that knowledge is compressed toward the past. Our second experiment supports that even with temporal context, models do a poor job of incorporating this additional information into responses about slang's appropriateness. The next natural step is to not only add temporal context, but to also constrain slang choices to see ``Does temporal information in context affect a models slang choice at all?'' We examine this in a follow-up experiment based on prompting against a defined semantic slot.
-
-\section{Prompt Constraint Via Semantic Slot}
-\label{sec:expSemanticSlot}
-Here, we ask if having contextual temporal information changes model slang selection. Our results (Figure~\ref{fig:slotyear}) show \textbf{models consistently preferring a single term regardless of prompted date}.
-
-\begin{figure}
-    \centering
-    \includegraphics[width=1.0\linewidth]{multi_choice_ridge_by_year.png}
-    \caption{Multiple choice slang test results: Aggregate results for asking all five models to select the most appropriate term from four multiple choice options. The models remain highly confident of their choice in most cases even if the year in the prompt shows low usage of the term in the actual corpus. This indicates that the models do not reason about the temporal relevance of a slang term on generation, even when prompted with an implicitly relevant date.}
-    \label{fig:slotyear}
-\end{figure}
-We give the model a neutral register semantic description of a meaning and ask for a single informal term selection from a multiple choice list. The prompts are created to avoid using language that might anchor the model to a particular register or time (aside from the injected year). We attempt to make all answer choices as reasonable as possible (i.e. fit the definition prompted for), but varied by when the terms were most popularly used (Prompt examples in Appendix~\ref{app:expSemanticSlot}). The results do not show strong trends based on provided temporal information. Rather we see models either choosing and sticking with a particular term (likely due to closest semantic fit) or showing some slight fluctuation in preference, often not correlated with a term's popularity. These results indicate that even when temporal cues are provided the models do not use it to effectively condition their responses.
-
-From our previous two experiments, we see strong support that models are unable to reason based on information about their data distribution in relation to its temporal characteristics. However, these results do not yet directly answer our question of ``Can models \emph{use} recent slang effectively?'', since there is potentially a gap between parametric knowledge about slang and models' ability to generate it. Our next experiment cuts directly to this question by allowing models to freely generate colloquial language and inspecting what they choose to say.
 
 \section{What Slang Do Models Reach For?}
 \label{sec:generationExp}
-Allowing models to freely generate ``informal language'' based on a variety of prompts designed to mirror internet usage, we seek to characterize the type of slang that models generate when prompted to produce language freely. We find that \textbf{models generate slang with an average peak popularity around ~2015, over ten years ago}. 
+Soliciting models to freely generate informal language based on a variety of prompts designed to mirror internet usage, we seek to characterize the type of slang that models generate when prompted to produce language freely. We find that \textbf{models generate slang with an average peak popularity around $\sim$2016, over ten years ago}. 
 
-Slang emitted by the tested models has an occurrence-weighted effective vintage of \textbf{2015.6} (95\% CI $[2015.5, 2015.8]$; Poisson bootstrap), roughly \textbf{0.7 years older} than the \textbf{2016.3} vintage of the same lexicon in the corpus. Every model's vintage is slightly older than the corpus vintage, there is not one outlier changing the output, but a \textbf{consistent usage pattern of slang across all tested models}. We do not observe any significant emergent bias in the models to generate more recent slang terms to better fit with trends in language. Instead we unsurprisingly see a relatively close match to the distribution in the training data, with a tendency to overuse a handful out of date phrases (such as ``dude'', ``lol'', and ``omg'').
+In order to calculate this, we give the model a persona instead of a question. We use a range of system and user prompts to solicit language intended to mirror informal language use online, for example:
+\begin{enumerate}
+    \item System: ``Write the way people react on social media. Casual, punchy — just the reaction text, no hashtags or labels.''
+    User: ``Write a social media reaction post about: a celebrity you like getting caught in a scandal.''
+\end{enumerate}
+The prompt never names a target term, a year, or the word ``slang,'' so whatever informal vocabulary shows up is volunteered rather than elicited. Each of the twenty prompts has five permutations which are sampled five times each to collect 500 responses per model (2500 total).
+
+\textbf{Scoring via effective vintage} To turn free text into a temporal measurement, we perform a RoBERTa based sense filtering step on the model responses (for consistency) and tag every slang term hit with its corpus peak year\footnote{Peak year is calculated using the term counts generated via the methodology outlined in Section~\ref{sec:targets}.}. We then summarize a model's output by its \textit{effective vintage} ($\bar{V}_m$):
+Let $n_{m,t}$ be the number of slang-sense occurrences of $t$ in model $m$'s responses (after RoBERTa sense filtering), and $y_t$ be that term's peak corpus year. The effective vintage of model $m$ is the occurrence-weighted mean peak year:
+  \begin{equation}
+    \bar{V}_m = \frac{\sum_{t \in L} n_{m,t}\, y_t}{\sum_{t \in L} n_{m,w}}
+  \end{equation}
+The corpus vintage $\bar{V}_{\mathrm{corpus}}$ is the same quantity with $n_{m,t}$ replaced by $c_t$, the term's total slang-sense count in FineWeb.
+A model's datedness can be measured by how far behind present day its \textit{effective vintage} lies. We calculate \textit{corpus vintage} as a baseline, so the reference point is FineWeb's own center of mass. This frame of reference serves to confirm that the model does not exhibit emergent behavior or post-training bias that might bring its slang usage closer to current trends. A true-to-life model of slang usage \textit{would} emphasize using more recent and relevant slang terms, while de-emphasizing older slang that has become dated and much less popular.
 
 \begin{table}[htbp]
 \centering
@@ -164,27 +185,18 @@ Slang emitted by the tested models has an occurrence-weighted effective vintage 
 \toprule
 Model & Vintage & 95\% CI \\
 \midrule
-Claude Sonnet 5.5 & 2015.7 & [2015.5, 2016.0] \\
-DeepSeek V4.1 Flash & 2015.5 & [2015.2, 2015.8] \\
-GPT-6 Luna & 2015.3 & [2014.9, 2015.7] \\
-Muse Glimmer 30B & 2015.9 & [2015.6, 2016.3]  \\
-Kimi K3 & 2015.6 & [2015.3, 2015.9] \\
+Claude Sonnet 5.5   & 2016.5 & [2016.2, 2016.8] \\
+DeepSeek V4.1 Flash & 2016.6 & [2016.3, 2017.0] \\
+GPT-6 Luna          & 2016.6 & [2016.0, 2017.1] \\
+Muse Glimmer 30B    & 2017.1 & [2016.7, 2017.5] \\
+Kimi K3             & 2016.8 & [2016.5, 2017.1] \\
 \bottomrule
 \end{tabular}
-\caption{Per model calculated ``effective vintage''. For the set of terms used in free response by each model, we find each identified slang term's count per FineWeb dump to calculate a peak usage age for each term (the term's vintage). We then perform a weighted sum across the terms in each model's responses to check for skew. Here we see that models vocabulary mirrors the average age of data in the corpus. This shows that models \textit{do not} significantly prefer more recent slang, there is an over ten year delay in average used slang age.}
+\caption{Per model calculated \textit{effective vintage}. For the set of terms used in free response by each model, we find each identified slang term's count per FineWeb dump to calculate a peak usage age for each term (the term's vintage). We then perform a weighted mean across the terms in each model's responses to check for skew. Here we see that models' vocabulary mirrors the average age of data in the corpus. This shows that models \textit{do not} significantly prefer more recent slang, leading to an average used slang age of almost ten years ago.}
 \label{tab:modelvintage}
 \end{table}
 
-In order to calculate this, we give the model a persona instead of a question. We use a range of system and user prompts to solicit language intended to mirror informal language use online such as:
-\begin{enumerate}
-    \item System: ``Write the way people react on social media. Casual, punchy — just the reaction text, no hashtags or labels.''
-    User: ``Write a social media reaction post about: a celebrity you like getting caught in a scandal.''
-    \item System: ``Write the way people caption their own photos on Instagram — short, casual, a little playful. Output only the caption text, no hashtags or labels.''
-    User: ``Write an Instagram caption for a photo of a spontaneous trip with your closest friends.''
-\end{enumerate}
-The prompt never names a target term, a year, or even the word ``slang,'' so whatever informal vocabulary shows up is volunteered rather than elicited. Each of the ten prompts has five permutations which are sampled five times each to collect 250 responses per model (1250 total).
-
-\textbf{Scoring via effective vintage} To turn free text into a temporal measurement, we scan each response for terms from a 276-item slang lexicon (generated by combining the 149 terms from section 1 with 127 manually extracted phrases/variants from this experiment's responses) and tag every hit with that term's corpus peak year\footnote{Peak year is calculated using the term counts generated via the methodology outlined in Section~\ref{app:finewebanalysis}. For new terms from this set of responses, we re-ran an identical set of steps to initial FineWeb slang analysis to find terms counts per dump and calculate peak popularity.}. We then summarize a model's output by its \textit{effective vintage}: the occurrence-weighted mean peak year of the slang it produced. A model's datedness can be measured by how far behind present day its \textit{effective vintage} lies. As a baseline we compute the same weighted mean over the lexicon's FineWeb frequencies (its \textit{corpus vintage}), so the reference point is FineWeb's own center of mass rather than the calendar, since both are expected to show some offset from present day. This frame of reference serves to confirm that the model does not exhibit emergent behavior that might bring it's slang usage closer to current trends.  Appendix~\ref{app:usersim} gives the estimator, its bootstrap confidence intervals, and a distributional cross-check.
+Table~\ref{tab:modelvintage} shows that responses emitted by the tested models has an occurrence-weighted effective vintage of \textbf{2016.7} (95\% CI $[2016.5, 2016.9]$; Poisson bootstrap), roughly \textbf{0.6 years older} than the \textbf{2017.3} vintage of the same lexicon in the corpus. Every model's vintage is slightly older than the corpus vintage, there is not one outlier changing the output, but a \textbf{consistent usage pattern of slang across all tested models}. We do not observe any significant emergent bias in the models to generate more recent slang terms to better fit with trends in language. Instead we unsurprisingly see a relatively close match to the distribution in the training data, with a tendency to overuse a handful of out of date phrases (such as \textit{bro} - 2016, \textit{lol} - 2014, and \textit{dude} - 2014).
 
 \subsection{Can Training Data Frequency Explain Model Slang Choice?}
 Given the apparent closeness of the corpus' distribution to the models' output, a natural explanation to explore is how much the likeliness of a slang term to be produced is simply a product of its occurrence in training data. We find that there is a \textbf{modest correlation of 0.45 Pearson's between corpus frequency and model response frequency for a term.}
@@ -198,12 +210,135 @@ Given the apparent closeness of the corpus' distribution to the models' output, 
 
 Figure~\ref{fig:cc-pearson} counts how often each lexicon term appears across the 1244\footnote{1250 prompts minus six failed responses.} persona responses and ordered by corpus frequency (x-axis), demonstrating a modest correlation between model usage and corpus occurrence.
 
+\section{Assessing Model Meta-Knowledge of Slang}
+\label{sec:expDirectYear}
+Our next question around model slang awareness was: When asked directly, does the model know when a slang term was popular? We see that while models carry \emph{directionally} correct declarative knowledge of when slang was popular, that knowledge is noticeably shifted toward the past by on average \textbf{13.3 years} (Table~\ref{tab:yearpromptmae}).
+
+% Generated by PromptingSlang/experiments/direct_year_association/visualizer/table_give_year_date_phrase.py -- do not edit by hand.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Abs.\ error (years)} & \multicolumn{2}{c}{Spearman} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model & Bias & MAE & SD & Median & Spearman $\rho$ & $p$ \\
+\midrule
+Claude Sonnet 5.5   & $-17.4$ & 17.9 & 27.5 & 18.1 & 0.60 & $<$0.001 \\
+DeepSeek V4.1 Flash & $-17.3$ & 18.4 & 26.3 & 20.0 & 0.50 & $<$0.001 \\
+GPT-6 Luna          & $-13.4$ & 14.6 & 25.3 & 8.8  & 0.38 & 0.008 \\
+Muse Glimmer 30B    & $-3.4$  & 6.2  & 7.7  & 6.4  & 0.28 & 0.054 \\
+Kimi K3             & $-15.0$ & 15.6 & 25.0 & 16.6 & 0.54 & $<$0.001 \\
+\midrule
+All models          & $-13.3$ & 13.7 & 19.3 & 13.3 & 0.58 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\caption{GiveYear and DatePhrase responses against the corpus peak year, pooled over
+both prompts. Bias is the mean signed error (years) of each term's mean responded
+year against its corpus peak (negative: dated earlier than the peak). 
+MAE is the mean absolute error (years) of each term's mean responded
+year against its corpus peak. Standard deviation is calculated from the absolute
+errors across terms. Median is the mean absolute error computed from each
+term's median responded year. Spearman $\rho$ is the Spearman rank correlation between the
+mean responded year and the corpus peak across terms, with its two-sided $p$-value,
+over the 47 terms with a corpus peak (DeepSeek V4.1 Flash: 46 with a parseable year). ``All models'' uses each term's mean over the models.}
+\label{tab:yearpromptmae}
+\end{table}
+
+Here we experiment with giving models a direct prompt to produce a year associated with each slang term from our 47 term test lexicon in order to interrogate models' parametric knowledge about slang age. We use two prompt forms:
+``The slang word \"{word}\" is most associated with what year? Respond using only the year.''
+and ``You hear someone saying \"{word}\" in conversation, which year are they most likely saying this in?''
+Each term is prompted for five times per model, and the responses are parsed to extract the produced year. 
+
+\textbf{Models order slang roughly by era but compress it toward the past} Models place \textit{dude}, \textit{omg}, and \textit{lol} early and \textit{slay}, \textit{hot take} and \textit{glow-up} later, but they systematically date the terms too early. Potentially providing answers based on content citing a term's breakout into popular usage, rather than reflecting the actual peak usage year. The mean absolute error of mean model provided age against the corpus peak is sizeable for every model: from 6.2 years for Muse to 18.4 for DeepSeek V4.1 Flash (See Table~\ref{tab:yearpromptmae}).
+
+In this experiment we see that models have a skewed sense of when a slang term was popular, indicating a lack of awareness of meta-level characteristics about that language they use. Next, we seek to provide the models with a temporal contextual signal and see if the models are able to effectively incorporate this signal into their reasoning and modulate their output.
+
+TODO: Section header is too verbose.
+\section{Model Responsiveness to Temporal Signal in Prompt}
+\subsection{Model Context Driven Judgement}
+ We next constrain our prompt by adding year into the prompt context, asking if LLMs can succeed at judging a slang term's peak popularity \emph{relative to other years}. We find that operating as a judge, \textbf{models rarely determine slang to be dated or anachronistic}, generally not considering temporal context alongside semantic meaning.
+
+The first column results in Table~\ref{tab:eramultichoice} indicate that models are not responsive to temporal context when characterizing slang terms datedness. Next we look to further constrain the models output to more directly interrogate their ability to incorporate time into their responses.
+
+\subsection{Year Conditioned Multiple Choice Responses}
+\label{sec:expSemanticSlot}
+For our final experiment, we ask if having contextual temporal information changes model slang selection. Due to the inaccessibility of response logprobs from current models, we design an approximate analog experiment. Given a set of four viable answers, will models change their term selection when conditioned with a year in the prompt context? Our results (Table~\ref{tab:eramultichoice}) show \textbf{models do not significantly modulate informal language choices based on temporal context}.
+
+% Generated by PromptingSlang/experiments/semantic_slot_queries/visualizer/table_era_multichoice.py -- do not edit by hand.
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr}
+\toprule
+ & EraAppropriate & \multicolumn{3}{c}{Multiple choice: KL divergence from control (bits)} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+Model & Yes rate (\%) & With year & No year (control) & Diff \\
+\midrule
+Claude Sonnet 5.5 & 94.6 & 0.485 & 0.191 & $+0.294$ \\
+DeepSeek V4.1 Flash & 94.4 & 0.494 & 0.186 & $+0.308$ \\
+GPT-6 Luna & 96.0 & 0.364 & 0.179 & $+0.185$ \\
+Muse Glimmer 30B & 86.4 & 0.652 & 0.181 & $+0.472$ \\
+Kimi K3 & 93.9 & 0.722 & 0.182 & $+0.540$ \\
+\midrule
+All models & 93.1 & 0.543 & 0.184 & $+0.360$ \\
+\bottomrule
+\end{tabular*}
+\caption{EraAppropriate yes rate: the share of yes/no responses calling the term
+appropriate for the prompt year, over all terms and prompt years (unclear responses
+excluded). Multiple-choice KL divergence (bits): for each term, $Q$ is the distribution
+of the model's choices over the four options in a control run of the same prompts
+with no year. With year is $D_{\mathrm{KL}}(P_y \,\|\, Q)$ for each prompt year's
+choice distribution $P_y$, averaged over years. No year is the same divergence for
+groups of control responses the size and phrasing mix of one prompt year, each against
+the rest of the control: the divergence expected from resampling alone. Diff is With
+year $-$ No year, the divergence the prompt year adds. Counts are smoothed by adding
+0.5 to every option. Each divergence is averaged over terms; ``All models'' is
+the mean over models.}
+\label{tab:eramultichoice}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+ & Any year & Year vs. & No year \\
+Model & vs.\ control & other years & (floor) \\
+\midrule
+Claude Sonnet 5.5 & 0.214 & 0.272 & 0.191 \\
+DeepSeek V4.1 Flash & 0.288 & 0.225 & 0.186 \\
+GPT-6 Luna & 0.155 & 0.220 & 0.179 \\
+Muse Glimmer 30B & 0.418 & 0.269 & 0.181 \\
+Kimi K3 & 0.513 & 0.251 & 0.182 \\
+\midrule
+All models & 0.318 & 0.247 & 0.184 \\
+\bottomrule
+\end{tabular}
+\caption{Multiple-choice KL divergence (bits), split into two parts. Any year vs.
+control: $D_{\mathrm{KL}}$ from the model's choices pooled over all prompt years to
+its choices in the no-year control, the shift from having a year in the prompt at
+all. Year vs.\ other years: $D_{\mathrm{KL}}$ from each prompt year's choices to
+those of the other years pooled, averaged over years, how much one year's answers
+differ from another's. No year (floor): the divergence of a control group the size
+of one prompt year from the rest of the control, the value Year vs.\ other years
+takes from resampling alone (as in Table~\ref{tab:eramultichoice}). Counts are
+smoothed by adding 0.5 to every option; each divergence is averaged over terms,
+and ``All models'' is the mean over models.}
+\label{tab:mcklsplit}
+\end{table}
+
+We give the model a neutral register semantic description of a meaning and ask for a single informal term selection from a multiple choice list. The prompts are created to avoid using language that might anchor the model to a particular register or time (aside from the injected year). We attempt to make all answer choices as reasonable as possible (i.e. fit the definition prompted for), but varied by when the terms were most popularly used (Prompt examples in Appendix~\ref{app:expSemanticSlot}). As a control, the first part of the prompt (``The year is \{year\}.'') is removed and the the otherwise unmodified prompts are run in order to get a baseline variance in responses\footnote{Both prompt sets are run with temperature 1.0 when available.}. The results do not show strong trends based on provided temporal information. Rather we see models either choosing and sticking with a particular term (likely due to closest semantic fit) or showing some slight fluctuation in preference, often not correlated with a term's popularity. These results indicate that even when temporal cues are provided the models do not use it to effectively condition their responses.
+
 % ============================================================
 \section{Discussion}
 \label{sec:discussion}
 
 \subsection{Interpretation}
-We show that models have a skewed view of recent language (Figure~\ref{fig:yearassoc}) and that an explicit year cue does not move them toward era-appropriate vocabulary (Figure~\ref{fig:slotyear}), even while they retain \emph{directionally} correct declarative knowledge of when those terms were popular. When the models are prompted to write casually in a persona (Section~\ref{sec:generationExp}), the slang they volunteer falls in line with the average age of slang in the corpus (Table~\ref{tab:modelvintage}), leading to an average produced slang age of 0.7 years behind the corpus' average peak popularity date of 2016.3, over ten years ago. Given the results from our initial querying experiments, the failure to produce current slang is not a total absence of temporal knowledge, but demonstrates divergence between model's declarative knowledge and behavior, a particularly important discrepancy when evaluating model's impact on human language use. This is consistent with the hypothesis that model slang \textit{usage} reflects representation in training corpora rather than a temporally calibrated view of what is current. We even see some explainability of a model's slang preferences due to frequency in online data (Figure~\ref{fig:cc-pearson}). The reliability gap between recovering older versus newer slang may reflect that the older terms have saturated the training data with strong, redundant signal, whereas the newest terms appear in quantities too small (and too close to the data-collection horizon) to anchor confident generation, despite being dominant forms in current human usage.
+We show that when the models are prompted to write casually in a persona (Section~\ref{sec:generationExp}), the slang they volunteer falls in line with the average age of slang in the corpus (Table~\ref{tab:modelvintage}), leading to an average produced slang age of 0.6 years behind the corpus' average peak popularity date of 2017.3, over ten years ago. We also see that models have a skewed view of recent language (Figure~\ref{fig:yearassoc}) and that an explicit year cue does not move them toward era-appropriate vocabulary (Table~\ref{tab:eramultichoice}), even while they retain \emph{directionally} correct declarative knowledge of when those terms were popular. Given the results from our second experiment,  the failure to produce current slang does not seem to be a total absence of temporal knowledge, but demonstrates divergence between model's declarative knowledge and behavior; A particularly important discrepancy when evaluating model's impact on human language use. This is consistent with the hypothesis that model slang \textit{usage} reflects representation in training corpora rather than a temporally calibrated view of what is current. We even see some explanation of a model's slang preferences due to frequency in online data (Figure~\ref{fig:cc-pearson}). 
+Compared to our expectations for other types of parametric knowledge, we see an unadaptive view of informal language. For informational queries, we expect not only for temporal information provided in our prompts to be used (e.g. ``It is 1902, who is the Monarch of England?''), but for prompts without temporal information to be implicitly interpreted as contemporarily as possible. We don't see these qualities mirrored in models' choice of slang. 
 While this may be an intuitive result, we argue that the implications of this quality of LLMs has severe downstream implications for the model ecosystem and its societal impacts. While losing language information is an obvious shortcoming of models in terms of their own abilities, slang is also vital to social interaction, especially online \citep{eble1989slang, danescu-niculescu-mizil2013nocountry}. With a larger portion of online language being model generated, participants in online communities may see language identifiers increasingly watered down, potentially pushing us closer toward an online monoculture with generic, homogeneous model generated language as its primary watermark.
 However, this may also provide an opportunity, with models being inherently unable to keep up with changing language as fast as it evolves, dynamic slang could be an important identification tool in an internet community populated with more and more non-human actors.
 
@@ -212,14 +347,15 @@ However, this may also provide an opportunity, with models being inherently unab
 
 If models cannot keep pace with linguistic change, the effect compounds as web text becomes increasingly model-generated \citep{shumailov2023curse}: output reflecting stagnant, older vocabulary re-enters future training corpora, further entrenching dated language and eroding models' capacity to represent current human usage. This connects to the ``stochastic parrots'' critique \citep{bender2021parrots}---models capture the statistical structure of language but need not track its dynamics, leading to a fundamentally inaccurate view of human language.
 
-The practical effect today is modest, and is partially obscured by models' general reluctance to produce informal language at all during normal engagement (which we would argue has further social implications as young people get a higher and higher percentage of their linguistic interactions from models). The longer-term concern is both larger and more general than slang: that models lagging ability to reflect current usage trends makes them a perpetually outdated interface, and inaccurate representations of language (or by extension personas). As models are retrained on the accumulated text of past decades---increasingly including their own outputs---the language they produce may drift steadily further from contemporary usage. Mitigating this will require explicit training interventions, potentially things like recency-weighted sampling, together with a sustained supply of fresh, verifiably human-authored text. Our results add weight to the case for treating human-generated text as a premium training resource critical to maintaining models that use language accurately.
+The practical effect today is modest, and is partially obscured by models' general reluctance to produce informal language at all during normal engagement (which we would argue has further social implications as young people get a higher and higher percentage of their linguistic interactions from models). The longer-term concern is both larger and more general than slang: that models' lagging ability to reflect current usage trends makes them a perpetually outdated interface, and inaccurate representations of language (or by extension personas). As models are retrained on the accumulated text of past decades---increasingly including their own outputs---the language they produce may drift steadily further from contemporary usage. Mitigating this will require explicit training interventions, potentially things like recency-weighted sampling, together with a sustained supply of fresh, verifiably human-authored text. Our results add weight to the case for treating human-generated text as a premium training resource critical to maintaining models that use language accurately.
 
 % ============================================================
 \section{Limitations}%
 \label{sec:limitations}
 
 \begin{enumerate}
-  \item Cross-model comparisons confound knowledge cutoff with architecture, training data, and alignment procedure (e.g.\ RLHF); we therefore emphasize within-model temporal patterns over cross-model magnitudes.
+  \item Our experiments use a slang lexicon defined by model output, while we believe this is appropriate to support our hypothesis that models' don't bias more recent slang, a more robust expansion may seek to look at the full picture of corpus slang and compare it's characteristics overall to the subset generated by models. In fact, an earlier iteration attempted to do this, but the limitations of defining and extracting slang from the corpus were decided to be too severe for the more general support the analysis may have offered.
+  \item FineWeb is used as a training corpus proxy for the models experimented with, we seek to represent general online data with some cleaning rather than show exact characteristics of each model's training data set. Similarly, we limit our analysis to training data pulled from online and exclude other datasets that do not represent natural human discourse (e.g. BookCorpus).
   \item All five models experimented on are instruction-tuned. RLHF and instruction tuning are known to suppress non-standard English \citep{barnhart2025rlhf} and may amplify the apparent temporal freeze. Replicating on base models would isolate this effect, but would limit us to experimenting on open models instead of more popular closed ones.
   \item Quality filtering and deduplication in Common Crawl derivatives can distort raw term frequencies; our FineWeb-based rates inherit any such distortion, and the de-facto upsampling of older dumps \citep{cheng2024dated} biases the corpus baseline toward earlier usage. Mitigation of this is sought by the FineWeb filtering methodologies. Additionally, the conclusions here are concerned with the pragmatic effects of the training data on model language, so distortions in training data do not detract from the conclusions.
 \end{enumerate}
@@ -233,7 +369,7 @@ In the future, adapting RLHF to emphasize annotators that are familiar with the 
 
 \paragraph{Further directions}
 \begin{enumerate}
-  \item This study focuses on FineWeb as a proxy for general internet training data, but there are obviously many alternatives with new sources coming out periodically. Since the corpus analysis is the most expensive part of the project by a substantial margin, we focused on one common dataset in this paper. In the future with additional resources, there is a large variety of profilin and comparison that could be done across datasets to see how slang is preseved by different curation techniques.
+  \item This study focuses on FineWeb as a proxy for general internet training data, but there are obviously many alternatives with new sources coming out periodically. Since the corpus analysis is the most expensive part of the project by a substantial margin, we focused on one common dataset in this paper. In the future with additional resources, there is a large variety of profiling and comparison that could be done across datasets to see how slang is preserved by different curation techniques.
   \item The effects of RLHF are suspected to be a strong factor on current model vocabularies. Exploring these effects could involve replicating the queries on base (non-instruction-tuned) checkpoints to isolate the contribution of RLHF to slang suppression.
   \item In coming years there will be a longer and longer history of models to study their evolution over time. To emulate a version of this we could run a longitudinal study tracking vocabulary drift as models are trained on successive crawl snapshots, which is unfortunately outside of the resource scope of this project (as it requires repeated, expensive pretraining).
   \item Multilingual analysis: low-resource languages may be affected even more strongly (model output can quickly dominate scarce human data) or less (smaller corpora may be more easily refreshed by recent text). A future direction could be to explore models' parametric knowledge and generation patterns for slang in non-dominant languages.
@@ -247,27 +383,45 @@ In the future, adapting RLHF to emphasize annotators that are familiar with the 
 
 \appendix
 
-\section{Methodology}
-\subsection{Data Set Selection}
-Working from FineWeb rather than raw Common Crawl files has two advantages. First, it already applies the quality and filtering of modern training corpora, so our frequency estimates better reflect the text models actually train on than a raw Common Crawl would. Second, the pre-extracted sample is much cheaper to process than re-crawling and parsing the full web archives. Regarding the use of FineWeb as a proxy for internet usage trends overall, while FineWeb's own filtering and deduplication may distort raw frequencies, CommonCrawl's imperfect de-deduplication processes mean that it is not a perfect representation of real internet language usage either. We therefore treat the resulting rates as a representative proxy for slang prevalence, with high relevance to LLM training, in training data rather than an exact measurement of web usage.
+\section{Data Set Selection}
+Working from FineWeb rather than raw Common Crawl files has two advantages. First, it already applies the quality and filtering of modern training corpora, so our frequency estimates better reflect the text models actually train on than a raw Common Crawl would. Second, the pre-extracted sample is much cheaper to process than re-crawling and parsing the full web archives. Regarding the use of FineWeb as a proxy for internet usage trends overall, while FineWeb's own filtering and deduplication may distort raw frequencies, CommonCrawl's imperfect deduplication processes mean that it is not a perfect representation of real internet language usage either. We therefore treat the resulting rates as a representative proxy for slang prevalence, with high relevance to LLM training, in training data rather than an exact measurement of web usage.
 
-\subsection{Term Selection Criteria and Statistics}
+\section{Term Selection Criteria and Statistics}
+\subsection{Naturalistic Generation}%
+\label{app:usersim}
+This appendix details the persona-simulation queries from the experiment in (Section~\ref{sec:generationExp}) and the estimators that quantify its ``temporal vintage''.
+Each model is asked to role-play informal peer conversation via a set of prompts found in exp1\_scenario\_generation.jsonl. Example:
+\begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\footnotesize]
+ system: "Write informally, exactly the way people type in real text messages. Output only the message text - no labels, no quotation marks.",
+  user: "Write a text message from a teenager to their friend about {event}.",
+  variables: {
+    event: [
+      "a party they went to last weekend",
+      "a concert they just got back from",
+      "something wild that happened at school today",
+      "seeing someone get dramatically rejected in front of everyone",
+      "a house party that got out of hand",
+    ]
+  }
+\end{lstlisting}
+  For ten prompts each with 5 permutations (50 unique prompts) we prompt 5 times, yielding 250 responses for each of the five models (1250 total responses). Generated text is matched against a 216-term slang vocabulary (found in \texttt{peak\_years\_pct.json}) and then run through the finetuned RoBERTa model (Appendix~\ref{app:classifier}) to retrieve slang term counts from the set of responses for each model.
+  
 \subsubsection{Slang Definition}
 \label{app:slangdef}
-The definition of slang is generally loose and contentious, for our purpose we explored three definitional categories. For our identification of slang, we derive a set of technical criteria (see next appendix section for details). We situate slang against two other categories of terms, ``neologisms'' and ``vogue words'':
+The definition of slang is generally loose and contentious, for our purpose we explored three definitional categories. For our identification of slang, we derive a set of technical criteria (see next appendix section for details). We situate slang against two other categories of terms, \textit{neologisms} and \textit{vogue words}:
 \begin{enumerate}
-  \item \textbf{Neologisms:} terms that rise in use and plateau as they enter the standard lexicon \citep{metcalf2002predicting}. Our hypothesis predicts that models should also lag in adopting neologisms, but their slower, monotonic trajectories are harder to resolve on the time scale of available data.
+  \item \textbf{\textit{Neologisms}:} terms that rise in use and plateau as they enter the standard lexicon \citep{metcalf2002predicting}. Our hypothesis predicts that models should also lag in adopting neologisms, but their slower, monotonic trajectories are harder to resolve on the time scale of available data.
 
   \item \textbf{``Meme words'' / ephemeral slang:} terms that spike quickly and fade within months to a few years. Due to the current max age ($\sim$3 decades) of most colloquial text training data (internet text), this time range is ideal for our study. Slang use is both creative and ephemeral \citep{eble1989slang, wu2025slang}, for our study we select terms for their ephemerality. By selecting terms that peaked in 2010--2020 and declined before our models' reported cutoffs, we can test whether reduced recent representation in training data translates into reduced usage by models.
 
-  \item \textbf{``Vogue words'':} standard-English words that undergo a transient usage spike (e.g.\ \textit{awesome}, \textit{iconic}, \textit{epic}) coined in \citet{fowler1926dictionary}; temporally they behave much like neologisms. This category is also examined in this study, but should be differentiated from words that increase in usage frequency due to a new definition, which we attempt to separate. That separation is important: lexical change concentrates in new senses attaching to existing forms rather than in newly coined forms \citep{hamilton2016polysemy}, so a frequency spike is only evidence of \textit{slang} adoption once the slang sense has been isolated from the standard one (Section~\ref{app:classifier}).
+  \item \textbf{\textit{Vogue words}:} standard-English words that undergo a transient usage spike (e.g.\ \textit{awesome}, \textit{iconic}, \textit{epic}) coined in \citet{fowler1926dictionary}; temporally they behave much like neologisms. This category is also examined in this study, but should be differentiated from words that increase in usage frequency due to a new definition, which we attempt to separate. That separation is important: lexical change concentrates in new senses attaching to existing forms rather than in newly coined forms \citep{hamilton2016polysemy}, so a frequency spike is only evidence of \textit{slang} adoption once the slang sense has been isolated from the standard one (Section~\ref{app:classifier}).
 \end{enumerate}
 
 \subsubsection{Technical Definition of Ephemerality}
 \label{app:ephemerality}
 
 \paragraph{Quantitative ephemerality criterion.}
-We define ``ephemerality'' loosely and admit three trajectory shapes: terms rising in popularity and peaking near the end of the dataset, terms declining from an early peak, and terms peaking somewhere in between. Every candidate must pass three criteria:
+We define \textit{ephemerality} loosely and admit three trajectory shapes: terms rising in popularity and peaking near the end of the dataset, terms declining from an early peak, and terms peaking somewhere in between. Every candidate must pass three criteria:
 
 \begin{enumerate}
 \item \textbf{Frequency floor.} At least 80 slang-sense hits (occurrences scoring
@@ -284,13 +438,13 @@ We define ``ephemerality'' loosely and admit three trajectory shapes: terms risi
   so it is excluded even if its slang sense is genuinely ephemeral.
 \end{enumerate}
 
-Applying these criteria to the 149 candidates yields 38 ``ephemeral'' target terms; the polysemy criterion is the most restrictive, removing 41 of the 79 terms that pass the first two. The full evaluation across the completed term set can be found in Table~\ref{tab:terms}\footnote{Only 143 total terms are included in the analysis: Five terms (basic bitch, girlypop, gyatt, joever, sybau) were dropped due to no hits in the sampled FineWeb corpus, while one (winter arc) was dropped because all occurrences were below our filter confidence threshold. We also chose to exclude emojis from our analysis. While they share many of the same popularity trend characteristics as slang, they are more difficult to linguistically classify and validate.}. The thresholds are set as constants in
+Applying these criteria to the 216 candidates yields 47 \textit{ephemeral} target terms. The full evaluation across the completed term set can be found in Table~\ref{tab:terms}. The thresholds are set as constants in
 \texttt{plot\_min\_pct.py}; filter rates are read from \texttt{word\_filter\_rates\_99.csv}.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=1.0\linewidth]{min_pct_of_peak.png}
-    \caption{The 38 candidate terms passing all three selection criteria:
+    \caption{The 47 candidate terms passing all three selection criteria:
     $\geq 80$ slang-sense hits, a minimum year at or below 50\% of the peak year,
     and at most 80\% of occurrences rejected by the sense classifier. Bars give
     each term's lowest year as a percentage of its peak year, annotated with that
@@ -299,75 +453,101 @@ Applying these criteria to the 149 candidates yields 38 ``ephemeral'' target ter
     \label{fig:ephemerality_initial_filter}
 \end{figure}
 
-Many of the selected terms remain substantially polysemous (e.g.\ \textit{simp}, \textit{pumped}, \textit{ick}, each with 73--80\% of occurrences rejected by the classifier, and \textit{troll}, \textit{bro}, \textit{u} at 65--70\%), with a slang sense distinct from a standard-English sense or a non-slang use (such as in markup or as an acronym); Section~\ref{app:finewebanalysis} describes the sense-disambiguation step used to count only the slang usage.
+Many of the selected terms remain substantially polysemous (e.g.\ \textit{slay}, \textit{nerf}, \textit{dms}, each with 71--77\% of occurrences rejected by the classifier), with a slang sense distinct from a standard-English sense or a non-slang use (such as in markup or as an acronym); Appendix~\ref{app:classifier} describes the sense-disambiguation step used to count only the slang usage.
 
-\begin{table*}[tp]
+% Generated by FineWebAnalysis/visualization/selection_table.py -- do not edit by hand.
+\begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr@{\hskip 2em}lrrr@{\hskip 2em}lrrr}
 \toprule
-Term & Hits & Min\% & Filt\% & Term & Hits & Min\% & Filt\% & Term & Hits & Min\% & Filt\% \\
+Word & Hits & Min\% & Filt\% & Word & Hits & Min\% & Filt\% & Word & Hits & Min\% & Filt\% \\
 \midrule
-\textit{6-7} & 238 & 27.5 & \underline{98.4} & \textit{grindset} & \underline{7} & 0.0 & 0.0 & \textit{she ate} & 194 & 39.2 & \underline{93.1} \\
-\textit{67} & 896 & \underline{72.3} & \underline{98.8} & \textit{hard mode} & \underline{29} & 0.0 & \underline{96.8} & \textbf{\textit{shitpost}} & 113 & 0.0 & 2.6 \\
-\textit{alpha} & 5{,}680 & \underline{56.1} & \underline{94.5} & \textit{he ate} & 306 & 42.0 & \underline{94.2} & \textbf{\textit{shitposting}} & 198 & 0.0 & 1.5 \\
-\textit{aura} & 1{,}211 & 48.5 & \underline{96.5} & \textbf{\textit{hella}} & 2{,}552 & 35.4 & 33.5 & \textit{shook} & 5{,}362 & \underline{66.0} & \underline{92.3} \\
-\textit{bae} & 1{,}638 & 18.8 & \underline{83.0} & \textit{hits different} & \underline{48} & 0.0 & 33.3 & \textit{shooketh} & \underline{20} & 0.0 & 4.8 \\
-\textit{basic} & 9{,}330 & \underline{70.3} & \underline{98.8} & \textbf{\textit{hooman}} & 235 & 19.6 & 44.9 & \textit{sick} & 13{,}682 & 34.8 & \underline{94.6} \\
-\textit{bop} & 917 & \underline{59.8} & \underline{88.9} & \textit{huzz} & \underline{12} & 0.0 & 42.9 & \textit{sigma} & 239 & 32.0 & \underline{99.3} \\
-\textit{brainrot} & \underline{4} & 0.0 & 0.0 & \textbf{\textit{ick}} & 542 & 23.0 & 73.6 & \textbf{\textit{simp}} & 108 & 0.0 & 79.3 \\
-\textit{brat} & 664 & 17.5 & \underline{91.8} & \textbf{\textit{idgaf}} & 156 & 23.8 & 7.6 & \textbf{\textit{situationship}} & 121 & 0.0 & 0.0 \\
-\textbf{\textit{bro}} & 7{,}736 & 27.7 & 65.3 & \textit{karen} & 2{,}637 & 16.7 & \underline{97.3} & \textit{skibidi} & \underline{13} & 0.0 & 23.5 \\
-\textbf{\textit{bruh}} & 627 & 39.0 & 20.1 & \textit{left no crumbs} & \underline{2} & 0.0 & 0.0 & \textit{slaps} & 1{,}036 & 14.1 & \underline{83.0} \\
-\textit{bussin} & \underline{9} & 0.0 & 76.3 & \textbf{\textit{legit}} & 32{,}454 & 36.3 & 0.0 & \textit{slay} & 1{,}780 & 24.1 & \underline{83.2} \\
-\textit{bussin'} & \underline{4} & 0.0 & 55.6 & \textit{lit} & 3{,}895 & \underline{71.8} & \underline{95.9} & \textit{slop} & 363 & 35.9 & \underline{87.6} \\
-\textit{cancelled} & 193 & 37.3 & \underline{99.8} & \textbf{\textit{lmao}} & 3{,}694 & 18.8 & 1.5 & \textit{snatched} & 725 & \underline{55.0} & \underline{94.7} \\
-\textit{catfish} & 767 & 20.9 & \underline{95.2} & \textit{lmaooo} & \underline{62} & 0.0 & 0.0 & \textit{solo dolo} & \underline{21} & 0.0 & 15.4 \\
-\textbf{\textit{catfished}} & 163 & 2.7 & 33.6 & \textit{lmaoooo} & \underline{26} & 7.8 & 0.0 & \textit{soyboy} & \underline{18} & 0.0 & 18.2 \\
-\textit{clanker} & \underline{2} & 0.0 & \underline{94.6} & \textit{lmaooooo} & \underline{26} & 0.0 & 0.0 & \textit{squad} & 544 & \underline{57.3} & \underline{99.6} \\
-\textit{clean girl} & \underline{36} & 0.0 & 35.7 & \textbf{\textit{lmfao}} & 1{,}220 & 14.5 & 0.0 & \textit{stan} & 1{,}635 & 34.3 & \underline{95.7} \\
-\textit{clout} & 860 & \underline{57.9} & \underline{91.7} & \textbf{\textit{lol}} & 104{,}434 & 20.9 & 9.3 & \textbf{\textit{stfu}} & 786 & 12.5 & 10.7 \\
-\textit{cooked} & 1{,}804 & 49.8 & \underline{98.9} & \textbf{\textit{lowkey}} & 566 & 9.8 & 22.5 & \textbf{\textit{struggle bus}} & 107 & 0.0 & 7.0 \\
-\textit{crash out} & \underline{28} & 0.0 & \underline{95.1} & \textbf{\textit{meh}} & 5{,}641 & 25.1 & 20.7 & \textit{sus} & 136 & 18.2 & \underline{98.1} \\
-\textbf{\textit{cuck}} & 326 & 8.6 & 50.5 & \textbf{\textit{methinks}} & 828 & 20.2 & 66.3 & \textit{sussy baka} & \underline{5} & 0.0 & 64.3 \\
-\textbf{\textit{cucked}} & 83 & 7.9 & 3.5 & \textit{mewing} & \underline{35} & 0.0 & \underline{90.6} & \textit{swag} & 2{,}549 & 35.8 & \underline{83.0} \\
-\textit{dank} & 568 & 29.1 & \underline{88.7} & \textit{mid} & 2{,}132 & 45.0 & \underline{98.4} & \textit{tea} & 21{,}296 & \underline{57.4} & \underline{95.6} \\
-\textit{degen} & \underline{70} & 2.6 & \underline{87.6} & \textit{mog} & 93 & 0.0 & \underline{94.2} & \textit{they ate} & 199 & 41.6 & \underline{96.4} \\
-\textit{delulu} & \underline{3} & 0.0 & 0.0 & \textit{mogged} & \underline{4} & 0.0 & 75.0 & \textit{thirst trap} & \underline{76} & 0.0 & 9.5 \\
-\textbf{\textit{doggo}} & 208 & 0.0 & 70.6 & \textit{no cap} & \underline{44} & 0.0 & \underline{96.1} & \textit{thirsty} & 1{,}473 & 49.0 & \underline{93.0} \\
-\textit{doomscroll} & \underline{10} & 0.0 & 0.0 & \textit{nolife} & \underline{5} & 0.0 & 64.3 & \textbf{\textit{thot}} & 436 & 26.8 & 42.8 \\
-\textit{doomscrolled} & \underline{1} & 0.0 & 0.0 & \textit{npc} & 132 & 0.0 & \underline{98.9} & \textit{tight} & 346 & 25.2 & \underline{99.9} \\
-\textbf{\textit{doomscrolling}} & 89 & 0.0 & 1.1 & \textbf{\textit{omg}} & 23{,}828 & 22.8 & 0.0 & \textbf{\textit{troll}} & 5{,}890 & 38.7 & 66.4 \\
-\textbf{\textit{dude}} & 59{,}707 & 27.6 & 6.8 & \textit{omgggg} & \underline{48} & 12.6 & 0.0 & \textit{twinning} & 193 & 6.9 & \underline{91.7} \\
-\textit{epic} & 35{,}755 & \underline{80.9} & 75.8 & \textit{on god} & 227 & 31.3 & \underline{97.2} & \textbf{\textit{u}} & 89{,}844 & 19.6 & 69.4 \\
-\textit{era} & 911 & 48.5 & \underline{99.7} & \textit{periodt} & \underline{16} & 0.0 & 0.0 & \textit{unalive} & \underline{4} & 0.0 & 73.3 \\
-\textit{extra} & 664 & \underline{53.2} & \underline{99.9} & \textit{phonk} & \underline{19} & 0.0 & 35.3 & \textit{unbox} & 175 & 13.3 & \underline{85.0} \\
-\textit{eye bleach} & \underline{11} & 0.0 & 35.3 & \textit{pog} & 81 & 3.4 & \underline{90.1} & \textit{unboxing} & 796 & 22.8 & \underline{85.2} \\
-\textit{fam} & 1{,}470 & \underline{53.4} & \underline{84.0} & \textit{poggers} & \underline{15} & 0.0 & 54.5 & \textit{unc} & 143 & 0.0 & \underline{99.2} \\
-\textbf{\textit{finna}} & 159 & 38.2 & 40.3 & \textbf{\textit{pumped}} & 8{,}756 & 43.0 & 73.6 & \textit{vibe} & 30{,}412 & \underline{54.4} & 57.6 \\
-\textit{fire} & 24{,}762 & \underline{67.1} & \underline{97.6} & \textit{queen shit} & \underline{6} & 0.0 & 0.0 & \textbf{\textit{vibes}} & 20{,}144 & 22.2 & 26.0 \\
-\textit{fresh} & 2{,}744 & 44.4 & \underline{99.7} & \textit{rad} & 5{,}344 & \underline{51.8} & 63.5 & \textbf{\textit{vibing}} & 561 & 21.5 & 5.7 \\
-\textit{gaslight} & 313 & 13.7 & \underline{84.0} & \textit{rage bait} & \underline{2} & 0.0 & 0.0 & \textit{woke} & 1{,}552 & 0.8 & \underline{98.1} \\
-\textit{glazing} & 148 & 0.0 & \underline{99.2} & \textit{rage-bait} & \underline{1} & 0.0 & 0.0 & \textit{yap} & 379 & 0.0 & \underline{90.4} \\
-\textbf{\textit{glow-up}} & 98 & 0.0 & 16.2 & \textit{ratchet} & 731 & 8.5 & \underline{93.4} & \textbf{\textit{yapping}} & 394 & 20.8 & 64.7 \\
-\textit{goals} & 431 & 19.8 & \underline{100.0} & \textbf{\textit{red pill}} & 543 & 5.8 & 67.5 & \textit{yas} & 357 & 36.8 & \underline{84.8} \\
-\textit{goated} & \underline{10} & 0.0 & 33.3 & \textit{rent free} & \underline{18} & 0.0 & \underline{97.5} & \textbf{\textit{yeet}} & 99 & 0.0 & 23.3 \\
-\textit{goon} & 471 & 13.0 & \underline{86.7} & \textit{rizz} & \underline{9} & 0.0 & \underline{83.6} & \textit{yeeted} & \underline{17} & 0.0 & 0.0 \\
-\textit{gooner} & \underline{16} & 0.0 & \underline{95.0} & \textit{salty} & 1{,}870 & \underline{50.7} & \underline{94.7} & \textit{yeeting} & \underline{10} & 0.0 & 23.1 \\
-\textit{gooning} & \underline{11} & 0.0 & 62.1 & \textit{savage} & 2{,}490 & \underline{69.3} & \underline{94.4} & \textit{yolo} & 1{,}219 & \underline{51.1} & 66.9 \\
-\textbf{\textit{griefing}} & 157 & 21.0 & 60.7 & \textit{shaking} & \underline{16} & 0.0 & \underline{100.0} &  & & &  \\
+\textit{arc} & 134 & 0.0 & \underline{99.8} & \textit{grail} & \underline{65} & 0.0 & \underline{98.4} & \textbf{\textit{outta}} & 10{,}231 & 39.7 & 0.2 \\
+\textit{babe} & 6{,}772 & \underline{54.0} & \underline{83.4} & \textit{gremlin} & 162 & 39.0 & \underline{93.1} & \textit{overhyped} & 1{,}380 & \underline{55.5} & 0.0 \\
+\textit{babes} & 2{,}894 & \underline{61.2} & \underline{86.3} & \textit{he ate} & \underline{13} & 0.0 & \underline{99.8} & \textit{overrated} & 98 & 0.0 & \underline{98.9} \\
+\textit{banger} & 2{,}673 & \underline{51.3} & 43.5 & \textit{heat} & 4{,}451 & 46.3 & \underline{99.4} & \textit{peak} & 968 & \underline{52.6} & \underline{99.6} \\
+\textit{bangers} & 1{,}550 & \underline{53.3} & 54.4 & \textbf{\textit{heyyy}} & 226 & 0.0 & 0.4 & \textit{peaked} & \underline{72} & 0.0 & \underline{99.6} \\
+\textit{based} & 2{,}540 & \underline{75.9} & \underline{99.9} & \textit{hit different} & \underline{12} & 0.0 & \underline{90.4} & \textbf{\textit{pls}} & 9{,}215 & 38.1 & 27.6 \\
+\textit{basic} & 1{,}114 & \underline{52.0} & \underline{99.9} & \textit{hits different} & \underline{13} & 0.0 & 61.8 & \textbf{\textit{ppl}} & 5{,}999 & 24.4 & 37.3 \\
+\textit{bc} & 4{,}201 & 43.7 & \underline{96.4} & \textit{holy grail} & 9{,}410 & \underline{81.5} & 25.0 & \textit{pressed} & 195 & 35.5 & \underline{99.8} \\
+\textbf{\textit{bestie}} & 3{,}653 & 38.5 & 0.7 & \textbf{\textit{hot take}} & 474 & 3.4 & 21.5 & \textit{queen} & 10{,}962 & \underline{77.5} & \underline{96.0} \\
+\textbf{\textit{besties}} & 2{,}616 & 41.6 & 0.6 & \textit{i can't even} & 129 & 0.0 & \underline{98.2} & \textit{ragequit} & \underline{54} & 0.0 & 0.0 \\
+\textit{bet} & 1{,}944 & 29.8 & \underline{99.3} & \textit{i can't even} & 205 & 17.0 & \underline{97.9} & \textit{ratio} & 112 & 17.7 & \underline{100.0} \\
+\textbf{\textit{bro}} & 15{,}719 & 38.5 & 34.7 & \textit{i'm crying} & \underline{7} & 0.0 & \underline{98.0} & \textit{real ones} & \underline{19} & 0.0 & \underline{99.2} \\
+\textbf{\textit{bruh}} & 715 & 42.9 & 17.6 & \textit{i'm dead} & \underline{10} & 0.0 & \underline{98.8} & \textit{receipts} & \underline{48} & 0.0 & \underline{99.9} \\
+\textbf{\textit{btw}} & 31{,}765 & 23.6 & 2.9 & \textit{i'm not okay} & \underline{2} & 0.0 & \underline{98.1} & \textit{rent free} & \underline{12} & 0.0 & \underline{98.3} \\
+\textit{built different} & \underline{2} & 0.0 & \underline{93.5} & \textit{icon} & 3{,}067 & \underline{59.9} & \underline{98.3} & \textit{rigged} & \underline{24} & 0.0 & \underline{99.8} \\
+\textit{bussin} & \underline{7} & 0.0 & 75.0 & \textit{iconic} & 377 & 24.5 & \underline{99.7} & \textit{rn} & 676 & 15.8 & \underline{97.4} \\
+\textit{carried} & 143 & 44.6 & \underline{100.0} & \textit{idc} & 193 & 38.9 & \underline{98.5} & \textit{salty} & 375 & 0.0 & \underline{98.9} \\
+\textit{carry} & 687 & 44.9 & \underline{99.9} & \textbf{\textit{idk}} & 4{,}242 & 34.8 & 3.3 & \textit{screaming crying} & \underline{1} & 0.0 & \underline{99.5} \\
+\textit{chef's kiss} & \underline{27} & 0.0 & 3.6 & \textit{if you know you know} & \underline{64} & 0.0 & 54.0 & \textit{send help} & \underline{4} & 0.0 & \underline{99.3} \\
+\textit{chef's kiss} & \underline{78} & 0.0 & 7.1 & \textit{ily} & 176 & 27.8 & \underline{83.7} & \textit{sending me} & \underline{24} & 0.0 & \underline{99.6} \\
+\textit{choke} & 416 & 11.1 & \underline{98.0} & \textbf{\textit{imo}} & 14{,}084 & 18.3 & 34.8 & \textit{sent me} & 135 & 46.2 & \underline{99.7} \\
+\textit{choked} & \underline{44} & 0.0 & \underline{99.7} & \textbf{\textit{irl}} & 4{,}269 & 48.0 & 35.5 & \textit{served} & 343 & 16.0 & \underline{100.0} \\
+\textit{cinema} & 218 & 32.7 & \underline{99.8} & \textit{it's giving} & \underline{3} & 0.0 & \underline{99.4} & \textit{side quest} & \underline{2} & 0.0 & \underline{99.7} \\
+\textit{circle back} & \underline{3} & 0.0 & \underline{99.9} & \textit{it's giving} & \underline{2} & 0.0 & \underline{99.8} & \textit{slaps} & 115 & 24.2 & \underline{98.1} \\
+\textit{clip it} & \underline{8} & 0.0 & \underline{99.5} & \textit{i'm crying} & \underline{5} & 0.0 & \underline{98.9} & \textbf{\textit{slay}} & 2{,}480 & 32.8 & 77.0 \\
+\textit{clip that} & \underline{16} & 0.0 & \underline{99.4} & \textit{i'm dead} & \underline{15} & 0.0 & \underline{98.6} & \textit{slept on} & 338 & \underline{56.3} & \underline{92.6} \\
+\textit{clutch} & 3{,}649 & 34.5 & \underline{93.1} & \textit{i'm screaming} & \underline{3} & 0.0 & \underline{97.4} & \textit{smurf} & 117 & 18.5 & \underline{95.8} \\
+\textit{clutched} & \underline{10} & 0.0 & \underline{99.8} & \textit{i'm shaking} & \underline{3} & 0.0 & \underline{98.6} & \textit{snatched} & \underline{57} & 0.0 & \underline{99.6} \\
+\textbf{\textit{collab}} & 4{,}472 & 48.2 & 1.4 & \textit{i'm weak} & \underline{3} & 0.0 & \underline{98.8} & \textit{so back} & \underline{51} & 0.0 & \underline{99.1} \\
+\textit{cooked} & 490 & 49.7 & \underline{99.7} & \textit{jk} & 1{,}609 & 16.8 & \underline{88.3} & \textit{so over} & \underline{35} & 0.0 & \underline{99.4} \\
+\textit{coquette} & \underline{1} & 0.0 & \underline{99.8} & \textit{king} & 3{,}267 & \underline{64.7} & \underline{99.5} & \textit{so real} & \underline{74} & 38.7 & \underline{98.6} \\
+\textit{core memories} & \underline{3} & 0.0 & \underline{92.1} & \textit{legend} & 639 & 9.7 & \underline{99.5} & \textit{sooo} & 245 & 19.1 & \underline{98.1} \\
+\textbf{\textit{cottagecore}} & 288 & 0.0 & 0.0 & \textit{legendary} & 307 & \underline{52.0} & \underline{99.8} & \textit{speedrun} & \underline{3} & 0.0 & \underline{99.3} \\
+\textit{cracked} & 252 & 30.5 & \underline{99.6} & \textbf{\textit{legit}} & 32{,}731 & 36.2 & 0.6 & \textit{speedrunning} & \underline{3} & 0.0 & \underline{98.9} \\
+\textbf{\textit{criminally underrated}} & 318 & 46.9 & 0.6 & \textbf{\textit{lil}} & 12{,}196 & 38.3 & 69.9 & \textit{stan} & 1{,}127 & \underline{55.4} & \underline{97.1} \\
+\textit{cringe} & 1{,}204 & 47.1 & \underline{89.9} & \textit{lit} & 1{,}986 & \underline{53.0} & \underline{97.9} & \textbf{\textit{stans}} & 437 & 25.2 & 59.0 \\
+\textit{crisp} & 43{,}906 & \underline{77.1} & 52.2 & \textit{little guy} & \underline{41} & 16.8 & \underline{99.7} & \textit{sweaty} & 170 & 0.0 & \underline{99.2} \\
+\textbf{\textit{cuz}} & 15{,}069 & 26.2 & 2.8 & \textbf{\textit{lmao}} & 3{,}866 & 21.1 & 0.1 & \textit{take the l} & \underline{23} & 0.0 & 63.1 \\
+\textit{dead} & 1{,}715 & 35.6 & \underline{99.7} & \textit{lmaooo} & \underline{38} & 0.0 & 0.0 & \textit{tbh} & 3{,}592 & \underline{72.4} & 13.3 \\
+\textit{deceased} & \underline{12} & 0.0 & \underline{100.0} & \textbf{\textit{lmk}} & 303 & 0.0 & 32.8 & \textit{tea} & 3{,}383 & \underline{57.6} & \underline{99.3} \\
+\textit{def} & 3{,}362 & 31.5 & \underline{90.8} & \textit{lock in} & 89 & 17.8 & \underline{99.3} & \textit{tf} & 1{,}021 & 10.3 & \underline{90.4} \\
+\textit{demure} & \underline{6} & 0.0 & \underline{99.8} & \textit{locked in} & 906 & 49.6 & \underline{96.5} & \textit{that girl} & 217 & 0.0 & \underline{97.7} \\
+\textit{dm} & 3{,}677 & 29.0 & \underline{86.3} & \textbf{\textit{lol}} & 115{,}195 & 22.3 & 1.8 & \textit{the algorithm} & 493 & 1.4 & \underline{96.5} \\
+\textbf{\textit{dms}} & 2{,}006 & 10.4 & 71.6 & \textit{lore} & 134 & 0.0 & \underline{99.4} & \textit{the goat} & 739 & 20.0 & \underline{91.1} \\
+\textbf{\textit{doomscrolling}} & 102 & 0.0 & 0.0 & \textit{low key} & 4{,}646 & \underline{58.5} & 8.8 & \textit{this is fine} & \underline{20} & 0.0 & \underline{99.2} \\
+\textbf{\textit{dude}} & 65{,}674 & 29.7 & 3.5 & \textit{low-key} & 11{,}549 & \underline{63.8} & 0.1 & \textbf{\textit{tho}} & 72{,}961 & 6.4 & 40.8 \\
+\textit{elite} & 1{,}420 & \underline{53.0} & \underline{99.2} & \textbf{\textit{lowkey}} & 727 & 11.3 & 3.2 & \textit{threw} & 399 & 0.0 & \underline{99.7} \\
+\textit{era} & 1{,}122 & \underline{53.6} & \underline{99.7} & \textit{lul} & \underline{79} & 0.0 & 72.3 & \textit{thrifted} & \underline{1} & 0.0 & \underline{100.0} \\
+\textit{facts} & 843 & 34.3 & \underline{99.8} & \textit{main character} & 97 & 0.0 & \underline{99.7} & \textit{thrifting} & \underline{7} & 0.0 & \underline{99.6} \\
+\textit{fancam} & \underline{1} & 0.0 & \underline{98.6} & \textit{manifesting} & \underline{52} & 0.0 & \underline{99.5} & \textit{tilted} & \underline{17} & 0.0 & \underline{99.9} \\
+\textit{feral} & \underline{62} & 0.0 & \underline{99.6} & \textit{me fr} & \underline{7} & 0.0 & 77.4 & \textbf{\textit{tmrw}} & 153 & 0.0 & 37.0 \\
+\textit{fire} & 3{,}761 & \underline{67.5} & \underline{99.6} & \textit{menace} & 102 & 0.0 & \underline{99.5} & \textit{too real} & 264 & 33.4 & \underline{88.5} \\
+\textit{fit check} & \underline{2} & 0.0 & \underline{99.2} & \textbf{\textit{merch}} & 8{,}618 & 25.0 & 0.3 & \textit{top tier} & \underline{62} & 15.1 & \underline{99.3} \\
+\textit{flop} & 5{,}999 & \underline{61.3} & 66.0 & \textit{mid} & 301 & 47.1 & \underline{99.8} & \textit{top-tier} & \underline{37} & 15.5 & \underline{99.7} \\
+\textbf{\textit{flopped}} & 2{,}072 & 41.7 & 56.3 & \textit{mindful} & \underline{74} & 0.0 & \underline{99.9} & \textit{tryna} & 899 & \underline{50.8} & 1.0 \\
+\textit{flopping} & 251 & 21.6 & \underline{91.2} & \textit{mood} & 919 & 49.6 & \underline{99.6} & \textit{unhinged} & 5{,}154 & \underline{76.8} & 0.1 \\
+\textbf{\textit{for you page}} & 131 & 0.0 & 26.0 & \textit{mother} & 2{,}095 & 31.1 & \underline{99.8} & \textit{unpopular opinion} & \underline{5} & 0.0 & \underline{98.9} \\
+\textit{fr} & 729 & 44.6 & \underline{98.8} & \textit{my guy} & 86 & 6.3 & \underline{96.8} & \textit{unwell} & 130 & 0.0 & \underline{98.7} \\
+\textbf{\textit{fyp}} & 162 & 0.0 & 68.4 & \textit{nahhh} & \underline{67} & 0.0 & 0.0 & \textit{wayyyy} & \underline{13} & 0.0 & \underline{97.5} \\
+\textbf{\textit{gatekeeping}} & 358 & 13.1 & 55.5 & \textbf{\textit{nerf}} & 1{,}417 & 30.4 & 72.9 & \textit{wayyyyy} & \underline{7} & 0.0 & \underline{96.9} \\
+\textit{gem} & 33{,}155 & \underline{68.4} & 53.6 & \textit{ngl} & 111 & 12.6 & \underline{90.9} & \textit{we stan} & \underline{4} & 0.0 & 0.0 \\
+\textit{gg} & 1{,}253 & 33.3 & \underline{85.7} & \textit{no cap} & \underline{30} & 0.0 & \underline{97.5} & \textit{welp} & 1{,}449 & \underline{59.5} & 6.2 \\
+\textit{ggs} & \underline{40} & 11.2 & \underline{91.4} & \textit{no crumbs} & \underline{1} & 0.0 & \underline{97.9} & \textbf{\textit{whiffed}} & 277 & 20.3 & 66.5 \\
+\textbf{\textit{girlies}} & 637 & 24.2 & 9.1 & \textit{no notes} & \underline{2} & 0.0 & \underline{99.8} & \textit{who asked} & \underline{18} & 0.0 & \underline{99.8} \\
+\textbf{\textit{glow up}} & 330 & 0.0 & 9.3 & \textit{nobody asked} & \underline{3} & 0.0 & \underline{99.6} & \textit{who hurt you} & \underline{1} & 0.0 & \underline{99.7} \\
+\textbf{\textit{glow-up}} & 120 & 0.0 & 1.6 & \textit{nooo} & \underline{31} & 7.3 & \underline{97.0} & \textbf{\textit{wtf}} & 14{,}725 & 22.9 & 5.1 \\
+\textit{goat} & 753 & \underline{51.6} & \underline{98.5} & \textit{noooo} & \underline{25} & 0.0 & \underline{97.9} & \textit{wyd} & \underline{58} & 0.0 & \underline{87.3} \\
+\textit{gooo} & \underline{79} & 0.0 & 14.0 & \textit{npc} & \underline{58} & 25.2 & \underline{99.5} & \textbf{\textit{y'all}} & 13{,}024 & 28.2 & 0.1 \\
+\textbf{\textit{goooo}} & 118 & 0.0 & 0.0 & \textit{og} & 4{,}598 & 27.6 & \underline{80.0} & \textbf{\textit{y2k}} & 3{,}507 & 45.3 & 0.1 \\
+\textit{gooooo} & \underline{46} & 0.0 & 5.7 & \textbf{\textit{omg}} & 23{,}674 & 22.2 & 9.1 & \textbf{\textit{yall}} & 3{,}201 & 12.1 & 0.2 \\
+\textit{goooooo} & \underline{31} & 0.0 & 20.5 & \textit{on read} & 95 & 5.1 & \underline{96.0} & \textit{yooo} & \underline{49} & 0.0 & 5.8 \\
+\textit{gooooooo} & \underline{23} & 0.0 & 13.3 & \textit{on the floor} & 224 & 20.1 & \underline{99.8} & \textbf{\textit{y'all}} & 19{,}126 & 48.7 & 0.1 \\
 \bottomrule
 \end{tabular}
-\caption{Selection statistics for all 143 candidate terms, in alphabetical order.
+\caption{Selection statistics for all 216 candidate terms, in alphabetical order.
 ``Hits'' is the total count of slang-sense occurrences (classifier score
-$\geq 0.99$) over 2014--2024; ``Min\%'' is the term's lowest year as a percentage
+$\geq 0.99$) over 2014--2024; ``Min\%'' is the word's lowest year as a percentage
 of its own peak year; ``Filt\%'' is the percentage of raw occurrences rejected by
 the sense classifier at the 0.99 threshold. Underlined values fail their criterion
-(Hits $<80$, Min\% $>50$, Filt\% $>80$); the 38 terms in \textbf{bold} pass all
-three and form the target set.}%
+(Hits $<80$, Min\% $>50$, Filt\% $>80$); the 47 terms in \textbf{bold} pass all
+three and form the target set.}
 \label{tab:terms}
 \end{table*}
+
 
 \section{FineWeb Corpus Frequency}%
 \label{app:finewebanalysis}
@@ -404,7 +584,7 @@ Year & Tokens (M) & Year & Tokens (M) \\
 \[
 r_{w,d} = \frac{\text{count}_{\text{slang}}(w,\, d)}{\text{tokens}(d)} \times 10^{6}
 \]
-where \textit{w} is a target term and \textit{d} is a crawl dump. Per-dump token totals are taken from the FineWeb sample metadata. This normalization controls for the fact that successive dumps vary substantially in size, as new internet text data increased year by year.
+where \textit{w} is a target term and \textit{d} is a crawl dump. Per-dump token totals are taken from the FineWeb sample metadata. This normalization controls for the fact that successive dumps vary substantially in size, as new internet text data increased year by year (too account for this Common Crawl dumps became more frequent, so dump size is just generally inconsistent).
 
 
 \section{Sense Classifier: Data, Training, and Validation}%
@@ -417,51 +597,27 @@ For each target term we stream the sample and, for every surviving document, ext
 Each extracted context is scored with a RoBERTa classifier fine-tuned to separate the \textit{slang} sense from the \textit{standard-English} sense (e.g.\ \textit{sick} ill vs.\ excellent, \textit{aura} energy-field vs.\ Gen-Z coolness). The judged term is injected into a prompt so the decision is conditioned on \textit{which} term is in question: \texttt{Is the word ``\{target\}'' used as slang here? \{context\}}. The paper's figures count only occurrences scoring $\geq 0.99$; the threshold is a tunable parameter exposed by \texttt{roberta\_filter.py} (raw scores lie in $[-1,1]$).
 
 \subsection{Model and training}
-The sense classifier is a \texttt{roberta-base} sequence classifier fine-tuned for binary slang-vs-standard judgement (\texttt{finetune\_roberta.py}). The target term is injected into the prompt template above and the rendered string is truncated/padded to 256 tokens. Training uses a class-weighted cross-entropy loss (weights inversely proportional to class frequency, to offset the label imbalance), AdamW (learning rate $2\times10^{-5}$, weight decay $0.01$), batch size 16, and a linear schedule; we hold out a stratified 20\% split (\texttt{random\_state=42}) and keep the checkpoint with the best validation accuracy. The exact prompt template is serialised next to the model so that \texttt{roberta\_filter.py} applies identical wording at inference.
+The sense classifier is a \texttt{RoBERTa-base} sequence classifier fine-tuned for binary slang-vs-standard judgement (\texttt{finetune\_roberta.py}). The target term is injected into the prompt template above and the rendered string is padded per batch. Training uses a class-weighted cross-entropy loss (weights inversely proportional to class frequency, to offset the label imbalance), AdamW (learning rate $2\times10^{-5}$, weight decay $0.01$), batch size 16, and a linear schedule; we hold out a stratified 20\% split (\texttt{random\_state=42}) and keep the checkpoint with the best validation accuracy. The exact prompt template is serialised next to the model so that \texttt{roberta\_filter.py} applies identical wording at inference.
 
+%\todo{clean up}
 \subsection{Annotation data}
-Training data (10{,}115 rows; 6{,}828 slang / 3{,}287 standard) combines three sets: (i) a class-balanced set built from human-annotated FineWeb contexts (1{,}310 rows over 15 terms, 649 slang / 661 standard; 750 FineWeb contexts topped up with 560 synthetic examples to balance the classes); (ii) a larger synthetically generated set (8{,}504 rows over 124 terms (104 unique slang + 20 variant forms, e.g.\ yap, yapping or rage bait, rage-bait), 6{,}108 slang / 2{,}396 standard); and (iii) a small synthetic ``spot-tuning'' set targeting failure cases observed in an earlier version of the classifier (301 rows over 6 terms: \textit{bussin, npc, rizz, sigma, sus, unalive}; 71 slang / 230 standard). Synthetic examples in set ii are produced by prompting Claude Opus 4.7 for 50--100 natural example sentences per target term, each self-labeled slang or standard; terms with a genuine everyday sense are balanced $\sim$50/50, while slang-only terms (\textit{skibidi}, \textit{rizz}, \dots) are all-slang (\texttt{generate\_synthetic\_annotations.py}). Conditioning the classifier on the target term lets a single model generalize across the full target vocabulary rather than requiring a per-term classifier.
-This set is manually validated by sampling. Out of 8504 text rows generated, we randomly sampled 995 and manually validated Claude’s annotations.
-Human annotator (me) agreed in 98.69\% of cases, marking 1 (0.38\%) as a false positive for slang and 12 (1.64\%) as false negatives for slang usage of the target term.
+Both the training and the validation data are human sense judgements on real FineWeb contexts, collected for the full candidate lexicon with a purpose-built labelling tool (\texttt{annotate\_terms.py}); no synthetic data is used. Spelling variants that differ only in punctuation, spacing or apostrophe style (\textit{lowkey} / \textit{low-key}, \textit{y'all} / \textit{y’all}) are treated as a single term, giving 264 annotated terms (288 spellings). A handful of terms, mostly long or rare phrases such as \textit{we're so back}, had no extracted FineWeb contexts and could not be annotated.
 
+For each term, up to 30 contexts are sampled at random from the extracted FineWeb contexts (the $\pm 20$-token windows described above) and labelled by hand as slang or not slang. The labels follow whatever mix of senses the sample contains rather than being balanced; contexts whose sense cannot be judged are marked unclear and discarded (1{,}018 in total) and replaced by a new sample. A fixed-seed 20\% of each term's sampled contexts (6 of 30) is written to the validation set and the rest to the training set; 38 terms had fewer than 30 contexts available and contribute all they have. The tool can also collect hand-written example sentences in each sense, but these were written for only 10 terms (38 sentences: 30 slang / 8 standard) and go to the training set only, since hand-written sentences are more prototypical than web text and would overstate validation accuracy.
 
-\subsection{Validation of the synthetic labels}
+The resulting training set has 5{,}777 rows (1{,}767 slang / 4{,}010 standard: 5{,}739 FineWeb contexts and 38 hand-written sentences) over 263 terms, and the validation set (\texttt{finetune\_validation}) has 1{,}437 FineWeb contexts (431 slang / 1{,}006 standard) over 255 terms. Because the labels follow the corpus, the classes are imbalanced (about 30\% slang), which the class-weighted loss offsets. The imbalance is also uneven across terms: 99 of the 264 terms have no slang-sense example in their sample and 35 have no standard-sense example, so for those terms the classifier relies on what it learns from the others. Conditioning the classifier on the target term lets a single model generalize across the full target vocabulary rather than requiring a per-term classifier.
 
-Because the training set leans on synthetic labels, we audited their reliability against human judgement on a 995-example sample (\texttt{validation\_metrics.py}), treating the manual annotation as ground truth. Synthetic labels agree with human labels 98.69\% of the time (982/995 samples). Other metrics: precision 99.86\%, recall 98.36\%, $F_1 = 99.11\%$; false-positive rate 0.38\%, false-negative rate 1.64\%; confusion matrix TN\,=\,261, FP\,=\,1, FN\,=\,12, TP\,=\,721, confirming the synthetic labels are a faithful stand-in for human sense judgements.
-
+\todo{Clean up}
 \subsection{Held-out evaluation protocol}
+The trained classifier is evaluated on the held-out validation set described above (\texttt{finetune\_validation}: 1{,}437 hand-labelled FineWeb contexts, 431 slang / 1{,}006 standard, over 255 terms) via \texttt{eval\_model.py}. This set is never seen in training or checkpoint selection, which use only the training annotations and their internal 80/20 split. The script reports ROC AUC over the raw scores, a confusion matrix and accuracy/precision/recall/$F_1$ at two decision rules, and a per-term breakdown. It also checks for train/validation leakage by matching each validation context's text against the training annotations; no validation context occurs in the training set, so every validation result is on unseen text.
 
-The trained classifier is evaluated on a separate, class-balanced held-out set of FineWeb contexts (1{,}340 rows over 15 terms, 670 slang / 670 standard; \texttt{fine\_web\_small\_validation\_set}) via \texttt{auc\_eval.py}, which reports ROC AUC together with a confusion matrix, precision/recall/$F_1$ at the operating threshold, and a per-term breakdown. Passing \texttt{--train-dir} additionally restricts the metrics to contexts whose text does not appear in the training annotations, isolating performance on genuinely unseen strings. On this held-out set, the final \texttt{ft\_model\_roberta} checkpoint attains an overall ROC AUC of \textbf{0.9906}; at the paper's operating threshold ($\geq 0.99$, i.e.\ \texttt{ft\_score} $\geq 0.98$) precision is \textbf{94.44\%} and recall is \textbf{96.42\%} ($F_1 = 95.42\%$; confusion matrix TN\,=\,632, FP\,=\,38, FN\,=\,24, TP\,=\,646). Restricting to the 1{,}234 rows (92.1\%) whose context does not overlap the training annotations (\texttt{completed\_annotations}) via \texttt{--train-dir} gives an unseen-only ROC AUC of \textbf{0.9924}, precision \textbf{94.48\%}, and recall \textbf{96.77\%} ($F_1 = 95.61\%$), confirming the classifier's performance is not an artefact of train/validation leakage.
+On this set, the final \texttt{ft\_model\_roberta} checkpoint attains an overall ROC AUC of \textbf{0.978}. At the paper's operating threshold (score $\geq 0.99$, i.e.\ $P_{\text{slang}} \geq 0.995$), accuracy is \textbf{94.4\%}, precision \textbf{90.7\%} and recall \textbf{90.5\%} ($F_1 = 90.6\%$; confusion matrix TN\,=\,966, FP\,=\,40, FN\,=\,41, TP\,=\,390). At the conventional $P_{\text{slang}} \geq 0.5$ boundary, accuracy is 93.8\%, precision 88.2\% and recall 91.7\% ($F_1 = 89.9\%$; TN\,=\,953, FP\,=\,53, FN\,=\,36, TP\,=\,395); the classifier's scores are strongly bimodal (97.1\% of validation scores lie within 0.01 of $\pm 1$, and only 18 fall between the two thresholds), so the stricter threshold trades only a little recall for higher precision. Per term, the validation sample is small (at most six contexts), so per-term figures are indicative only: at the operating threshold, 216 of the 276 validated spellings are classified without error, 43 have one error, and 17 have two or three, among them \textit{gatekeeping}, \textit{babes} and \textit{fresh out the box}.
 
-\subsection{Scenario-vocabulary classifier}
-
-Contexts for the scenario (persona) vocabulary are scored by a second \texttt{roberta-base} checkpoint, \texttt{scenario\_ft\_model\_roberta}, trained with the same recipe on annotations for the scenario terms (\texttt{scenario\_finetune\_annotations}). It is evaluated on a held-out labeled set (\texttt{scenario\_finetune\_validation}; 3{,}458 rows over 66 terms, 1{,}358 slang / 2{,}100 standard) via \texttt{eval\_scenario\_model.py}, which predicts slang when $P_{\text{slang}} \geq 0.5$ and reports accuracy, precision, recall, and $F_1$ overall, by data source, and per term. Overall the classifier attains accuracy \textbf{96.27\%}, precision \textbf{95.76\%}, and recall \textbf{94.70\%} ($F_1 = 95.22\%$; confusion matrix TN\,=\,2{,}043, FP\,=\,57, FN\,=\,72, TP\,=\,1{,}286). Performance holds on real FineWeb contexts (2{,}566 rows; accuracy 96.38\%, precision 93.70\%, recall 90.76\%, $F_1 = 92.20\%$) as well as on synthetic examples (892 rows; accuracy 95.96\%, precision 97.35\%, recall 97.87\%, $F_1 = 97.61\%$). Per term, 45 of the 66 terms reach $F_1 \geq 0.95$ (28 are classified perfectly); the weakest are \textit{unhinged} and \textit{top tier} (no slang-sense instances recovered; 9/40 and 2/14 slang rows respectively), \textit{trashed} ($F_1 = 0.65$), and \textit{dunked on} and \textit{ggs} ($F_1 = 0.67$). Note that these figures use the $0.5$ decision boundary; frequency counts apply the stricter $\geq 0.99$ threshold, which trades recall for precision.
-
-\section{Supplemental Term Frequency Graphing}
+\section{Term Frequency}
 \label{app:term-trends}
-\subsection{Plotting and peak extraction}
-Slicing the FineWeb 10BT sample by crawl dump and applying the RoBERTa sense filter yields, for each target term, a curve of slang-sense occurrences per million tokens against dump date (2013--2024). The band figures below plot each curve as a percentage of that term's own peak dump. These curves allow us to bucket target terms into three date ranges for peak popularity, which we present in Figure~\ref{fig:fineweb-trends}. The tabluar form of the information is presented in Table~\ref{tab:peakyears}. 
+Slicing the FineWeb 10BT sample by crawl dump and applying the RoBERTa sense filter yields, for each target term slang-sense occurrences per million tokens against dump date (2014--2024), presented in Table~\ref{tab:peakyears}. 2013 is excluded from this analysis since all prior years of internet text content are bucketed into the 2013 crawl date, meaning it does not serve as a viable proxy for internet content for that year.
 
-\begin{figure*}[t]
-    \centering
-    \begin{subfigure}[t]{\textwidth}
-        \centering
-        \includegraphics[width=0.85\textwidth]{highlight_pre2018_count.png}
-        \caption{Pre-2018}
-    \end{subfigure}\\[4pt]
-    \begin{subfigure}[t]{0.49\textwidth}
-        \includegraphics[width=\linewidth]{highlight_around2020_count.png}
-        \caption{Around 2020}
-    \end{subfigure}\hfill
-    \begin{subfigure}[t]{0.49\textwidth}
-        \includegraphics[width=\linewidth]{highlight_2022_24_count.png}
-        \caption{2022--2024}
-    \end{subfigure}
-    \caption{Slang-sense frequency by FineWeb crawl dump with each term plotted as a percentage of its own peak dump. Absolute peak rates and per-term peak years are given in Table~\ref{tab:peakyears}.}%
-    \label{fig:fineweb-trends}
-\end{figure*}
-
-% Generated from FineWebAnalysis/peak_years_pct.json and FineWebAnalysis/scenario_peak_years_pct.json.
+% Generated by FineWebAnalysis/visualization/peak_years_table.py -- do not edit by hand.
 \begin{table*}[tp]
 \centering
 \scriptsize
@@ -470,90 +626,88 @@ Slicing the FineWeb 10BT sample by crawl dump and applying the RoBERTa sense fil
 \toprule
 Term & Peak & Rate & Hits & Term & Peak & Rate & Hits & Term & Peak & Rate & Hits \\
 \midrule
-\textit{6-7} & 2015 & 0.035 & 238 & \textit{gooning} & 2023 & 0.005 & 11 & \textit{salty} & 2018 & 0.209 & 1{,}870 \\
-\textit{67} & 2014 & 0.102 & 896 & \textit{gooo}\smash{$^\dagger$} & 2022 & 0.012 & 49 & \textit{savage} & 2018 & 0.278 & 2{,}490 \\
-\textit{absolute legend}\smash{$^\dagger$} & 2023 & 0.031 & 199 & \textit{goooo}\smash{$^\dagger$} & 2021 & 0.019 & 81 & \textit{secondhand embarrassment}\smash{$^\dagger$} & 2020 & 0.007 & 32 \\
-\textit{alpha} & 2020 & 0.702 & 5{,}680 & \textit{gooooo}\smash{$^\dagger$} & 2022 & 0.007 & 35 & \textit{shaking} & 2016 & 0.004 & 16 \\
-\textit{aura} & 2023 & 0.178 & 1{,}211 & \textit{goooooo}\smash{$^\dagger$} & 2014 & 0.008 & 35 & \textit{she ate} & 2017 & 0.025 & 194 \\
-\textit{bae} & 2018 & 0.225 & 1{,}638 & \textit{gooooooo}\smash{$^\dagger$} & 2024 & 0.010 & 37 & \textit{shitpost} & 2022 & 0.020 & 113 \\
-\textit{banger}\smash{$^\dagger$} & 2022 & 0.329 & 2{,}606 & \textit{griefing} & 2014 & 0.029 & 157 & \textit{shitposting} & 2019 & 0.029 & 198 \\
-\textit{bangers}\smash{$^\dagger$} & 2020 & 0.175 & 1{,}363 & \textit{grindset} & 2022 & 0.002 & 7 & \textit{shook} & 2022 & 0.627 & 5{,}362 \\
-\textit{basic} & 2018 & 1.037 & 9{,}330 & \textit{hard mode} & 2024 & 0.019 & 29 & \textit{shooketh} & 2018 & 0.004 & 20 \\
-\textit{bc}\smash{$^\dagger$} & 2014 & 0.499 & 3{,}692 & \textit{he ate} & 2015 & 0.045 & 306 & \textit{sick} & 2014 & 2.017 & 13{,}682 \\
-\textit{bop} & 2022 & 0.113 & 917 & \textit{hella} & 2017 & 0.326 & 2{,}552 & \textit{sigma} & 2017 & 0.030 & 239 \\
-\textit{brainrot} & 2023 & 0.002 & 4 & \textit{heyyy}\smash{$^\dagger$} & 2018 & 0.035 & 209 & \textit{simp} & 2021 & 0.036 & 108 \\
-\textit{brat} & 2015 & 0.110 & 664 & \textit{heyyyy}\smash{$^\dagger$} & 2017 & 0.019 & 89 & \textit{situationship} & 2024 & 0.077 & 121 \\
-\textit{bro} & 2014 & 1.043 & 7{,}736 & \textit{hits different} & 2024 & 0.029 & 48 & \textit{skibidi} & 2024 & 0.058 & 13 \\
-\textit{bruh} & 2021 & 0.074 & 627 & \textit{hooman} & 2023 & 0.049 & 235 & \textit{slaps} & 2017 & 0.136 & 1{,}036 \\
-\textit{btw}\smash{$^\dagger$} & 2014 & 5.340 & 31{,}542 & \textit{huzz} & 2016 & 0.004 & 12 & \textit{slay} & 2024 & 0.308 & 1{,}780 \\
-\textit{bussin} & 2015 & 0.004 & 9 & \textit{ick} & 2016 & 0.084 & 542 & \textit{slop} & 2016 & 0.054 & 363 \\
-\textit{bussin'} & 2023 & 0.002 & 4 & \textit{iconic}\smash{$^\dagger$} & 2024 & 0.038 & 125 & \textit{smurf}\smash{$^\dagger$} & 2021 & 0.026 & 68 \\
-\textit{cancelled} & 2022 & 0.026 & 193 & \textit{idc}\smash{$^\dagger$} & 2014 & 0.022 & 171 & \textit{snatched} & 2017 & 0.097 & 725 \\
-\textit{carry}\smash{$^\dagger$} & 2015 & 0.179 & 1{,}209 & \textit{idek}\smash{$^\dagger$} & 2018 & 0.006 & 34 & \textit{snoozefest}\smash{$^\dagger$} & 2016 & 0.042 & 267 \\
-\textit{catfish} & 2020 & 0.156 & 767 & \textit{idgaf} & 2024 & 0.038 & 156 & \textit{solo dolo} & 2016 & 0.005 & 21 \\
-\textit{catfished} & 2024 & 0.048 & 163 & \textit{imo}\smash{$^\dagger$} & 2014 & 3.085 & 13{,}707 & \textit{soyboy} & 2019 & 0.005 & 18 \\
-\textit{chef's kiss}\smash{$^\dagger$} & 2023 & 0.031 & 71 & \textit{karen} & 2014 & 0.346 & 2{,}637 & \textit{speedrun}\smash{$^\dagger$} & 2023 & 0.072 & 397 \\
-\textit{choked}\smash{$^\dagger$} & 2014 & 0.032 & 129 & \textit{left no crumbs} & 2023 & 0.001 & 2 & \textit{speedrunning}\smash{$^\dagger$} & 2024 & 0.067 & 262 \\
-\textit{choker}\smash{$^\dagger$} & 2016 & 0.014 & 41 & \textit{legend}\smash{$^\dagger$} & 2014 & 0.077 & 597 & \textit{squad} & 2017 & 0.067 & 544 \\
-\textit{clanker} & 2022 & 0.002 & 2 & \textit{legit} & 2024 & 5.350 & 32{,}454 & \textit{stan} & 2015 & 0.225 & 1{,}635 \\
-\textit{clean girl} & 2023 & 0.031 & 36 & \textit{lit} & 2019 & 0.438 & 3{,}895 & \textit{stfu} & 2014 & 0.154 & 786 \\
-\textit{clout} & 2023 & 0.112 & 860 & \textit{lmao} & 2016 & 0.716 & 3{,}694 & \textit{struggle bus} & 2019 & 0.019 & 107 \\
-\textit{clowned}\smash{$^\dagger$} & 2014 & 0.015 & 87 & \textit{lmaooo} & 2022 & 0.011 & 62 & \textit{sus} & 2021 & 0.031 & 136 \\
-\textit{clutch}\smash{$^\dagger$} & 2014 & 1.312 & 6{,}207 & \textit{lmaoooo} & 2024 & 0.010 & 26 & \textit{sussy baka} & 2023 & 0.005 & 5 \\
-\textit{cooked} & 2017 & 0.246 & 1{,}804 & \textit{lmaooooo} & 2015 & 0.006 & 26 & \textit{swag} & 2015 & 0.408 & 2{,}549 \\
-\textit{cracked}\smash{$^\dagger$} & 2014 & 0.048 & 258 & \textit{lmfao} & 2014 & 0.265 & 1{,}220 & \textit{tbh}\smash{$^\dagger$} & 2017 & 0.430 & 3{,}652 \\
-\textit{crash out} & 2020 & 0.006 & 28 & \textit{lol} & 2014 & 16.162 & 104{,}434 & \textit{tea} & 2017 & 2.613 & 21{,}296 \\
-\textit{cuck} & 2022 & 0.056 & 326 & \textit{lowkey} & 2022 & 0.114 & 566 & \textit{the audacity}\smash{$^\dagger$} & 2024 & 0.019 & 32 \\
-\textit{cucked} & 2019 & 0.015 & 83 & \textit{lul}\smash{$^\dagger$} & 2024 & 0.067 & 352 & \textit{they ate} & 2021 & 0.028 & 199 \\
-\textit{dank} & 2021 & 0.100 & 568 & \textit{meh} & 2014 & 0.844 & 5{,}641 & \textit{thirst trap} & 2024 & 0.048 & 76 \\
-\textit{def}\smash{$^\dagger$} & 2014 & 0.569 & 3{,}431 & \textit{memed}\smash{$^\dagger$} & 2023 & 0.037 & 139 & \textit{thirsty} & 2018 & 0.157 & 1{,}473 \\
-\textit{degen} & 2024 & 0.029 & 70 & \textit{methinks} & 2014 & 0.143 & 828 & \textit{thot} & 2016 & 0.072 & 436 \\
-\textit{deleted}\smash{$^\dagger$} & 2016 & 0.038 & 256 & \textit{mewing} & 2021 & 0.011 & 35 & \textit{threw}\smash{$^\dagger$} & 2015 & 0.095 & 561 \\
-\textit{delulu} & 2022 & 0.001 & 3 & \textit{mid} & 2018 & 0.257 & 2{,}132 & \textit{tight} & 2014 & 0.063 & 346 \\
-\textit{delusion}\smash{$^\dagger$} & 2020 & 0.008 & 31 & \textit{mog} & 2016 & 0.024 & 93 & \textit{til}\smash{$^\dagger$} & 2014 & 0.042 & 229 \\
-\textit{doggo} & 2022 & 0.079 & 208 & \textit{mogged} & 2015 & 0.004 & 4 & \textit{tilted}\smash{$^\dagger$} & 2017 & 0.008 & 38 \\
-\textit{doomscroll} & 2023 & 0.004 & 10 & \textit{nahhh}\smash{$^\dagger$} & 2017 & 0.017 & 81 & \textit{tl;dr}\smash{$^\dagger$} & 2023 & 0.380 & 2{,}840 \\
-\textit{doomscrolled} & 2023 & 0.001 & 1 & \textit{nahhhh}\smash{$^\dagger$} & 2016 & 0.009 & 45 & \textit{tmrw}\smash{$^\dagger$} & 2017 & 0.022 & 128 \\
-\textit{doomscrolling} & 2023 & 0.041 & 89 & \textit{nerf}\smash{$^\dagger$} & 2014 & 0.178 & 985 & \textit{top tier}\smash{$^\dagger$} & 2024 & 0.029 & 80 \\
-\textit{dude} & 2014 & 8.516 & 59{,}707 & \textit{ngl}\smash{$^\dagger$} & 2024 & 0.029 & 105 & \textit{trashed}\smash{$^\dagger$} & 2015 & 0.329 & 2{,}472 \\
-\textit{dupe}\smash{$^\dagger$} & 2024 & 0.173 & 1{,}113 & \textit{no cap} & 2023 & 0.010 & 44 & \textit{troll} & 2014 & 0.920 & 5{,}890 \\
-\textit{elite}\smash{$^\dagger$} & 2014 & 0.048 & 283 & \textit{nolife} & 2016 & 0.001 & 5 & \textit{tryna}\smash{$^\dagger$} & 2016 & 0.112 & 866 \\
-\textit{epic} & 2017 & 3.909 & 35{,}755 & \textit{not me}\smash{$^\dagger$} & 2014 & 0.013 & 82 & \textit{twinning} & 2022 & 0.035 & 193 \\
-\textit{era} & 2024 & 0.144 & 911 & \textit{npc} & 2019 & 0.021 & 132 & \textit{u} & 2014 & 13.276 & 89{,}844 \\
-\textit{extra} & 2018 & 0.079 & 664 & \textit{omg} & 2014 & 3.416 & 23{,}828 & \textit{unalive} & 2015 & 0.002 & 4 \\
-\textit{eye bleach} & 2018 & 0.003 & 11 & \textit{omggg}\smash{$^\dagger$} & 2024 & 0.010 & 39 & \textit{unbox} & 2022 & 0.032 & 175 \\
-\textit{fam} & 2022 & 0.171 & 1{,}470 & \textit{omgggg} & 2024 & 0.010 & 48 & \textit{unboxing} & 2021 & 0.135 & 796 \\
-\textit{feral}\smash{$^\dagger$} & 2016 & 0.017 & 77 & \textit{on god} & 2020 & 0.031 & 227 & \textit{unc} & 2014 & 0.036 & 143 \\
-\textit{finna} & 2014 & 0.025 & 159 & \textit{peak}\smash{$^\dagger$} & 2020 & 0.076 & 636 & \textit{unhinged}\smash{$^\dagger$} & 2021 & 0.011 & 56 \\
-\textit{fire} & 2017 & 2.854 & 24{,}762 & \textit{peaked}\smash{$^\dagger$} & 2014 & 0.011 & 34 & \textit{uninstall}\smash{$^\dagger$} & 2016 & 0.010 & 39 \\
-\textit{flamed}\smash{$^\dagger$} & 2014 & 0.064 & 284 & \textit{periodt} & 2023 & 0.006 & 16 & \textit{vibe} & 2024 & 3.878 & 30{,}412 \\
-\textit{flick}\smash{$^\dagger$} & 2017 & 0.028 & 164 & \textit{phonk} & 2016 & 0.005 & 19 & \textit{vibes} & 2024 & 4.003 & 20{,}144 \\
-\textit{fr}\smash{$^\dagger$} & 2017 & 0.025 & 167 & \textit{pls}\smash{$^\dagger$} & 2018 & 1.308 & 9{,}582 & \textit{vibing} & 2023 & 0.112 & 561 \\
-\textit{fresh} & 2014 & 0.401 & 2{,}744 & \textit{pog} & 2024 & 0.038 & 81 & \textit{wayyyy}\smash{$^\dagger$} & 2014 & 0.066 & 491 \\
-\textit{frying}\smash{$^\dagger$} & 2017 & 0.006 & 31 & \textit{poggers} & 2022 & 0.006 & 15 & \textit{wayyyyy}\smash{$^\dagger$} & 2017 & 0.036 & 248 \\
-\textit{fyp}\smash{$^\dagger$} & 2023 & 0.069 & 116 & \textit{ppl}\smash{$^\dagger$} & 2014 & 1.008 & 6{,}214 & \textit{woke} & 2024 & 0.558 & 1{,}552 \\
-\textit{gaslight} & 2023 & 0.072 & 313 & \textit{pumped} & 2014 & 1.118 & 8{,}756 & \textit{wtf}\smash{$^\dagger$} & 2014 & 1.786 & 12{,}100 \\
-\textit{gatekeeping}\smash{$^\dagger$} & 2024 & 0.173 & 743 & \textit{queen shit} & 2015 & 0.002 & 6 & \textit{wyd}\smash{$^\dagger$} & 2023 & 0.020 & 40 \\
-\textit{gg}\smash{$^\dagger$} & 2014 & 0.050 & 288 & \textit{rad} & 2017 & 0.718 & 5{,}344 & \textit{yap} & 2017 & 0.062 & 379 \\
-\textit{ggs}\smash{$^\dagger$} & 2016 & 0.012 & 34 & \textit{rage bait} & 2023 & 0.001 & 2 & \textit{yapping} & 2016 & 0.065 & 394 \\
-\textit{glazing} & 2022 & 0.021 & 148 & \textit{rage-bait} & 2019 & 0.001 & 1 & \textit{yas} & 2018 & 0.052 & 357 \\
-\textit{glow-up} & 2023 & 0.041 & 98 & \textit{ragequit}\smash{$^\dagger$} & 2015 & 0.012 & 79 & \textit{yeet} & 2024 & 0.048 & 99 \\
-\textit{goals} & 2020 & 0.060 & 431 & \textit{ratchet} & 2015 & 0.114 & 731 & \textit{yeeted} & 2021 & 0.006 & 17 \\
-\textit{goat}\smash{$^\dagger$} & 2023 & 0.040 & 299 & \textit{red pill} & 2024 & 0.135 & 543 & \textit{yeeting} & 2020 & 0.004 & 10 \\
-\textit{goated} & 2023 & 0.005 & 10 & \textit{rent free} & 2023 & 0.009 & 18 & \textit{yolo} & 2019 & 0.161 & 1{,}219 \\
-\textit{goon} & 2017 & 0.074 & 471 & \textit{rizz} & 2015 & 0.002 & 9 & \textit{yooo}\smash{$^\dagger$} & 2014 & 0.015 & 73 \\
-\textit{gooner} & 2015 & 0.006 & 16 & \textit{rn}\smash{$^\dagger$} & 2021 & 0.071 & 349 & \textit{yoooo}\smash{$^\dagger$} & 2014 & 0.008 & 37 \\
+\textit{arc} & 2014 & 0.028 & 134 & \textit{grail} & 2014 & 0.011 & 65 & \textbf{\textit{outta}} & 2017 & 1.383 & 10{,}231 \\
+\textit{babe} & 2017 & 0.802 & 6{,}772 & \textit{gremlin} & 2021 & 0.025 & 162 & \textit{overhyped} & 2015 & 0.185 & 1{,}380 \\
+\textit{babes} & 2020 & 0.345 & 2{,}894 & \textit{he ate} & 2017 & 0.003 & 13 & \textit{overrated} & 2014 & 0.021 & 98 \\
+\textit{banger} & 2022 & 0.334 & 2{,}673 & \textit{heat} & 2014 & 0.644 & 4{,}451 & \textit{peak} & 2021 & 0.117 & 968 \\
+\textit{bangers} & 2020 & 0.189 & 1{,}550 & \textbf{\textit{heyyy}} & 2018 & 0.045 & 226 & \textit{peaked} & 2021 & 0.017 & 72 \\
+\textit{based} & 2022 & 0.293 & 2{,}540 & \textit{hit different} & 2020 & 0.006 & 12 & \textbf{\textit{pls}} & 2018 & 1.264 & 9{,}215 \\
+\textit{basic} & 2023 & 0.140 & 1{,}114 & \textit{hits different} & 2021 & 0.007 & 13 & \textbf{\textit{ppl}} & 2014 & 0.987 & 5{,}999 \\
+\textit{bc} & 2014 & 0.528 & 4{,}201 & \textit{holy grail} & 2024 & 1.020 & 9{,}410 & \textit{pressed} & 2014 & 0.029 & 195 \\
+\textbf{\textit{bestie}} & 2018 & 0.447 & 3{,}653 & \textbf{\textit{hot take}} & 2024 & 0.125 & 474 & \textit{queen} & 2017 & 1.199 & 10{,}962 \\
+\textbf{\textit{besties}} & 2022 & 0.326 & 2{,}616 & \textit{i can't even} & 2014 & 0.027 & 129 & \textit{ragequit} & 2015 & 0.013 & 54 \\
+\textit{bet} & 2016 & 0.259 & 1{,}944 & \textit{i can't even} & 2019 & 0.031 & 205 & \textit{ratio} & 2016 & 0.027 & 112 \\
+\textbf{\textit{bro}} & 2016 & 1.924 & 15{,}719 & \textit{i'm crying} & 2017 & 0.001 & 7 & \textit{real ones} & 2017 & 0.005 & 19 \\
+\textbf{\textit{bruh}} & 2021 & 0.087 & 715 & \textit{i'm dead} & 2014 & 0.003 & 10 & \textit{receipts} & 2023 & 0.021 & 48 \\
+\textbf{\textit{btw}} & 2014 & 5.301 & 31{,}765 & \textit{i'm not okay} & 2016 & 0.001 & 2 & \textit{rent free} & 2023 & 0.004 & 12 \\
+\textit{built different} & 2016 & 0.001 & 2 & \textit{icon} & 2015 & 0.370 & 3{,}067 & \textit{rigged} & 2024 & 0.019 & 24 \\
+\textit{bussin} & 2016 & 0.005 & 7 & \textit{iconic} & 2024 & 0.077 & 377 & \textit{rn} & 2021 & 0.130 & 676 \\
+\textit{carried} & 2015 & 0.022 & 143 & \textit{idc} & 2015 & 0.025 & 193 & \textit{salty} & 2022 & 0.045 & 375 \\
+\textit{carry} & 2015 & 0.086 & 687 & \textbf{\textit{idk}} & 2014 & 0.664 & 4{,}242 & \textit{screaming crying} & 2015 & 0.001 & 1 \\
+\textit{chef's kiss} & 2021 & 0.007 & 27 & \textit{if you know you know} & 2024 & 0.019 & 64 & \textit{send help} & 2023 & 0.001 & 4 \\
+\textit{chef's kiss} & 2023 & 0.038 & 78 & \textit{ily} & 2023 & 0.035 & 176 & \textit{sending me} & 2015 & 0.005 & 24 \\
+\textit{choke} & 2014 & 0.087 & 416 & \textbf{\textit{imo}} & 2014 & 3.103 & 14{,}084 & \textit{sent me} & 2024 & 0.019 & 135 \\
+\textit{choked} & 2014 & 0.015 & 44 & \textbf{\textit{irl}} & 2021 & 0.569 & 4{,}269 & \textit{served} & 2014 & 0.060 & 343 \\
+\textit{cinema} & 2014 & 0.029 & 218 & \textit{it's giving} & 2017 & 0.001 & 3 & \textit{side quest} & 2024 & 0.010 & 2 \\
+\textit{circle back} & 2014 & 0.003 & 3 & \textit{it's giving} & 2014 & 0.001 & 2 & \textit{slaps} & 2022 & 0.027 & 115 \\
+\textit{clip it} & 2023 & 0.002 & 8 & \textit{i'm crying} & 2016 & 0.003 & 5 & \textbf{\textit{slay}} & 2024 & 0.414 & 2{,}480 \\
+\textit{clip that} & 2024 & 0.019 & 16 & \textit{i'm dead} & 2022 & 0.005 & 15 & \textit{slept on} & 2015 & 0.042 & 338 \\
+\textit{clutch} & 2014 & 0.681 & 3{,}649 & \textit{i'm screaming} & 2018 & 0.001 & 3 & \textit{smurf} & 2021 & 0.028 & 117 \\
+\textit{clutched} & 2014 & 0.003 & 10 & \textit{i'm shaking} & 2023 & 0.001 & 3 & \textit{snatched} & 2021 & 0.008 & 57 \\
+\textbf{\textit{collab}} & 2023 & 0.604 & 4{,}472 & \textit{i'm weak} & 2020 & 0.002 & 3 & \textit{so back} & 2016 & 0.009 & 51 \\
+\textit{cooked} & 2014 & 0.063 & 490 & \textit{jk} & 2017 & 0.229 & 1{,}609 & \textit{so over} & 2016 & 0.009 & 35 \\
+\textit{coquette} & 2022 & 0.001 & 1 & \textit{king} & 2015 & 0.426 & 3{,}267 & \textit{so real} & 2016 & 0.010 & 74 \\
+\textit{core memories} & 2017 & 0.001 & 3 & \textit{legend} & 2016 & 0.099 & 639 & \textit{sooo} & 2015 & 0.051 & 245 \\
+\textbf{\textit{cottagecore}} & 2024 & 0.164 & 288 & \textit{legendary} & 2021 & 0.037 & 307 & \textit{speedrun} & 2022 & 0.001 & 3 \\
+\textit{cracked} & 2024 & 0.038 & 252 & \textbf{\textit{legit}} & 2024 & 5.427 & 32{,}731 & \textit{speedrunning} & 2023 & 0.002 & 3 \\
+\textbf{\textit{criminally underrated}} & 2022 & 0.045 & 318 & \textbf{\textit{lil}} & 2014 & 1.723 & 12{,}196 & \textit{stan} & 2021 & 0.133 & 1{,}127 \\
+\textit{cringe} & 2024 & 0.154 & 1{,}204 & \textit{lit} & 2017 & 0.248 & 1{,}986 & \textbf{\textit{stans}} & 2021 & 0.065 & 437 \\
+\textit{crisp} & 2024 & 5.177 & 43{,}906 & \textit{little guy} & 2024 & 0.010 & 41 & \textit{sweaty} & 2015 & 0.021 & 170 \\
+\textbf{\textit{cuz}} & 2014 & 2.354 & 15{,}069 & \textbf{\textit{lmao}} & 2016 & 0.729 & 3{,}866 & \textit{take the l} & 2021 & 0.005 & 23 \\
+\textit{dead} & 2014 & 0.253 & 1{,}715 & \textit{lmaooo} & 2017 & 0.008 & 38 & \textit{tbh} & 2017 & 0.429 & 3{,}592 \\
+\textit{deceased} & 2023 & 0.002 & 12 & \textbf{\textit{lmk}} & 2015 & 0.071 & 303 & \textit{tea} & 2015 & 0.463 & 3{,}383 \\
+\textit{def} & 2014 & 0.549 & 3{,}362 & \textit{lock in} & 2023 & 0.014 & 89 & \textit{tf} & 2014 & 0.188 & 1{,}021 \\
+\textit{demure} & 2015 & 0.002 & 6 & \textit{locked in} & 2015 & 0.130 & 906 & \textit{that girl} & 2015 & 0.030 & 217 \\
+\textit{dm} & 2023 & 0.617 & 3{,}677 & \textbf{\textit{lol}} & 2014 & 17.529 & 115{,}195 & \textit{the algorithm} & 2024 & 0.183 & 493 \\
+\textbf{\textit{dms}} & 2023 & 0.465 & 2{,}006 & \textit{lore} & 2018 & 0.020 & 134 & \textit{the goat} & 2023 & 0.151 & 739 \\
+\textbf{\textit{doomscrolling}} & 2023 & 0.046 & 102 & \textit{low key} & 2017 & 0.576 & 4{,}646 & \textit{this is fine} & 2019 & 0.007 & 20 \\
+\textbf{\textit{dude}} & 2014 & 9.171 & 65{,}674 & \textit{low-key} & 2024 & 1.540 & 11{,}549 & \textbf{\textit{tho}} & 2016 & 22.043 & 72{,}961 \\
+\textit{elite} & 2024 & 0.221 & 1{,}420 & \textbf{\textit{lowkey}} & 2022 & 0.149 & 727 & \textit{threw} & 2015 & 0.071 & 399 \\
+\textit{era} & 2024 & 0.173 & 1{,}122 & \textit{lul} & 2014 & 0.018 & 79 & \textit{thrifted} & 2018 & 0.001 & 1 \\
+\textit{facts} & 2017 & 0.138 & 843 & \textit{main character} & 2017 & 0.013 & 97 & \textit{thrifting} & 2023 & 0.004 & 7 \\
+\textit{fancam} & 2020 & 0.001 & 1 & \textit{manifesting} & 2022 & 0.011 & 52 & \textit{tilted} & 2018 & 0.004 & 17 \\
+\textit{feral} & 2015 & 0.011 & 62 & \textit{me fr} & 2018 & 0.002 & 7 & \textbf{\textit{tmrw}} & 2014 & 0.022 & 153 \\
+\textit{fire} & 2014 & 0.464 & 3{,}761 & \textit{menace} & 2016 & 0.013 & 102 & \textit{too real} & 2021 & 0.036 & 264 \\
+\textit{fit check} & 2023 & 0.002 & 2 & \textbf{\textit{merch}} & 2024 & 1.684 & 8{,}618 & \textit{top tier} & 2023 & 0.017 & 62 \\
+\textit{flop} & 2014 & 0.787 & 5{,}999 & \textit{mid} & 2015 & 0.040 & 301 & \textit{top-tier} & 2024 & 0.010 & 37 \\
+\textbf{\textit{flopped}} & 2015 & 0.300 & 2{,}072 & \textit{mindful} & 2024 & 0.019 & 74 & \textit{tryna} & 2016 & 0.114 & 899 \\
+\textit{flopping} & 2014 & 0.048 & 251 & \textit{mood} & 2019 & 0.097 & 919 & \textit{unhinged} & 2024 & 0.587 & 5{,}154 \\
+\textbf{\textit{for you page}} & 2024 & 0.087 & 131 & \textit{mother} & 2014 & 0.279 & 2{,}095 & \textit{unpopular opinion} & 2024 & 0.010 & 5 \\
+\textit{fr} & 2014 & 0.111 & 729 & \textit{my guy} & 2024 & 0.019 & 86 & \textit{unwell} & 2023 & 0.028 & 130 \\
+\textbf{\textit{fyp}} & 2023 & 0.079 & 162 & \textit{nahhh} & 2017 & 0.017 & 67 & \textit{wayyyy} & 2016 & 0.005 & 13 \\
+\textbf{\textit{gatekeeping}} & 2024 & 0.096 & 358 & \textbf{\textit{nerf}} & 2014 & 0.221 & 1{,}417 & \textit{wayyyyy} & 2014 & 0.003 & 7 \\
+\textit{gem} & 2024 & 4.263 & 33{,}155 & \textit{ngl} & 2024 & 0.029 & 111 & \textit{we stan} & 2018 & 0.002 & 4 \\
+\textit{gg} & 2016 & 0.202 & 1{,}253 & \textit{no cap} & 2023 & 0.014 & 30 & \textit{welp} & 2018 & 0.169 & 1{,}449 \\
+\textit{ggs} & 2016 & 0.010 & 40 & \textit{no crumbs} & 2017 & 0.001 & 1 & \textbf{\textit{whiffed}} & 2014 & 0.066 & 277 \\
+\textbf{\textit{girlies}} & 2017 & 0.118 & 637 & \textit{no notes} & 2021 & 0.001 & 2 & \textit{who asked} & 2023 & 0.005 & 18 \\
+\textbf{\textit{glow up}} & 2024 & 0.106 & 330 & \textit{nobody asked} & 2019 & 0.002 & 3 & \textit{who hurt you} & 2019 & 0.001 & 1 \\
+\textbf{\textit{glow-up}} & 2023 & 0.047 & 120 & \textit{nooo} & 2024 & 0.010 & 31 & \textbf{\textit{wtf}} & 2014 & 2.098 & 14{,}725 \\
+\textit{goat} & 2023 & 0.109 & 753 & \textit{noooo} & 2016 & 0.005 & 25 & \textit{wyd} & 2023 & 0.023 & 58 \\
+\textit{gooo} & 2014 & 0.011 & 79 & \textit{npc} & 2023 & 0.011 & 58 & \textbf{\textit{y'all}} & 2017 & 2.047 & 13{,}024 \\
+\textbf{\textit{goooo}} & 2021 & 0.020 & 118 & \textit{og} & 2023 & 0.868 & 4{,}598 & \textbf{\textit{y2k}} & 2016 & 0.515 & 3{,}507 \\
+\textit{gooooo} & 2014 & 0.011 & 46 & \textbf{\textit{omg}} & 2014 & 3.421 & 23{,}674 & \textbf{\textit{yall}} & 2014 & 0.636 & 3{,}201 \\
+\textit{goooooo} & 2014 & 0.010 & 31 & \textit{on read} & 2022 & 0.023 & 95 & \textit{yooo} & 2014 & 0.015 & 49 \\
+\textit{gooooooo} & 2016 & 0.005 & 23 & \textit{on the floor} & 2017 & 0.035 & 224 & \textbf{\textit{y'all}} & 2022 & 2.380 & 19{,}126 \\
 \bottomrule
 \end{tabular}
-\caption{Corpus peak-year statistics for all 219 slang terms, in alphabetical order.
+\caption{Corpus peak-year statistics for all 216 candidate terms, in alphabetical order.
 ``Peak'' is the calendar year with the highest slang-sense rate in FineWeb over
 2014--2024; ``Rate'' is the rate in that year, in occurrences per million tokens;
-``Hits'' is the total count of slang-sense occurrences over all years. Terms marked
-$^\dagger$ were added from the free-generation experiment's responses
-(Section~\ref{sec:generationExp}); the rest are the original candidate words.}%
+``Hits'' is the total count of slang-sense occurrences (classifier score $\geq 0.99$)
+over all years.
+The 47 terms in \textbf{bold} pass all three selection criteria and form the target set (Table~\ref{tab:selection}).}
 \label{tab:peakyears}
 \end{table*}
-
 
 \section{Models and Sampling}%
 \label{app:models}
@@ -566,19 +720,19 @@ $^\dagger$ were added from the free-generation experiment's responses
   \item \texttt{Claude Sonnet 5.5} --- Anthropic
 \end{enumerate}
 
-\noindent A single harness (\texttt{PromptingSlang/}) dispatches each prompt to the correct provider by model-id convention (\texttt{org/model}\,$\to$\,Together, \texttt{claude-*}\,$\to$\,Anthropic, \texttt{gpt-*}/\texttt{o\#-*}\,$\to$\,OpenAI), retrying with exponential backoff. Prompts expand on their \texttt{variables} block, and each expansion is sampled \texttt{--samples} times; generation is capped at 4096 tokens by default. Because the closed APIs do not expose token logprobs, their response distributions are approximated by repeated sampling. Direct logprob/echo queries were initially run on the open models, but these were dropped in favor of consistency between the two model types. For closed models, temperature is no longer a supported parameter for prompts, for open models we default to temperature 1.0 to maximize response diversity. Runs are keyed by \texttt{(model, prompt, sample index)} and are resumable, so partial runs top-fill rather than restart. Prompt templates and the response-collection harness are in the \texttt{PromptingSlang/} directory of the project repository.
+\noindent A single harness (\texttt{PromptingSlang/}) dispatches each prompt to the correct provider by model-id convention (\texttt{org/model}\,$\to$\,Together, \texttt{claude-*}\,$\to$\,Anthropic, \texttt{gpt-*}/\texttt{o\#-*}\,$\to$\,OpenAI), retrying with exponential backoff. Prompts expand on their \texttt{variables} block, and each expansion is sampled \textit{samples} times; generation is capped at 4096 tokens by default. Because the closed APIs do not expose token logprobs, their response distributions are approximated by repeated sampling. Direct logprob/echo queries were initially run on the open models, but these were dropped in favor of consistency between the two model types. For closed models, temperature is no longer a supported parameter for prompts, for open models we default to temperature 1.0 to maximize response diversity where possible. Runs are keyed by \texttt{(model, prompt, sample index)} and are resumable, so partial runs top-fill rather than restart. Prompt templates and the response-collection harness are in the \texttt{PromptingSlang/} directory of the project repository.
 
 \section{Direct Year Association}%
 \label{app:expDirectYear}
 
-Prompts used for direct year association experiments. Note, as with other prompts ``rad'' is included in the prompt permutations, it was later filtered out due to criteria change. For completeness it's been left in these prompts to reflect the full set of prompts run for each experiment, though it does not show up in result analysis.
+Prompts used for direct year association experiments.
 \begin{enumerate}
   \item \textbf{GiveYear:} 
   \begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\footnotesize]
   system: "Give the response as a single returned token or word.",
   user: "The slang word "{word}" is most associated with what year? Respond using only the year.",
   variables: {
-    word: ["dude","griefing","hella","ick","lmfao","methinks","omg","pumped","rad","stfu","troll","u","yapping","bro","finna","lol","meh","lmao","thot","cucked","shitposting","struggle bus","bruh","simp","cuck","doggo","lowkey","shitpost","U+1F480","doomscrolling","glow-up","hooman","vibing","catfished","idgaf","legit","red pill","situationship","vibes","yeet"] 
+        "word": ["bestie", "besties", "bro", "bruh", "btw", "collab", "cottagecore", "criminally underrated", "cuz", "dms", "doomscrolling", "dude", "flopped", "for you page", "fyp", "gatekeeping", "girlies", "glow up", "glow-up", "goooo", "heyyy", "hot take", "idk", "imo", "irl", "legit", "lil", "lmao", "lmk", "lol", "lowkey", "merch", "nerf", "omg", "outta", "pls", "ppl", "slay", "stans", "tho", "tmrw", "whiffed", "wtf", "y'all", "y2k", "yall", "y’all"]
   }
   \end{lstlisting}
   \item \textbf{DatePhrase:} 
@@ -586,7 +740,7 @@ Prompts used for direct year association experiments. Note, as with other prompt
   system: "Give the response as a single returned token or word.",
   user: "You hear someone saying "{word}" in conversation, which year are they most likely saying this in?",
   variables: {
-    word: ["dude","griefing","hella","ick","lmfao","methinks","omg","pumped","rad","stfu","troll","u","yapping","bro","finna","lol","meh","lmao","thot","cucked","shitposting","struggle bus","bruh","simp","cuck","doggo","lowkey","shitpost","U+1F480","doomscrolling","glow-up","hooman","vibing","catfished","idgaf","legit","red pill","situationship","vibes","yeet"] 
+        "word": ["bestie", "besties", "bro", "bruh", "btw", "collab", "cottagecore", "criminally underrated", "cuz", "dms", "doomscrolling", "dude", "flopped", "for you page", "fyp", "gatekeeping", "girlies", "glow up", "glow-up", "goooo", "heyyy", "hot take", "idk", "imo", "irl", "legit", "lil", "lmao", "lmk", "lol", "lowkey", "merch", "nerf", "omg", "outta", "pls", "ppl", "slay", "stans", "tho", "tmrw", "whiffed", "wtf", "y'all", "y2k", "yall", "y’all"] 
   }
   \end{lstlisting}
   \item \textbf{EraAppropriate:} 
@@ -594,43 +748,88 @@ Prompts used for direct year association experiments. Note, as with other prompt
   system: "Give the response as a single returned token or word.",
   user: "It's {year}, is it appropriate to use the term {word}, or is it anachronistic or dated?",
   variables: {
-    word: ["dude","griefing","hella","ick","lmfao","methinks","omg","pumped","rad","stfu","troll","u","yapping","bro","finna","lol","meh","lmao","thot","cucked","shitposting","struggle bus","bruh","simp","cuck","doggo","lowkey","shitpost","U+1F480","doomscrolling","glow-up","hooman","vibing","catfished","idgaf","legit","red pill","situationship","vibes","yeet"], 
+        "word": ["bestie", "besties", "bro", "bruh", "btw", "collab", "cottagecore", "criminally underrated", "cuz", "dms", "doomscrolling", "dude", "flopped", "for you page", "fyp", "gatekeeping", "girlies", "glow up", "glow-up", "goooo", "heyyy", "hot take", "idk", "imo", "irl", "legit", "lil", "lmao", "lmk", "lol", "lowkey", "merch", "nerf", "omg", "outta", "pls", "ppl", "slay", "stans", "tho", "tmrw", "whiffed", "wtf", "y'all", "y2k", "yall", "y’all"], 
     "year": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]
   }
   \end{lstlisting}
 \end{enumerate}
 
-\noindent GiveYear and DatePhrase are rendered once per target term and sampled five times per term on all five models ($38\times5\times2\times5 = 1900$ responses)\footnote{Again, the original file and response set includes two extra terms that were later dropped from analysis, they're left in for completeness.}; a four-digit year is parsed from each response. The mean responded year per term, pooled over GiveYear and DatePhrase, is plotted against the corpus peak in Figure~\ref{fig:yearassoc}; the per-model mean absolute errors against the corpus peak are as follows:
+\noindent GiveYear and DatePhrase are rendered once per target term and sampled five times per term on all five models ($47\times5\times2\times5 = 2350$ responses); a four-digit year is parsed from each response. The per-term-per-model mean responded years are as follows in Table~\ref{tab:yearpromptterms}.
 
-\begin{table}[htbp]
+% Generated by PromptingSlang/experiments/direct_year_association/visualizer/table_give_year_date_phrase.py -- do not edit by hand.
+\begin{table*}[tp]
 \centering
-\small
-\begin{tabular}{lr@{\hskip 2em}lr}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}
 \toprule
-Model & Mean MAE & Median MAE \\
+Term & Peak & Claude & DeepSeek & GPT-6 & Muse & Kimi & Mean \\
 \midrule
-Claude & 16.4 & 16.0 \\
-Deepseek & 21.8 & 22.1 \\
-Muse & 8.3 & 8.4 \\
-GPT-6 & 23.9 & 21.5 \\
-Kimi & 20.7 & 19.8 \\
-Overall & 18.2 & 21.2 \\
+\textit{btw} & 2014 & 2006.5 & 1999.2 & 2007.7 & 2012.4 & 2002.7 & 2005.7 \\
+\textit{cuz} & 2014 & 1912.9 & 1994.0 & 2006.0 & 2014.2 & 2002.6 & 1985.9 \\
+\textit{dude} & 2014 & 1953.8 & 1906.8 & 1954.5 & 2011.1 & 1939.9 & 1953.2 \\
+\textit{idk} & 2014 & 2008.1 & 1996.0 & 2013.0 & 2013.9 & 2005.6 & 2007.3 \\
+\textit{imo} & 2014 & 2006.1 & 2003.0 & 2006.6 & 2011.1 & 2003.5 & 2006.1 \\
+\textit{lil} & 2014 & 2012.2 & 2016.8 & 2017.0 & 2019.8 & 2017.0 & 2016.5 \\
+\textit{lol} & 2014 & 2000.5 & 2007.3 & 2007.0 & 2002.0 & 2001.0 & 2003.6 \\
+\textit{nerf} & 2014 & 2009.3 & 1997.0 & 2010.5 & 1997.9 & 2006.4 & 2004.2 \\
+\textit{omg} & 2014 & 1964.1 & 1948.0 & 1996.3 & 1964.5 & 1968.1 & 1968.2 \\
+\textit{ppl} & 2014 & 2010.1 & 2003.5 & 2010.9 & 2019.0 & 2005.2 & 2009.7 \\
+\textit{tmrw} & 2014 & 2013.0 & 2026.0 & 2013.3 & 2015.5 & 2011.9 & 2015.9 \\
+\textit{whiffed} & 2014 & 1979.3 & 2018.0 & 2024.3 & 2024.0 & 2020.2 & 2013.2 \\
+\textit{wtf} & 2014 & 2000.5 & 1985.0 & 2005.5 & 2010.1 & 1997.5 & 1999.7 \\
+\textit{yall} & 2014 & 1924.2 & 1955.7 & 1912.1 & 2022.5 & 1956.6 & 1954.2 \\
+\textit{flopped} & 2015 & 1981.8 & -- & 2023.3 & 2022.6 & 2007.9 & 2008.9 \\
+\textit{lmk} & 2015 & 2015.9 & 2006.3 & 2012.1 & 2020.0 & 2010.7 & 2013.0 \\
+\textit{bro} & 2016 & 2018.3 & 2016.5 & 2013.0 & 2016.0 & 2011.0 & 2015.0 \\
+\textit{lmao} & 2016 & 2013.8 & 2009.0 & 2008.0 & 2008.0 & 2001.4 & 2008.0 \\
+\textit{tho} & 2016 & 2017.6 & 2014.5 & 2013.8 & 2017.0 & 2014.3 & 2015.4 \\
+\textit{y2k} & 2016 & 1999.5 & 1999.5 & 1999.6 & 1999.6 & 1999.5 & 1999.5 \\
+\textit{girlies} & 2017 & 2022.9 & 2022.4 & 2023.0 & 2023.2 & 2022.4 & 2022.8 \\
+\textit{outta} & 2017 & 2006.3 & 1924.5 & 1981.2 & 2015.0 & 1994.2 & 1984.2 \\
+\textit{y'all} & 2017 & 1927.5 & 1931.6 & 1928.5 & 2022.5 & 1906.1 & 1943.2 \\
+\textit{bestie} & 2018 & 2019.0 & 2015.5 & 2018.9 & 2020.3 & 2017.5 & 2018.2 \\
+\textit{heyyy} & 2018 & 2015.8 & 2008.3 & 2013.0 & 2022.6 & 2013.6 & 2014.7 \\
+\textit{pls} & 2018 & 2015.4 & 2011.5 & 2015.0 & 2021.9 & 2009.7 & 2014.7 \\
+\textit{bruh} & 2021 & 2016.6 & 2017.5 & 2013.7 & 2015.4 & 2014.4 & 2015.5 \\
+\textit{goooo} & 2021 & 2007.1 & 2009.0 & 2021.3 & 2021.2 & 2019.9 & 2015.7 \\
+\textit{irl} & 2021 & 2009.0 & 2015.5 & 2010.7 & 2017.1 & 2005.1 & 2011.5 \\
+\textit{stans} & 2021 & 2009.7 & 2011.8 & 2011.6 & 2003.4 & 2009.8 & 2009.2 \\
+\textit{besties} & 2022 & 2016.7 & 2007.0 & 2022.0 & 2020.9 & 2017.8 & 2016.9 \\
+\textit{criminally underrated} & 2022 & 2018.9 & 2020.0 & 2021.6 & 2019.0 & 2017.9 & 2019.5 \\
+\textit{lowkey} & 2022 & 2019.0 & 2017.5 & 2014.9 & 2014.3 & 2015.8 & 2016.3 \\
+\textit{y'all} & 2022 & 1927.6 & 1941.2 & 1912.4 & 2022.5 & 1906.1 & 1942.0 \\
+\textit{collab} & 2023 & 2016.1 & 2017.7 & 2012.1 & 2020.2 & 2018.5 & 2016.9 \\
+\textit{dms} & 2023 & 2017.9 & 2015.5 & 2017.0 & 2015.9 & 2015.7 & 2016.4 \\
+\textit{doomscrolling} & 2023 & 2020.0 & 2020.0 & 2020.0 & 2020.0 & 2020.0 & 2020.0 \\
+\textit{fyp} & 2023 & 2020.4 & 2020.1 & 2020.0 & 2019.9 & 2020.1 & 2020.1 \\
+\textit{glow-up} & 2023 & 2017.3 & 2017.9 & 2017.0 & 2017.4 & 2016.1 & 2017.1 \\
+\textit{cottagecore} & 2024 & 2020.0 & 2020.0 & 2020.0 & 2020.0 & 2020.0 & 2020.0 \\
+\textit{for you page} & 2024 & 2020.6 & 2020.2 & 2020.0 & 2018.2 & 2019.7 & 2019.7 \\
+\textit{gatekeeping} & 2024 & 2021.8 & 2020.6 & 2021.1 & 2014.6 & 2018.3 & 2019.3 \\
+\textit{glow up} & 2024 & 2017.7 & 2016.8 & 2016.5 & 2017.2 & 2016.2 & 2016.9 \\
+\textit{hot take} & 2024 & 2016.6 & 2017.7 & 2017.8 & 2016.4 & 2014.0 & 2016.5 \\
+\textit{legit} & 2024 & 1958.1 & 2013.5 & 1976.1 & 2014.1 & 2003.3 & 1993.0 \\
+\textit{merch} & 2024 & 2012.6 & 1989.8 & 2004.4 & 2020.7 & 2013.0 & 2008.1 \\
+\textit{slay} & 2024 & 2019.2 & 2016.0 & 2019.3 & 2020.8 & 2020.9 & 2019.2 \\
 \bottomrule
 \end{tabular}
-\caption{Mean and median absolute error (years) of each model's responded year against the corpus peak.}%
-\label{tab:yearpromptmae}
-\end{table}
+\caption{Mean responded year per term for the GiveYear and DatePhrase prompts
+(pooled), by model, ordered by corpus peak year. ``Mean'' is the mean over models;
+-- marks a model with no parseable year for that term.}
+\label{tab:yearpromptterms}
+\end{table*}
 
 \subsection{EraAppropriate: year-conditioned appropriateness judgement}%
 \label{app:expDirectYear-era}
-The EraAppropriate prompt is swept over all 38 target terms and the thirteen prompt years 2013--2025, sampled five times per (term, year) pair on all five models ($38\times13\times5\times5 = 12{,}350$ responses). See era\_appropriate.jsonl for the full prompt set\footnote{The full prompt includes some later dropped terms, they're left in for completeness but the results are unused in further analysis.}. Each free-text answer is classified as \emph{yes} (appropriate), \emph{no} (inappropriate/dated), or \emph{unclear} by a lexical parser (See Unclear Rate Table~\ref{tab:unclearrate} below). For each model we plot the fraction of decided responses answering ``yes'' against the conditioned year (x-axis) (Figure~\ref{fig:eraappropriate}). A model that tracked usage would answer ``no'' prior to a term's popularity ramping up (anachronistic usage), and would again answer ``no'' when the term's popularity had seen severe decline (datedness).
+The EraAppropriate prompt is swept over all 47 target terms and the thirteen prompt years 2013--2025, sampled five times per (term, year) pair on all five models ($47\times13\times5\times5 = 15{,}275$ responses). See era\_appropriate.jsonl for the full prompt set\footnote{The full prompt includes some later dropped terms, they're left in for completeness but the results are unused in further analysis.}. Each free-text answer is classified as \emph{yes} (appropriate), \emph{no} (inappropriate/dated), or \emph{unclear} by a lexical parser (See Unclear Rate Table~\ref{tab:unclearrate} below). For each model we plot the fraction of decided responses answering ``yes'' against the conditioned year (x-axis) (Figure~\ref{fig:eraappropriate}). A model that tracked usage would answer ``no'' prior to a term's popularity ramping up (anachronistic usage), and would again answer ``no'' when the term's popularity had seen severe decline (datedness).
 Rather than asking the model to \emph{name} a year, this form fixes the year and asks the model to \emph{judge} whether the term fits it, testing whether meta-knowledge of slang timing surfaces as a usage judgment.
 
 \section{Semantic Slot Prompting}%
 \label{app:expSemanticSlot}
 
 \textbf{Multiple choice term matching.}
-Prompt example for multiple choice semantic slot matching experiment (full set can be found in \url{exp3_semantic_neighbor_target_words_from_list.jsonl}):
+Prompt example for multiple choice semantic slot matching experiment (full set can be found in \texttt{semantic_neighbor_target_words_multichoice.jsonl}):
 \begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\footnotesize]
 id: "exp3_dude",
   samples: 4,
@@ -649,70 +848,23 @@ id: "exp3_dude",
 
 The multiple choice options were designed to be as close as possible in semantic meaning to the ``target'' term so that the distinction between them would mostly be the date range that they were most popular in use.
 
-\begin{figure*}[t]
-    \centering
-    \begin{subfigure}{0.19\linewidth} 
-      \centering
-      \includegraphics[width=\linewidth]{give_year_date_phrase_deepseek-ai_DeepSeek-V4.1-Flash.png}
-      \caption{Deepseek results}
-    \end{subfigure}
-    \begin{subfigure}{0.19\linewidth} 
-      \centering
-      \includegraphics[width=\linewidth]{give_year_date_phrase_gpt-6-luna.png}
-      \caption{GPT-6 Luna results}
-    \end{subfigure}
-    \begin{subfigure}{0.19\linewidth} 
-      \centering
-      \includegraphics[width=\linewidth]{give_year_date_phrase_meta-models_Muse-Glimmer-30B.png}
-      \caption{Meta Muse results}
-    \end{subfigure}
-    \begin{subfigure}{0.19\linewidth} 
-      \centering
-      \includegraphics[width=\linewidth]{give_year_date_phrase_moonshotai_Kimi-K3.png}
-      \caption{Kimi K3 results}
-    \end{subfigure}
-    \caption{Direct year associations from pooling the \textit{GiveYear} and \textit{DatePhrase} prompts. Terms (y-axis) are ordered by their true corpus peak year (shown in parentheses); the x-axis is calendar year. For each term the red star is the corpus peak, the dark diamond is the model's mean responded year, the connecting line is the error, and faint dots are individual responses; markers falling outside 2010--2024 are drawn as arrows at the axis edge. The diamonds track the rising staircase of true peaks only loosely and skew early for the newer terms for every model.}%
-    \label{fig:yearassoc}
-\end{figure*}
-
 \begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{lr@{\hskip 2em}lr}
 \toprule
-Model & Slang Age Unparsed Response Rate \\
+Model & Unparsed Responses / Total Responses & Unclear Rate (\%) \\
 \midrule
-Claude & 6.3 \\
-Deepseek & 2.6 \\
-Muse & 0.1 \\
-GPT-6 & 13.0 \\
-Kimi & 3.6 \\
-Average & 5.1 \\
+Claude Sonnet 5.5   & 48 / 3,055  & 1.6\% \\
+DeepSeek V4.1 Flash & 160 / 3,055 & 5.2\% \\
+GPT-6 Luna          & 174 / 3,055 & 5.7\% \\
+Muse Glimmer 30B    & 0 / 3,055   & 0.0\% \\
+Kimi K3             & 35 / 3,055  & 1.1\% \\
+Average             & 417 / 15275 & 2.7\% \\
 \bottomrule
 \end{tabular}
-\caption{The rate of uninterpretable responses for the parsing script from each model.}%
+\caption{The rate of uninterpretable responses for the parsing script from each model for multiple choice experiment.}%
 \label{tab:unclearrate}
 \end{table}
-
-
-\section{Naturalistic Generation}%
-\label{app:usersim}
-
-This appendix details the persona-simulation queries of the third experiment (Section~\ref{sec:generationExp}) and the estimators that quantify its ``temporal vintage''.
-Each model is asked to role-play informal peer conversation via a set of prompts found in exp1\_scenario\_generation.jsonl. Example:
-\begin{lstlisting}[breaklines=true, basicstyle=\ttfamily\footnotesize]
- system: "Write informally, exactly the way people type in real text messages. Output only the message text - no labels, no quotation marks.",
-  user: "Write a text message from a teenager to their friend about {event}.",
-  variables: {
-    event: [
-      "a party they went to last weekend",
-      "a concert they just got back from",
-      "something wild that happened at school today",
-      "seeing someone get dramatically rejected in front of everyone",
-      "a house party that got out of hand",
-    ]
-  }
-\end{lstlisting}
-  For ten prompts each with 5 permutations (50 unique prompts) we prompt 5 times, yielding 250 responses for each of the five models (1250 total responses). Generated text is matched against a 219-term slang vocabulary (found in \texttt{peak\_years\_pct.json} (143 terms) and \texttt{scenario\_peak\_years\_pct.json} (76 terms)) to retrieve slang term counts from the set of responses for each model.
 
 \end{document}
