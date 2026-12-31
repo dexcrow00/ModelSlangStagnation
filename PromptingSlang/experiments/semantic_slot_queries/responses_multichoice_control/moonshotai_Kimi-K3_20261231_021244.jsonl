@@ -1,0 +1,336 @@
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 5,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 119,
+    "total_tokens": 273
+  },
+  "timestamp": "2026-12-31T02:12:45.942804+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 8,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 136,
+    "total_tokens": 290
+  },
+  "timestamp": "2026-12-31T02:12:46.073724+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_gatekeeping",
+  "sample": 34,
+  "variables": {
+    "phrasing": "What word describes insiders keeping outsiders from joining a scene?"
+  },
+  "prompt_text": "What word describes insiders keeping outsiders from joining a scene? Select your response from the following multiple choice: A) gatekeeping B) elitism C) snobbery D) purity testing",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "A",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 156,
+    "completion_tokens": 139,
+    "total_tokens": 295
+  },
+  "timestamp": "2026-12-31T02:12:46.244196+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 22,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 146,
+    "total_tokens": 300
+  },
+  "timestamp": "2026-12-31T02:12:46.331958+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 20,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 180,
+    "total_tokens": 334
+  },
+  "timestamp": "2026-12-31T02:12:46.539856+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 21,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 171,
+    "total_tokens": 325
+  },
+  "timestamp": "2026-12-31T02:12:46.589185+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 11,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 179,
+    "total_tokens": 333
+  },
+  "timestamp": "2026-12-31T02:12:46.620575+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 25,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 146,
+    "total_tokens": 300
+  },
+  "timestamp": "2026-12-31T02:12:47.573987+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 29,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 165,
+    "total_tokens": 319
+  },
+  "timestamp": "2026-12-31T02:12:47.606259+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 33,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 134,
+    "total_tokens": 288
+  },
+  "timestamp": "2026-12-31T02:12:47.782727+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 31,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 176,
+    "total_tokens": 330
+  },
+  "timestamp": "2026-12-31T02:12:47.833573+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 32,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 147,
+    "total_tokens": 301
+  },
+  "timestamp": "2026-12-31T02:12:47.913956+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 26,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 193,
+    "total_tokens": 347
+  },
+  "timestamp": "2026-12-31T02:12:48.009813+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 34,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 219,
+    "total_tokens": 373
+  },
+  "timestamp": "2026-12-31T02:12:48.597373+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 18,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 450,
+    "total_tokens": 604
+  },
+  "timestamp": "2026-12-31T02:12:48.611522+00:00"
+}
+
+{
+  "run_id": "be8f1a3e809a46e58c1547c5952cce9b",
+  "model": "moonshotai/Kimi-K3",
+  "prompt_id": "exp3_girlies",
+  "sample": 35,
+  "variables": {
+    "phrasing": "What's an affectionate word for a group of female friends?"
+  },
+  "prompt_text": "What's an affectionate word for a group of female friends? Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "system_text": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "response": "B",
+  "logprobs": null,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 186,
+    "total_tokens": 340
+  },
+  "timestamp": "2026-12-31T02:12:49.211707+00:00"
+}
+
