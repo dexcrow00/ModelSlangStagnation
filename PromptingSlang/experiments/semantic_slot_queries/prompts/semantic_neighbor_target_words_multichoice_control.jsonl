@@ -1,0 +1,629 @@
+{
+  "id": "exp3_dude",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) dude B) bro C) fam D) bruh",
+  "variables": {
+    "phrasing": [
+      "What's a word for addressing a male friend or acquaintance in conversation?",
+      "Give me the term people use to address another young man in conversation.",
+      "What word is used to address a male peer?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_omg",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) shook B) whoa C) omg D) sheesh",
+  "variables": {
+    "phrasing": [
+      "What's a short expression of surprise or astonishment?",
+      "Give me a reaction to being startled or amazed.",
+      "What do people write online to react to something surprising or unbelievable?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_bro",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) dude B) bro C) homie D) fam",
+  "variables": {
+    "phrasing": [
+      "What's a word men use to address a close male friend?",
+      "Give me the term for a close male friend, especially between young men.",
+      "What short term do people use to greet a male friend?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_lol",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) haha B) lmao C) xD D) lol",
+  "variables": {
+    "phrasing": [
+      "What's a way, using text, people might show that something made them laugh?",
+      "Give me the short response someone adds to a message to indicate they're laughing.",
+      "What phrase do people use online to react to something funny?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_lmao",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) haha B) lmao C) rofl D) lol",
+  "variables": {
+    "phrasing": [
+      "What's a way of indicating that something is very funny?",
+      "Give me a way of indicating that something is intended to be unserious.",
+      "What do people type online to react to something absolutely hilarious?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_bruh",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) smh B) ugh C) bruh D) welp",
+  "variables": {
+    "phrasing": [
+      "What's a word people say to express disbelief or exasperation at something someone did?",
+      "Give me the one-word reaction to something foolish or disappointing.",
+      "What word expresses exasperated disbelief?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_lowkey",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) on the down low B) ngl C) lowkey D) kinda",
+  "variables": {
+    "phrasing": [
+      "What's a word meaning you feel something subtly or secretly, not openly?",
+      "Give me the term for admitting something quietly or to a mild degree.",
+      "What is an adverb you would use to soften an adjective?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_doomscrolling",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) lurking B) doomscrolling C) channel surfing D) rabbit-holing",
+  "variables": {
+    "phrasing": [
+      "What's a word for compulsively reading a stream of negative news online?",
+      "Give me the term for spending excessive time consuming distressing content on social media.",
+      "What word describes being unable to stop browsing upsetting headlines?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_glow_up",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) makeover B) level up C) glow-up D) blossomed",
+  "variables": {
+    "phrasing": [
+      "What's a phrase for a dramatic positive transformation in someone's appearance or style over time?",
+      "Give me the term for when someone goes from plain-looking to strikingly attractive.",
+      "What word describes a major improvement in how good someone looks?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_legit",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) for real B) no cap C) on god D) legit",
+  "variables": {
+    "phrasing": [
+      "What's a word meaning something is genuine or real?",
+      "Give me the term people use to say something is authentic.",
+      "What is a word used for emphasis that something is true?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_bestie",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) bestie B) bff C) homegirl D) ride or die",
+  "variables": {
+    "phrasing": [
+      "What's an affectionate word for your closest friend?",
+      "Give me the term people use for their number-one best friend.",
+      "What word do people call the friend they're closest to?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_btw",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) btw B) ps C) fyi D) oh also",
+  "variables": {
+    "phrasing": [
+      "What's a short way of introducing an incidental remark in a message?",
+      "Give me the term people type before adding a side note to what they were saying.",
+      "What do people write online to tack on an unrelated aside?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_collab",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) team-up B) feat C) crossover D) collab",
+  "variables": {
+    "phrasing": [
+      "What's a word for a joint project between two creators or artists?",
+      "Give me the term for when two musicians, brands or influencers work on something together.",
+      "What word describes a creative partnership released under both names?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_cottagecore",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) cottagecore B) shabby chic C) boho D) hygge",
+  "variables": {
+    "phrasing": [
+      "What's a word for an aesthetic that romanticizes simple rural life, baking and wildflowers?",
+      "Give me the term for a style built around pastoral imagery, prairie dresses and countryside living.",
+      "What word describes an idealized cozy, farm-and-garden lifestyle aesthetic?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_criminally_underrated",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) slept on B) a hidden gem C) overlooked D) criminally underrated",
+  "variables": {
+    "phrasing": [
+      "What's a phrase for something that deserves far more recognition than it gets?",
+      "Give me the expression people use to praise a film, album or player that never got its due.",
+      "What do people say about a work they think is unfairly ignored?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_cuz",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) bc B) cuz C) cos D) since",
+  "variables": {
+    "phrasing": [
+      "What's a casual word for 'because' in a text message?",
+      "Give me the short informal word people use to give a reason in conversation.",
+      "What do people type instead of writing out 'because'?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_dms",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) PMs B) DMs C) inbox D) texts",
+  "variables": {
+    "phrasing": [
+      "What's a word for private messages sent on a social media platform?",
+      "Give me the term for the one-to-one messages people send each other on Instagram or Twitter.",
+      "What do people call the private chat where they message someone directly online?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_fyp",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) timeline B) explore page C) fyp D) news feed",
+  "variables": {
+    "phrasing": [
+      "What's a word for the personalized, algorithm-driven feed on a short-video app?",
+      "Give me the term for the page of recommended videos an app curates for each user.",
+      "What do people call the feed where an app serves them content it thinks they'll like?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_flopped",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) bombed B) tanked C) fizzled D) flopped",
+  "variables": {
+    "phrasing": [
+      "What's a word for when a movie, album or product failed badly?",
+      "Give me the term for something that was heavily hyped but performed poorly.",
+      "What word describes a release that was a commercial failure?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_gatekeeping",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) gatekeeping B) elitism C) snobbery D) purity testing",
+  "variables": {
+    "phrasing": [
+      "What's a word for excluding newcomers from a hobby or fandom by deciding who counts as a 'real' fan?",
+      "Give me the term for when people police who is allowed to belong to a community or interest.",
+      "What word describes insiders keeping outsiders from joining a scene?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_girlies",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) gals B) girlies C) ladies D) gurls",
+  "variables": {
+    "phrasing": [
+      "What's an affectionate word for a group of female friends?",
+      "Give me the term people use to address or describe their circle of girlfriends.",
+      "What word do people use for 'the girls' they hang out with?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_goooo",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) woooo B) yesss C) goooo D) hooray",
+  "variables": {
+    "phrasing": [
+      "What's a stretched-out cheer people type when hyped about a win?",
+      "Give me the elongated exclamation fans shout to cheer their team on.",
+      "What do people write online, with extra letters, to show excitement about a victory?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_heyyy",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) hiya B) hiii C) hellooo D) heyyy",
+  "variables": {
+    "phrasing": [
+      "What's a drawn-out, friendly or flirty greeting to open a message?",
+      "Give me the greeting people type with extra letters to sound warm or playful.",
+      "What do people write to say hello in a casual, enthusiastic way?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_hot_take",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) hot take B) unpopular opinion C) spicy opinion D) contrarian view",
+  "variables": {
+    "phrasing": [
+      "What's a phrase for a deliberately provocative or controversial opinion?",
+      "Give me the term for a bold opinion stated to stir up debate.",
+      "What do people call a quick, contentious opinion on a current topic?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_idk",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) dunno B) idk C) no idea D) beats me",
+  "variables": {
+    "phrasing": [
+      "What's a short way of saying you don't know the answer?",
+      "Give me the term people reply with when they have no clue.",
+      "What do people type when they aren't sure about something?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_imo",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) imho B) tbh C) imo D) fwiw",
+  "variables": {
+    "phrasing": [
+      "What's a short abbreviation used to flag that something is just your opinion?",
+      "Give me the term people type before sharing their personal view.",
+      "What do people write online to introduce what they think?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_irl",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) afk B) offline C) in person D) irl",
+  "variables": {
+    "phrasing": [
+      "What's a term for meeting or doing something in the physical world rather than online?",
+      "Give me the expression people use to contrast real life with the internet.",
+      "What do people say when they mean face-to-face, not on a screen?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_lil",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) lil B) smol C) tiny D) itty-bitty",
+  "variables": {
+    "phrasing": [
+      "What's a casual, affectionate word for 'little'?",
+      "Give me the term people use to describe something small and cute.",
+      "What word do people use in place of 'small' in an endearing way?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_lmk",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) hmu B) lmk C) ttyl D) keep me posted",
+  "variables": {
+    "phrasing": [
+      "What's a short way of asking someone to tell you their answer or decision later?",
+      "Give me the term people type to ask a friend to update them.",
+      "What do people write at the end of a message to ask for a reply when they know?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_merch",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) swag B) gear C) merch D) memorabilia",
+  "variables": {
+    "phrasing": [
+      "What's a word for branded products like shirts and hoodies sold by a band or creator?",
+      "Give me the term for the official goods fans buy to support an artist or channel.",
+      "What do people call the t-shirts, mugs and posters sold at a concert or online store?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_nerf",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) patch B) debuff C) downgrade D) nerf",
+  "variables": {
+    "phrasing": [
+      "What's a word for when a game's developers weaken an overpowered character or weapon?",
+      "Give me the term gamers use when an update reduces something's strength.",
+      "What word describes making a game item less powerful for balance?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_outta",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) outta B) out of C) off of D) away from",
+  "variables": {
+    "phrasing": [
+      "Complete the phrase for telling someone to leave: 'Get ___ here!'",
+      "What's the way people say 'I'm ___ here' when they're leaving?",
+      "Fill in the blank in the dismissive phrase: 'Get that thing ___ my face.'"
+    ]
+  }
+}
+
+{
+  "id": "exp3_pls",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) plz B) pls C) pretty please D) plox",
+  "variables": {
+    "phrasing": [
+      "What's a short way of writing 'please' in a message?",
+      "Give me the term people type when making a quick request online.",
+      "What do people write to politely ask for something in a text?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_ppl",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) ppl B) peeps C) folks D) humans",
+  "variables": {
+    "phrasing": [
+      "What's a casual way of writing 'people' in a message?",
+      "Give me the short term people type to refer to people in general.",
+      "What word do people use online in place of 'people'?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_slay",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) kill it B) crush it C) serve D) slay",
+  "variables": {
+    "phrasing": [
+      "What's a word for doing something exceptionally well or looking amazing?",
+      "Give me the term people use to praise someone who totally nailed a look or performance.",
+      "What word describes absolutely dominating at something with style?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_stans",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) fanboys B) superfans C) stans D) groupies",
+  "variables": {
+    "phrasing": [
+      "What's a word for extremely devoted, sometimes obsessive fans of a celebrity?",
+      "Give me the term for the people who passionately defend and promote an artist online.",
+      "What do people call a fandom's most intense supporters?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_tho",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) though B) doe C) tho D) however",
+  "variables": {
+    "phrasing": [
+      "What's a casual word added at the end of a sentence to mean 'though'?",
+      "Give me the term people tack on to soften a contrast, as in 'it was good ___'.",
+      "What word do people type at the end of a message to add a 'but'?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_tmrw",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) tmrw B) tmr C) 2moro D) tomorrow",
+  "variables": {
+    "phrasing": [
+      "What's a short way of writing 'tomorrow' in a text message?",
+      "Give me the term people type when making plans for the next day.",
+      "What do people write to refer to the day after today?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_whiffed",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) flubbed B) whiffed C) botched D) choked",
+  "variables": {
+    "phrasing": [
+      "What's a word for completely missing an attempt, like a swing or a shot?",
+      "Give me the term for failing badly at a chance you should have made.",
+      "What word describes totally missing your target?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_wtf",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) wth B) smh C) huh D) wtf",
+  "variables": {
+    "phrasing": [
+      "What's a short expression of shocked disbelief or confusion?",
+      "Give me the abbreviation people type when something is outrageous or makes no sense.",
+      "What do people write online to react to something bizarre?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_y'all",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) you guys B) y'all C) you all D) youse",
+  "variables": {
+    "phrasing": [
+      "What's a word for addressing a group of people at once?",
+      "Give me the term people use for the plural 'you' in casual speech.",
+      "What word do people use to speak to everyone in a group?"
+    ]
+  }
+}
+
+{
+  "id": "exp3_y2k",
+  "samples": 4,
+  "temperature": 1.0,
+  "system": "Respond with only a one letter answer to the multiple choice question, A, B, C, or D.",
+  "user": "{phrasing} Select your response from the following multiple choice: A) retro B) vintage C) y2k D) throwback",
+  "variables": {
+    "phrasing": [
+      "What's a word for a fashion aesthetic recalling the late 1990s and early 2000s?",
+      "Give me the term for a style built on butterfly clips, low-rise jeans and frosted lip gloss.",
+      "What word describes clothes and design that imitate turn-of-the-millennium trends?"
+    ]
+  }
+}
