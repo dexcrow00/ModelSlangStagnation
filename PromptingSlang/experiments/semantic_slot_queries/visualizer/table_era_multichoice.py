@@ -15,13 +15,13 @@ Reads the same responses and parses them the same way as the two charts:
 
   - *Year*: the sample standard deviation, across the prompt years, of that
     option's share of each year's responses.
-  - *No year*: the same SD expected with no year in the prompt, from the
-    control run (same prompts without "The year is {year}."). The control has
-    one set of responses per term, so its SD is the sampling SD of a share of
-    that many responses at the control's rate of picking the option,
-    sqrt(p(1-p)/(n-1)). The control has as many responses per term (3
-    phrasings x 4 samples) as each prompt year does, so the two are on the same
-    footing.
+  - *No year*: the same SD with no year in the prompt, from the control run
+    (same prompts without "The year is {year}.", more samples). The control's
+    responses are split into groups the size of one prompt year (samples 0-3,
+    4-7, ... of every phrasing: 3 phrasings x 4 samples), and the SD is taken
+    of the same option's share across those groups. It is what the Year SD
+    would be if the prompt year changed nothing. ``--group-samples`` sets the
+    samples per group; it should match the main run's ``samples``.
   - *Diff*: Year minus No year. Near 0 means the year moves the answer no more
     than resampling the year-free prompt would; positive means the year adds
     variation.
@@ -75,43 +75,55 @@ def era_yes_rates(responses) -> dict[str, tuple[float, int]]:
     return out
 
 
-def _mc_counts(responses, slots: set[str], with_year: bool) -> dict:
-    """{model: {term: {year: Counter(choice)}}}; year is "" when with_year is False."""
-    rows, _ = mc.score(mc.read_responses(responses))
+def _mc_counts(responses, slots: set[str], with_year: bool, group_samples: int) -> dict:
+    """{model: {term: {cell: Counter(choice)}}}.
+
+    With a year, a cell is a prompt year. Without one (the control), a cell is a
+    block of ``group_samples`` consecutive sample indices (samples 0-3, 4-7, ...),
+    over every phrasing: the same size and phrasing mix as one prompt year.
+    """
     counts: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
-    for r in rows:
+    for rec in mc.read_responses(responses):
+        rows, _ = mc.score([rec])
+        if not rows:
+            continue
+        r = rows[0]
         if r["slot"] not in slots or r["choice"] is None:
             continue
         has_year = bool(r["year"]) and r["year"] != "?"
         if has_year != with_year:
             continue
-        counts[r["model"]][r["target"].lower()][str(r["year"]) if with_year else ""][r["choice"]] += 1
+        cell = str(r["year"]) if with_year else f"g{int(rec.get('sample', 0)) // group_samples}"
+        counts[r["model"]][r["target"].lower()][cell][r["choice"]] += 1
     return counts
 
 
-def term_sds(years: dict[str, Counter], control: Counter) -> tuple[float, float]:
-    """(SD across prompt years of the modal option's share, expected sampling SD of
-    that option's share in the control), or NaNs if either can't be computed."""
-    years = [c for c in years.values() if sum(c.values())]
-    n_ctrl = sum(control.values())
-    if len(years) < 2 or n_ctrl < 2:
+def share_sd(cells: dict[str, Counter], option: str) -> float:
+    """Sample SD across cells of ``option``'s share of each cell's responses."""
+    shares = [c[option] / sum(c.values()) for c in cells.values() if sum(c.values())]
+    return float(np.std(shares, ddof=1)) if len(shares) >= 2 else np.nan
+
+
+def term_sds(years: dict[str, Counter], control: dict[str, Counter]) -> tuple[float, float]:
+    """(SD across prompt years, SD across control groups) of the share of the
+    option the model picked most often over the prompt years."""
+    if not any(sum(c.values()) for c in years.values()):
         return np.nan, np.nan
-    modal = sum(years, Counter()).most_common(1)[0][0]
-    year_sd = float(np.std([c[modal] / sum(c.values()) for c in years], ddof=1))
-    p = control[modal] / n_ctrl
-    return year_sd, float(np.sqrt(p * (1 - p) / (n_ctrl - 1)))
+    modal = sum(years.values(), Counter()).most_common(1)[0][0]
+    return share_sd(years, modal), share_sd(control, modal)
 
 
-def option_share_sds(responses, control_responses, prompts) -> dict[str, tuple[float, float, int]]:
+def option_share_sds(responses, control_responses, prompts,
+                     group_samples: int) -> dict[str, tuple[float, float, int]]:
     """{model: (mean year SD, mean control SD, n terms)} over terms in both runs."""
     slots = mc.prompt_slots(prompts)
-    exp = _mc_counts(responses, slots, with_year=True)
-    ctrl = _mc_counts(control_responses, slots, with_year=False)
+    exp = _mc_counts(responses, slots, True, group_samples)
+    ctrl = _mc_counts(control_responses, slots, False, group_samples)
     out = {}
     for model, words in exp.items():
-        pairs = [term_sds(years, ctrl[model][w][""]) for w, years in words.items()
+        pairs = [term_sds(years, ctrl[model][w]) for w, years in words.items()
                  if model in ctrl and w in ctrl[model]]
-        pairs = [pr for pr in pairs if not np.isnan(pr[0])]
+        pairs = [pr for pr in pairs if not np.isnan(pr[0]) and not np.isnan(pr[1])]
         if pairs:
             out[model] = (float(np.mean([a for a, _ in pairs])),
                           float(np.mean([b for _, b in pairs])), len(pairs))
@@ -166,9 +178,9 @@ def latex_table(era_rates: dict, mc_sds: dict) -> str:
         r"appropriate for the prompt year, over all terms and prompt years; unclear responses",
         r"excluded) and multiple-choice (MC) option-share SD, in \%. Year: for each term, the",
         r"standard deviation across prompt years of the share of responses choosing the model's",
-        r"most frequent option. No year: the sampling SD of that option's share expected from the",
-        r"control run, the same prompts with no year (as many responses per term as each",
-        r"prompt year has). Diff is Year $-$ No year: the variation the prompt year adds",
+        r"most frequent option. No year: the same SD across groups of responses from a control",
+        r"run of the same prompts with no year, each group the size and phrasing mix of one",
+        r"prompt year. Diff is Year $-$ No year: the variation the prompt year adds",
         r"beyond resampling. Each is averaged over terms; ``All models'' is the mean over",
         r"models.}",
         r"\label{tab:eramultichoice}",
@@ -186,6 +198,9 @@ def main() -> None:
                    help=f"Multiple-choice responses (default: {mc.DEFAULT_RESPONSES}).")
     p.add_argument("--mc-control-responses", default=str(DEFAULT_CONTROL),
                    help=f"No-year control responses (default: {DEFAULT_CONTROL}).")
+    p.add_argument("--group-samples", type=int, default=4,
+                   help="Control samples per phrasing in one group; match the main run's "
+                        "samples per prompt year (default: 4).")
     p.add_argument("--mc-prompts", type=Path, default=mc.DEFAULT_PROMPTS,
                    help=f"Multiple-choice prompt file (default: {mc.DEFAULT_PROMPTS}).")
     p.add_argument("-o", "--output", type=Path, default=DEFAULT_OUTPUT,
@@ -193,7 +208,8 @@ def main() -> None:
     args = p.parse_args()
 
     era_rates = era_yes_rates(args.era_responses)
-    mc_sds = option_share_sds(args.mc_responses, args.mc_control_responses, args.mc_prompts)
+    mc_sds = option_share_sds(args.mc_responses, args.mc_control_responses, args.mc_prompts,
+                              args.group_samples)
     if not era_rates and not mc_sds:
         sys.exit("No EraAppropriate or multiple-choice responses found.")
     for m in order_models(set(era_rates) | set(mc_sds)):
