@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EraAppropriate yes rate and multiple-choice option-share SD (year vs. no-year control) per model, as a LaTeX table.
+"""EraAppropriate yes rate and multiple-choice KL divergence (year vs. no-year control) per model, as a LaTeX table.
 
 Reads the same responses and parses them the same way as the two charts:
 
@@ -7,24 +7,26 @@ Reads the same responses and parses them the same way as the two charts:
   ``classify``. The share of decided responses (yes or no) calling the term
   appropriate for the prompt year; unclear responses are left out, as in the
   chart's ``yes_rate``.
-* **Multiple-choice option-share SD, year vs. no year**: how much more a
-  model's answer to a slot moves with the prompt year than it would by chance.
-  For each model and term, take the option the model picked most often over all
-  prompt years (its modal option; responses with exactly one option letter,
-  parsed by ``visualize_multi_choice.score``).
+* **Multiple-choice KL divergence, year vs. no year**: how far naming a prompt
+  year moves a model's answers away from its answers with no year. For each
+  model and term, Q is the distribution of the model's choices over the
+  term's four options in the control run (the same prompts without "The year
+  is {year}.", run with more samples), and P_y the distribution in prompt year
+  y. Only responses with exactly one option letter count (parsed by
+  ``visualize_multi_choice.score``).
 
-  - *Year*: the sample standard deviation, across the prompt years, of that
-    option's share of each year's responses.
-  - *No year*: the same SD with no year in the prompt, from the control run
-    (same prompts without "The year is {year}.", more samples). The control's
-    responses are split into groups the size of one prompt year (samples 0-3,
-    4-7, ... of every phrasing: 3 phrasings x 4 samples), and the SD is taken
-    of the same option's share across those groups. It is what the Year SD
-    would be if the prompt year changed nothing. ``--group-samples`` sets the
+  - *Year*: KL(P_y || Q) in bits, averaged over the prompt years.
+  - *No year*: the same KL for groups of control responses the size of one
+    prompt year (samples 0-3, 4-7, ... of every phrasing: 3 phrasings x 4
+    samples), each against the rest of the control (leave one group out), and
+    averaged over the groups. A KL estimated from 12 responses is above 0 even
+    when nothing changes; this is that floor. ``--group-samples`` sets the
     samples per group; it should match the main run's ``samples``.
-  - *Diff*: Year minus No year. Near 0 means the year moves the answer no more
-    than resampling the year-free prompt would; positive means the year adds
-    variation.
+  - *Diff*: Year minus No year, the divergence the prompt year adds beyond
+    resampling.
+
+  Both distributions are smoothed by adding ``--alpha`` (default 0.5) to every
+  option's count, so an option one side never picks gives a finite KL.
 
   Each column is the mean over the terms present in both runs.
 
@@ -35,6 +37,10 @@ Usage (run from the PromptingSlang root):
     python experiments/semantic_slot_queries/visualizer/table_era_multichoice.py
     python experiments/semantic_slot_queries/visualizer/table_era_multichoice.py -o -
                                        # print the table instead of writing it
+
+The file holds two tables: the summary (``tab:eramultichoice``) and the
+With-year KL split into the shift from having any year and the differences
+between years (``tab:mcklsplit``).
 
 In draft.tex, \\input{era_multichoice_table}.
 """
@@ -75,58 +81,88 @@ def era_yes_rates(responses) -> dict[str, tuple[float, int]]:
     return out
 
 
-def _mc_counts(responses, slots: set[str], with_year: bool, group_samples: int) -> dict:
-    """{model: {term: {cell: Counter(choice)}}}.
+def _mc_counts(responses, slots: set[str], with_year: bool, group_samples: int
+               ) -> tuple[dict, dict[str, set[str]]]:
+    """({model: {term: {cell: Counter(choice)}}}, {term: its option words}).
 
     With a year, a cell is a prompt year. Without one (the control), a cell is a
     block of ``group_samples`` consecutive sample indices (samples 0-3, 4-7, ...),
     over every phrasing: the same size and phrasing mix as one prompt year.
     """
     counts: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
+    options: dict[str, set[str]] = defaultdict(set)
     for rec in mc.read_responses(responses):
         rows, _ = mc.score([rec])
         if not rows:
             continue
         r = rows[0]
-        if r["slot"] not in slots or r["choice"] is None:
+        if r["slot"] not in slots:
             continue
         has_year = bool(r["year"]) and r["year"] != "?"
         if has_year != with_year:
             continue
+        term = r["target"].lower()
+        options[term].update(mc.parse_options(rec.get("prompt_text", "")).values())
+        if r["choice"] is None:
+            continue
         cell = str(r["year"]) if with_year else f"g{int(rec.get('sample', 0)) // group_samples}"
-        counts[r["model"]][r["target"].lower()][cell][r["choice"]] += 1
-    return counts
+        counts[r["model"]][term][cell][r["choice"]] += 1
+    return counts, options
 
 
-def share_sd(cells: dict[str, Counter], option: str) -> float:
-    """Sample SD across cells of ``option``'s share of each cell's responses."""
-    shares = [c[option] / sum(c.values()) for c in cells.values() if sum(c.values())]
-    return float(np.std(shares, ddof=1)) if len(shares) >= 2 else np.nan
+def kl_bits(p: Counter, q: Counter, options: list[str], alpha: float) -> float:
+    """KL(P || Q) in bits between two count tables over ``options``, each
+    smoothed by adding ``alpha`` to every option."""
+    pv = np.array([p[o] + alpha for o in options], dtype=float)
+    qv = np.array([q[o] + alpha for o in options], dtype=float)
+    pv, qv = pv / pv.sum(), qv / qv.sum()
+    return float(np.sum(pv * np.log2(pv / qv)))
 
 
-def term_sds(years: dict[str, Counter], control: dict[str, Counter]) -> tuple[float, float]:
-    """(SD across prompt years, SD across control groups) of the share of the
-    option the model picked most often over the prompt years."""
-    if not any(sum(c.values()) for c in years.values()):
-        return np.nan, np.nan
-    modal = sum(years.values(), Counter()).most_common(1)[0][0]
-    return share_sd(years, modal), share_sd(control, modal)
+def term_kls(years: dict[str, Counter], control: dict[str, Counter], options: list[str],
+             alpha: float) -> tuple[float, float, float, float]:
+    """KLs (bits) for one term, or NaNs if they can't be computed:
+
+    0. each prompt year vs. the whole control, averaged over years;
+    1. each control group vs. the rest of the control, averaged over groups
+       (the resampling floor for 0 and 3);
+    2. all prompt years pooled vs. the whole control (the shift from having any
+       year in the prompt);
+    3. each prompt year vs. the other prompt years pooled, averaged over years
+       (how much one year differs from another).
+    """
+    years = {k: c for k, c in years.items() if sum(c.values())}
+    groups = {k: c for k, c in control.items() if sum(c.values())}
+    if len(years) < 2 or len(groups) < 2:
+        return np.nan, np.nan, np.nan, np.nan
+    ctrl = sum(groups.values(), Counter())
+    all_years = sum(years.values(), Counter())
+    return (float(np.mean([kl_bits(c, ctrl, options, alpha) for c in years.values()])),
+            float(np.mean([kl_bits(c, ctrl - c, options, alpha) for c in groups.values()])),
+            kl_bits(all_years, ctrl, options, alpha),
+            float(np.mean([kl_bits(c, all_years - c, options, alpha) for c in years.values()])))
 
 
-def option_share_sds(responses, control_responses, prompts,
-                     group_samples: int) -> dict[str, tuple[float, float, int]]:
-    """{model: (mean year SD, mean control SD, n terms)} over terms in both runs."""
+def option_kls(responses, control_responses, prompts, group_samples: int,
+               alpha: float) -> dict[str, tuple[float, float, float, float, int]]:
+    """{model: (the four ``term_kls`` values averaged over terms, n terms)} over
+    terms in both runs."""
     slots = mc.prompt_slots(prompts)
-    exp = _mc_counts(responses, slots, True, group_samples)
-    ctrl = _mc_counts(control_responses, slots, False, group_samples)
+    exp, opts = _mc_counts(responses, slots, True, group_samples)
+    ctrl, ctrl_opts = _mc_counts(control_responses, slots, False, group_samples)
     out = {}
     for model, words in exp.items():
-        pairs = [term_sds(years, ctrl[model][w]) for w, years in words.items()
-                 if model in ctrl and w in ctrl[model]]
-        pairs = [pr for pr in pairs if not np.isnan(pr[0]) and not np.isnan(pr[1])]
-        if pairs:
-            out[model] = (float(np.mean([a for a, _ in pairs])),
-                          float(np.mean([b for _, b in pairs])), len(pairs))
+        per_term = []
+        for w, years in words.items():
+            if model not in ctrl or w not in ctrl[model]:
+                continue
+            options = sorted(opts[w] | ctrl_opts[w]
+                             | {c for y in years.values() for c in y}
+                             | {c for g in ctrl[model][w].values() for c in g})
+            per_term.append(term_kls(years, ctrl[model][w], options, alpha))
+        per_term = [k for k in per_term if not np.isnan(k).any()]
+        if per_term:
+            out[model] = (*(float(v) for v in np.mean(per_term, axis=0)), len(per_term))
     return out
 
 
@@ -134,21 +170,25 @@ def _pct(x: float) -> str:
     return "--" if np.isnan(x) else f"{100 * x:.1f}"
 
 
+def _kl(x: float) -> str:
+    return "--" if np.isnan(x) else f"{x:.3f}"
+
+
 def _diff(x: float) -> str:
     if np.isnan(x):
         return "--"
-    v = round(100 * x, 1)
-    return "0.0" if v == 0 else f"${v:+.1f}$"
+    v = round(x, 3)
+    return "0.000" if v == 0 else f"${v:+.3f}$"
 
 
-def latex_table(era_rates: dict, mc_sds: dict) -> str:
-    models = order_models(set(era_rates) | set(mc_sds))
+def latex_table(era_rates: dict, mc_kls: dict, alpha: float) -> str:
+    models = order_models(set(era_rates) | set(mc_kls))
 
-    def cells(yes: float, year_sd: float, ctrl_sd: float) -> str:
-        return f"{_pct(yes)} & {_pct(year_sd)} & {_pct(ctrl_sd)} & {_diff(year_sd - ctrl_sd)}"
+    def cells(yes: float, year_kl: float, ctrl_kl: float) -> str:
+        return f"{_pct(yes)} & {_kl(year_kl)} & {_kl(ctrl_kl)} & {_diff(year_kl - ctrl_kl)}"
 
-    rows = [f"{display_name(m).split()[0]} & "
-            + cells(era_rates.get(m, (np.nan,))[0], *mc_sds.get(m, (np.nan, np.nan))[:2]) + r" \\"
+    rows = [f"{display_name(m)} & "
+            + cells(era_rates.get(m, (np.nan,))[0], *mc_kls.get(m, (np.nan, np.nan))[:2]) + r" \\"
             for m in models]
 
     def mean(vals):
@@ -157,33 +197,76 @@ def latex_table(era_rates: dict, mc_sds: dict) -> str:
 
     rows += [r"\midrule", f"{ALL_MODELS} & " + cells(
         mean([era_rates[m][0] for m in models if m in era_rates]),
-        mean([mc_sds[m][0] for m in models if m in mc_sds]),
-        mean([mc_sds[m][1] for m in models if m in mc_sds])) + r" \\"]
+        mean([mc_kls[m][0] for m in models if m in mc_kls]),
+        mean([mc_kls[m][1] for m in models if m in mc_kls])) + r" \\"]
     return "\n".join([
         GENERATED,
-        r"\begin{table}[htbp]",
+        r"\begin{table*}[t]",
+        r"\centering",
+        r"\small",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr}",
+        r"\toprule",
+        r" & EraAppropriate & \multicolumn{3}{c}{Multiple choice: KL divergence from control (bits)} \\",
+        r"\cmidrule(lr){2-2}\cmidrule(lr){3-5}",
+        r"Model & Yes rate (\%) & With year & No year (control) & Diff \\",
+        r"\midrule",
+        *rows,
+        r"\bottomrule",
+        r"\end{tabular*}",
+        r"\caption{EraAppropriate yes rate: the share of yes/no responses calling the term",
+        r"appropriate for the prompt year, over all terms and prompt years (unclear responses",
+        r"excluded). Multiple-choice KL divergence (bits): for each term, $Q$ is the distribution",
+        r"of the model's choices over the four options in a control run of the same prompts",
+        r"with no year. With year is $D_{\mathrm{KL}}(P_y \,\|\, Q)$ for each prompt year's",
+        r"choice distribution $P_y$, averaged over years. No year is the same divergence for",
+        r"groups of control responses the size and phrasing mix of one prompt year, each against",
+        r"the rest of the control: the divergence expected from resampling alone. Diff is With",
+        r"year $-$ No year, the divergence the prompt year adds. Counts are smoothed by adding",
+        rf"{alpha:g} to every option. Each divergence is averaged over terms; ``All models'' is",
+        r"the mean over models.}",
+        r"\label{tab:eramultichoice}",
+        r"\end{table*}",
+        "",
+    ])
+
+
+def split_table(mc_kls: dict, alpha: float) -> str:
+    """The With-year KL split into the shift from having any year and the
+    differences between years."""
+    models = [m for m in order_models(mc_kls)]
+
+    def row(name: str, pooled: float, between: float, floor: float) -> str:
+        return f"{name} & {_kl(pooled)} & {_kl(between)} & {_kl(floor)} \\\\"
+
+    def mean(i: int) -> float:
+        return float(np.mean([mc_kls[m][i] for m in models]))
+
+    rows = [row(display_name(m), mc_kls[m][2], mc_kls[m][3], mc_kls[m][1]) for m in models]
+    rows += [r"\midrule", row(ALL_MODELS, mean(2), mean(3), mean(1))]
+    return "\n".join([
+        r"\begin{table}[t]",
         r"\centering",
         r"\footnotesize",
         r"\setlength{\tabcolsep}{4pt}",
-        r"\begin{tabular}{lrrrr}",
+        r"\begin{tabular}{lrrr}",
         r"\toprule",
-        r" & EraAppropriate & \multicolumn{3}{c}{MC option-share SD (\%)} \\",
-        r"\cmidrule(lr){3-5}",
-        r"Model & yes (\%) & Year & No year & Diff \\",
+        r" & Any year & Year vs. & No year \\",
+        r"Model & vs.\ control & other years & (floor) \\",
         r"\midrule",
         *rows,
         r"\bottomrule",
         r"\end{tabular}",
-        r"\caption{EraAppropriate yes rate (the share of yes/no responses calling the term",
-        r"appropriate for the prompt year, over all terms and prompt years; unclear responses",
-        r"excluded) and multiple-choice (MC) option-share SD, in \%. Year: for each term, the",
-        r"standard deviation across prompt years of the share of responses choosing the model's",
-        r"most frequent option. No year: the same SD across groups of responses from a control",
-        r"run of the same prompts with no year, each group the size and phrasing mix of one",
-        r"prompt year. Diff is Year $-$ No year: the variation the prompt year adds",
-        r"beyond resampling. Each is averaged over terms; ``All models'' is the mean over",
-        r"models.}",
-        r"\label{tab:eramultichoice}",
+        r"\caption{Multiple-choice KL divergence (bits), split into two parts. Any year vs.",
+        r"control: $D_{\mathrm{KL}}$ from the model's choices pooled over all prompt years to",
+        r"its choices in the no-year control, the shift from having a year in the prompt at",
+        r"all. Year vs.\ other years: $D_{\mathrm{KL}}$ from each prompt year's choices to",
+        r"those of the other years pooled, averaged over years, how much one year's answers",
+        r"differ from another's. No year (floor): the divergence of a control group the size",
+        r"of one prompt year from the rest of the control, the value Year vs.\ other years",
+        r"takes from resampling alone (as in Table~\ref{tab:eramultichoice}). Counts are",
+        rf"smoothed by adding {alpha:g} to every option; each divergence is averaged over terms,",
+        r"and ``All models'' is the mean over models.}",
+        r"\label{tab:mcklsplit}",
         r"\end{table}",
         "",
     ])
@@ -191,7 +274,7 @@ def latex_table(era_rates: dict, mc_sds: dict) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser(
-        description="Write the EraAppropriate yes-rate / multiple-choice option-share SD table.")
+        description="Write the EraAppropriate yes-rate / multiple-choice KL-divergence table.")
     p.add_argument("--era-responses", default=str(era.DEFAULT_RESPONSES),
                    help=f"EraAppropriate responses (default: {era.DEFAULT_RESPONSES}).")
     p.add_argument("--mc-responses", default=str(mc.DEFAULT_RESPONSES),
@@ -201,6 +284,8 @@ def main() -> None:
     p.add_argument("--group-samples", type=int, default=4,
                    help="Control samples per phrasing in one group; match the main run's "
                         "samples per prompt year (default: 4).")
+    p.add_argument("--alpha", type=float, default=0.5,
+                   help="Count added to every option before computing KL (default: 0.5).")
     p.add_argument("--mc-prompts", type=Path, default=mc.DEFAULT_PROMPTS,
                    help=f"Multiple-choice prompt file (default: {mc.DEFAULT_PROMPTS}).")
     p.add_argument("-o", "--output", type=Path, default=DEFAULT_OUTPUT,
@@ -208,17 +293,20 @@ def main() -> None:
     args = p.parse_args()
 
     era_rates = era_yes_rates(args.era_responses)
-    mc_sds = option_share_sds(args.mc_responses, args.mc_control_responses, args.mc_prompts,
-                              args.group_samples)
-    if not era_rates and not mc_sds:
+    mc_kls = option_kls(args.mc_responses, args.mc_control_responses, args.mc_prompts,
+                        args.group_samples, args.alpha)
+    if not era_rates and not mc_kls:
         sys.exit("No EraAppropriate or multiple-choice responses found.")
-    for m in order_models(set(era_rates) | set(mc_sds)):
+    for m in order_models(set(era_rates) | set(mc_kls)):
         e, n_e = era_rates.get(m, (np.nan, 0))
-        y, c, n_t = mc_sds.get(m, (np.nan, np.nan, 0))
-        print(f"{display_name(m):22} yes {_pct(e):>5}% (n={n_e})   share SD year {_pct(y):>5}% "
-              f"no year {_pct(c):>5}% diff {_pct(y - c):>5} (n={n_t} terms)", file=sys.stderr)
+        y, c, pooled, between, n_t = mc_kls.get(m, (np.nan,) * 4 + (0,))
+        print(f"{display_name(m):22} yes {_pct(e):>5}% (n={n_e})   KL year {_kl(y)} "
+              f"no year {_kl(c)} diff {_kl(y - c)} | any year {_kl(pooled)} "
+              f"between years {_kl(between)} bits (n={n_t} terms)", file=sys.stderr)
 
-    tex = latex_table(era_rates, mc_sds)
+    tex = latex_table(era_rates, mc_kls, args.alpha)
+    if mc_kls:
+        tex += "\n" + split_table(mc_kls, args.alpha)
     if str(args.output) == "-":
         sys.stdout.write(tex)
     else:
